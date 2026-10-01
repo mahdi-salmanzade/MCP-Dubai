@@ -38,9 +38,10 @@ try:
 except PackageNotFoundError:
     __version__ = "0.0.0+dev"
 
-__author__ = "Mahdi Salmanzade"
+__author__ = "Mahdi Salmanzadeh"
+__email__ = "hi@mindzone.tech"
 
-__all__ = ["mcp", "__version__", "__author__"]
+__all__ = ["mcp", "__version__", "__author__", "__email__"]
 
 
 def __getattr__(name: str) -> object:
