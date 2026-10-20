@@ -234,14 +234,14 @@ The former Dubai Pulse portal redirects to data.dubai. The project retains `PULS
 
 ## Availability and limitations
 
-These results come from representative calls on October 13, 2026.
+These results come from representative calls on October 20, 2026.
 
 | Integration | Recorded result |
 |---|---|
 | CBUAE exchange rates | Working; 77 currencies returned |
 | CBUAE base rate and four FCSC tools | Blocked by upstream access protection |
-| data.dubai catalogue | Working; 638 datasets, 11 themes, and 75 issuers |
-| DFM | Working; 484 securities, with names missing upstream |
+| data.dubai catalogue | Working; 639 datasets, 11 themes, and 75 issuers |
+| DFM | Working; 468 securities, with names missing upstream |
 | RTA GTFS archive | Intermittent access via the apex host; retrieved archive still identifies the August 23, 2025 build |
 | Other anonymous integrations | Successful representative calls for prayer times, Quran text, aviation and general weather, currencies, gold, Makani, and Overpass (Overpass after one transient HTTP 504) |
 | OAuth datasets and WAQI readings | Not live-tested in the audit without representative credentials |
@@ -264,7 +264,7 @@ Freshness is tracked across **19 domains**: 16 JSON packs, `setup_advisor`, `dat
 | `verify_at` | Domain verification or source URL |
 | `disclaimer` | Domain-specific scope and use limitations |
 
-As of **October 13, 2026**, nine domains received a full review (`cost_of_living`, `events`, `free_zones`, `visas`, `setup_advisor`, `dcde`, `ip_trademark`, `founder_essentials`, `data_analyst`) and four more a targeted refresh; the rest keep their earlier stamps, with `arabic_writer` at `2026-04-13`. Targeted updates leave untouched fields and full-review dates at their earlier verification scope.
+As of **October 20, 2026**, `tax_compliance` received a full review and twelve more domains a targeted refresh. Nine domains keep their October 13 full reviews (`cost_of_living`, `events`, `free_zones`, `visas`, `setup_advisor`, `dcde`, `ip_trademark`, `founder_essentials`, `data_analyst`), and `arabic_writer` stays at `2026-04-13`. Targeted updates leave untouched fields and full-review dates at their earlier verification scope.
 
 The freshness checker uses the last **full review**, with alerting budgets of 100 days for high-volatility domains, 190 for medium, and 365 for stable. Monthly prices, deadlines, and events still need review on their own schedules. Passing the age check does not establish that every fact is current.
 
@@ -318,7 +318,7 @@ src/mcp_dubai/
 └── agents/           # Arabic writing and data-analysis tools
 ```
 
-Feature `tools.py` modules implement the logic; `server.py` modules expose FastMCP wrappers and register discovery metadata. Shared response models carry results, errors, and knowledge metadata. The source supports `fastmcp>=3.4.8,<4`; dependencies and supported Python versions are declared in [pyproject.toml](pyproject.toml).
+Feature `tools.py` modules implement the logic; `server.py` modules expose FastMCP wrappers and register discovery metadata. Shared response models carry results, errors, and knowledge metadata. The source supports `fastmcp>=3.4.9,<4` with `mcp>=1.30.0,<2`; dependencies and supported Python versions are declared in [pyproject.toml](pyproject.toml).
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) for feature conventions, tests, and the review checklist. Report reproducible errors or source corrections through [GitHub issues](https://github.com/mahdi-salmanzade/MCP-Dubai/issues).
 
