@@ -101,8 +101,8 @@ async def school_fee_estimate(stage: str = "primary") -> dict[str, object]:
 async def fuel_price_guide() -> dict[str, object]:
     """
     Monthly UAE fuel prices in AED per litre (Super 98, Special 95,
-    E-Plus 91, diesel): the Fuel Price Committee mechanism, the latest
-    September 2026 snapshot, and historical August and July comparisons.
+    E-Plus 91, diesel). Includes the Fuel Price Committee mechanism,
+    the latest verified month and historical comparisons.
     """
     return await tools.fuel_price_guide()
 

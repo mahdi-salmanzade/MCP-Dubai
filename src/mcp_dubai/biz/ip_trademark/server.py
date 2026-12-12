@@ -35,10 +35,10 @@ async def trademark_registration(
 @mcp.tool
 async def ip_protection(ip_type: str = "trademark") -> dict[str, object]:
     """
-    Return UAE IP protection guidance.
+    Return UAE IP guidance, including patent and industrial design fee exemptions.
 
     Args:
-        ip_type: One of "trademark", "patent", "copyright".
+        ip_type: One of "trademark", "patent", "industrial_design", "copyright".
     """
     return await tools.ip_protection(ip_type=ip_type)
 
@@ -65,7 +65,7 @@ _TOOLS: list[ToolMeta] = [
     ),
     ToolMeta(
         name="ip_protection",
-        description="UAE IP protection guidance for trademark, patent, or copyright.",
+        description="UAE IP protection for trademarks, patents, industrial designs and copyright.",
         feature="ip_trademark",
         tier=TIER_BIZ,
         tags=[
@@ -73,6 +73,9 @@ _TOOLS: list[ToolMeta] = [
             "intellectual property",
             "trademark",
             "patent",
+            "industrial design",
+            "student inventor",
+            "fee exemption",
             "copyright",
             "moet",
             "berne",

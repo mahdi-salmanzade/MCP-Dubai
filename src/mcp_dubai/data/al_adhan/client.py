@@ -66,10 +66,22 @@ class AlAdhanClient:
         self.method = method
         self.school = school
 
-    @staticmethod
-    def _format_date_ddmmyyyy(value: date | None) -> str:
-        """Al-Adhan path segments use DD-MM-YYYY. Defaults to the Dubai date."""
-        return (value or uae_today()).strftime("%d-%m-%Y")
+    async def _get_timings(
+        self,
+        endpoint: str,
+        location: dict[str, str | float],
+        on_date: date | None,
+    ) -> TimingsResponse:
+        # Al-Adhan ignores a date in the query string and returns today's times.
+        day = (on_date or uae_today()).strftime("%d-%m-%Y")
+        url = f"{endpoint}/{day}"
+        params = {**location, "method": self.method, "school": self.school}
+        async with HttpClient() as client:
+            response = await client.get(url, params=params)
+        result = _validate(TimingsResponse, _response_data(response, url), url)
+        if result.date.gregorian.date != day:
+            raise HttpClientError(f"Al-Adhan returned prayer times for a different date than {day}")
+        return result
 
     async def get_timings_by_city(
         self,
@@ -78,20 +90,14 @@ class AlAdhanClient:
         on_date: date | None = None,
     ) -> TimingsResponse:
         """Prayer times for a city on a specific date."""
-        params: dict[str, str | int] = {
-            "city": city,
-            "country": country,
-            "method": self.method,
-            "school": self.school,
-            "date": self._format_date_ddmmyyyy(on_date),
-        }
-        async with HttpClient() as client:
-            response = await client.get(constants.TIMINGS_BY_CITY, params=params)
-        return _validate(
-            TimingsResponse,
-            _response_data(response, constants.TIMINGS_BY_CITY),
-            constants.TIMINGS_BY_CITY,
+        result = await self._get_timings(
+            constants.TIMINGS_BY_CITY, {"city": city, "country": country}, on_date
         )
+        # The city endpoint supplied this same placeholder for Dubai, Abu Dhabi
+        # and Sharjah on 2026-12-12. Do not present it as the city's location.
+        if (result.meta.get("latitude"), result.meta.get("longitude")) == (8.8888888, 7.7777777):
+            del result.meta["latitude"], result.meta["longitude"]
+        return result
 
     async def get_timings_by_coords(
         self,
@@ -100,19 +106,8 @@ class AlAdhanClient:
         on_date: date | None = None,
     ) -> TimingsResponse:
         """Prayer times for a lat/lon on a specific date."""
-        params: dict[str, str | int | float] = {
-            "latitude": latitude,
-            "longitude": longitude,
-            "method": self.method,
-            "school": self.school,
-            "date": self._format_date_ddmmyyyy(on_date),
-        }
-        async with HttpClient() as client:
-            response = await client.get(constants.TIMINGS, params=params)
-        return _validate(
-            TimingsResponse,
-            _response_data(response, constants.TIMINGS),
-            constants.TIMINGS,
+        return await self._get_timings(
+            constants.TIMINGS, {"latitude": latitude, "longitude": longitude}, on_date
         )
 
     async def get_calendar_by_city(

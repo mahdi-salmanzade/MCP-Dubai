@@ -1,6 +1,6 @@
 {
   "domain": "events",
-  "knowledge_date": "2026-11-26",
+  "knowledge_date": "2026-12-12",
   "full_review_date": "2026-10-13",
   "volatility": "high",
   "verify_at": "https://expandnorthstar.com",
@@ -16,7 +16,7 @@
     ]
   },
   "venue_shift": {
-    "summary": "DWTC anchor shows are migrating to the expanded Dubai Exhibition Centre at Expo City Dubai. GITEX Global leads the move in December 2026, with Gulfood and WHX Dubai following in 2027.",
+    "summary": "Major Dubai shows are using the expanded Dubai Exhibition Centre at Expo City Dubai. The GITEX Global expo moved there in December 2026. See each event for venue details.",
     "examples": [
       {
         "event": "GITEX Global 2026",
@@ -51,7 +51,7 @@
       },
       "venue": "Dubai Exhibition Centre at Expo City Dubai",
       "co_located_with": "GITEX Global 2026",
-      "notes": "ENS dates sit inside the GITEX Global 2026 week (7 to 11 December 2026).",
+      "notes": "Expand North Star ran alongside GITEX Global at Expo City Dubai from 8 to 10 December 2026.",
       "url": "https://expandnorthstar.com",
       "supernova_format": {
         "name": "Supernova 0X",
@@ -61,7 +61,7 @@
           "Series A"
         ],
         "prize_pool_usd": 115000,
-        "prize_pool_note": "The official Supernova 0X page checked on 2026-11-26 advertises USD 115,000 in equity-free cash prizes: USD 20,000 for the Pre-Seed winner, USD 30,000 for the Seed winner and USD 65,000 for the Series A winner, on top of the in-kind prizes. This replaces the position on 2026-10-20, when the page showed no cash prize, and the USD 200,000 pool recorded before that. The competition has not been held yet (finals 10 December 2026), so no winner or payout is recorded.",
+        "prize_pool_note": "The organiser advertised USD 115,000 in equity-free cash prizes across three stages, plus in-kind awards. The 10 December 2026 final date has passed. Winners and actual payouts have not been verified.",
         "cash_prizes_usd_by_stage": {
           "pre_seed": 20000,
           "seed": 30000,
@@ -92,9 +92,9 @@
             "Post-event marketing and PR exposure (blog article)"
           ]
         },
-        "selection_note": "Per the official page on 2026-11-26: 20 startups per stage pitch in the semi-finals (Pre-Seed and Seed on 8 December, Series A on 9 December), and 3 startups from each stage (9 in total) go through to the finals on 10 December, held with the award ceremony. The page on 2026-10-20 showed no separate final round.",
+        "selection_note": "The published format allowed 20 semi-finalists per stage. Pre-Seed and Seed pitches were scheduled for 8 December and Series A for 9 December. Three finalists per stage were due to compete on 10 December.",
         "timeline": {
-          "semifinalists_announced": "2026-12-01",
+          "semifinalists_announced": "2026-12-05",
           "semi_finals": {
             "start": "2026-12-08",
             "end": "2026-12-09"
@@ -102,15 +102,15 @@
           "finals": "2026-12-10",
           "award_ceremony": "2026-12-10"
         },
-        "entry_requirement": "Only exhibiting startups at Expand North Star 2026 can apply: register as an exhibitor, then submit the application form, pitch deck and elevator pitch video through the Exhibitor Portal (Ezone)."
+        "entry_requirement": "Only exhibitors at Expand North Star 2026 could apply. They had to submit a form, pitch deck and elevator pitch video through the Exhibitor Portal (Ezone)."
       },
       "applications": {
         "open": "2026-05-01",
         "close": "2026-11-23",
         "status": "closed",
-        "status_as_of": "2026-11-26",
+        "status_as_of": "2026-12-12",
         "scope": "Supernova 0X pitch competition; not a general visitor-registration deadline.",
-        "close_note": "The official timeline checked on 2026-11-26 lists the final deadline as 23 November 2026, which has passed (the page showed 1 November on 2026-10-20 and 2 November before that). The page does not say whether late entries are accepted; it mentions a waitlist for last-minute openings."
+        "close_note": "The final deadline for the 2026 competition was 23 November."
       },
       "brand_history": [
         "GITEX Future Stars (2016)",
@@ -131,10 +131,12 @@
       },
       "source_urls": [
         "https://expandnorthstar.com",
-        "https://expandnorthstar.com/supernova-0X",
-        "https://mediaoffice.ae/en/news/2025/october/08-10/gitex-global-to-begin-a-new-chapter-at-expo-city-dubai-in-2026"
+        "https://expandnorthstar.com/supernova-0x",
+        "https://mediaoffice.ae/en/news/2025/october/08-10/gitex-global-to-begin-a-new-chapter-at-expo-city-dubai-in-2026",
+        "https://www.wam.ae/en/article/c3ncy8k-mansoor-bin-mohammed-visits-46th-edition-gitex"
       ],
-      "schedule_verified_as_of": "2026-11-26"
+      "schedule_verified_as_of": "2026-12-12",
+      "status": "held"
     },
     {
       "id": "gitex_global_2026",
@@ -146,13 +148,15 @@
         "start": "2026-12-07",
         "end": "2026-12-11"
       },
-      "venue": "Expo City Dubai (expo days at the Dubai Exhibition Centre); the one-day GITEX Summit on 7 December is at Dubai World Trade Centre",
+      "venue": "Dubai World Trade Centre (summit) and Dubai Exhibition Centre at Expo City Dubai (expo)",
       "co_located_with": "Expand North Star 2026",
-      "notes": "Confirmed 7 to 11 December 2026 in a split-venue format: the GITEX Summit runs on 7 December at Dubai World Trade Centre and the GITEX Global Expo runs 8 to 11 December at the Dubai Exhibition Centre, Expo City Dubai. The expo moved from Dubai World Trade Centre for the 2026 edition; Expand North Star (8 to 10 December) runs inside the same week. Rechecked on gitex.com on 2026-11-26: unchanged. The site carries a 2027 teaser but no GITEX Global 2027 dates or venue.",
+      "notes": "The GITEX Summit took place at Dubai World Trade Centre on 7 December 2026. The expo moved to Dubai Exhibition Centre at Expo City Dubai for 8 to 11 December. The organiser has announced dates for 2027. Check the venue for each part of the programme before booking.",
       "url": "https://www.gitex.com",
       "source_urls": [
         "https://www.gitex.com",
-        "https://mediaoffice.ae/en/news/2025/october/08-10/gitex-global-to-begin-a-new-chapter-at-expo-city-dubai-in-2026"
+        "https://mediaoffice.ae/en/news/2025/october/08-10/gitex-global-to-begin-a-new-chapter-at-expo-city-dubai-in-2026",
+        "https://www.wam.ae/en/article/c3ncy8k-mansoor-bin-mohammed-visits-46th-edition-gitex",
+        "https://www.gitex.com/plan-your-visit-2026"
       ],
       "schedule": {
         "summit": "2026-12-07",
@@ -163,7 +167,15 @@
         "summit_venue": "Dubai World Trade Centre (DWTC)",
         "expo_venue": "Dubai Exhibition Centre (DEC), Expo City Dubai"
       },
-      "schedule_verified_as_of": "2026-11-26"
+      "schedule_verified_as_of": "2026-12-12",
+      "status": "held",
+      "next_edition_2027": {
+        "dates": {
+          "start": "2027-12-06",
+          "end": "2027-12-09"
+        },
+        "confidence": "confirmed"
+      }
     },
     {
       "id": "step_conference",
@@ -319,23 +331,25 @@
         "dubai_yoga": "2026-11-29"
       },
       "url": "https://www.dubaifitnesschallenge.com",
-      "status": "in_progress",
-      "status_as_of": "2026-11-26",
+      "status": "held",
+      "status_as_of": "2026-12-12",
       "outcomes": {
-        "dubai_ride": "Held 1 November 2026 with 41,836 cyclists, a record (40,327 in 2025), per The National citing Dubai Media Office (secondary).",
-        "dubai_run": "Held 22 November 2026 with more than 310,000 runners on Sheikh Zayed Road, per the Dubai Media Office release of the same day. The release does not call the figure a record; press coverage does.",
-        "dubai_yoga": "Still to come on 29 November 2026 at DIFC, free to attend, per the 22 November Dubai Media Office release."
+        "dubai_ride": "41,836 cyclists rode the 4 km and 12 km routes on 1 November.",
+        "dubai_sup": "More than 5,000 people took part at Hatta Dam on 7 and 8 November.",
+        "dubai_run": "More than 310,000 runners took to Sheikh Zayed Road on 22 November.",
+        "dubai_yoga": "Thousands joined the closing yoga sessions at DIFC Gate on 29 November."
       },
-      "notes": "10th edition, running to 29 November 2026. Dubai Ride (4 km family and 12 km routes) opened the challenge on Sheikh Zayed Road on 1 November 2026, Dubai Stand-Up Paddle was scheduled at Hatta Dam on 7 and 8 November, Dubai Run (5 km and 10 km) took over Sheikh Zayed Road on 22 November and Dubai Yoga (second edition) closes the programme on 29 November at DIFC. Dates come from the 1 October 2026 Dubai Media Office release announcing registration; Dubai Ride route distances come from press coverage because dubaifitnesschallenge.com blocks automated fetches. Free, pre-registration required. No 2027 dates are announced.",
+      "notes": "The 10th edition ended on 29 November. WAM reported more than three million participants across the programme.",
       "source_urls": [
         "https://mediaoffice.ae/en/news/2026/october/01-10/registration-opens-for-10th-dubai-fitness-challenge-to-be-held-from-31-october-to-29-november",
         "https://www.mediaoffice.ae/en/news/2025/november/25-11/dubai-launches-2026-retail-calendar-marking-10-years-of-festivals-and-experiences",
         "https://www.khaleejtimes.com/uae/dubai-fitness-challenge-2026-registration-opens",
         "https://www.thenationalnews.com/lifestyle/things-to-do/2026/08/14/dubai-run-2026-date-dubai-ride-fitness-challenge/",
         "https://mediaoffice.ae/en/news/2026/novemebr/22-11/dubai-run-2026-brings-more-than-310000-runners",
-        "https://www.thenationalnews.com/lifestyle/2026/11/01/dubai-ride-attracts-record-41836-cyclists-as-sheikh-zayed-road-closes-to-traffic/"
+        "https://www.thenationalnews.com/lifestyle/2026/11/01/dubai-ride-attracts-record-41836-cyclists-as-sheikh-zayed-road-closes-to-traffic/",
+        "https://www.wam.ae/en/article/c3j6wzp-dubai-fitness-challenge-2026-concludes-landmark"
       ],
-      "schedule_verified_as_of": "2026-11-26",
+      "schedule_verified_as_of": "2026-12-12",
       "organisers": "Dubai Department of Economy and Tourism (DET) and Dubai Sports Council (DSC)"
     },
     {
@@ -366,13 +380,16 @@
         "start": "2026-12-08",
         "end": "2026-12-10"
       },
-      "notes": "UAE and Senegal co-host. Runs 8 to 10 December 2026 at the ADNEC Conference Centre in Abu Dhabi, the same week as GITEX Global at Expo City Dubai; expect heavy hotel and flight demand across both emirates.",
+      "notes": "The UAE and Senegal co-hosted the conference at ADNEC in Abu Dhabi from 8 to 10 December 2026.",
       "url": "https://sdgs.un.org/conferences/water2026",
       "source_urls": [
-        "https://sdgs.un.org/conferences/water2026"
+        "https://sdgs.un.org/conferences/water2026",
+        "https://www.un.org/sustainabledevelopment/blog/2026/12/closing-press-release-2026-un-water-conference/",
+        "https://www.wam.ae/en/article/17kiiri-abu-dhabi-brings-children%E2%80%99s-voices-and-family"
       ],
-      "schedule_verified_as_of": "2026-11-26",
-      "venue": "ADNEC Conference Centre, Abu Dhabi"
+      "schedule_verified_as_of": "2026-12-12",
+      "venue": "ADNEC Conference Centre, Abu Dhabi",
+      "status": "held"
     },
     {
       "id": "dubai_future_week_2026",
@@ -542,16 +559,37 @@
       },
       "dates_status": "announced",
       "duration_days": 45,
-      "notes": "32nd edition, 4 December 2026 to 17 January 2027 (45 days), starting after the Eid Al Etihad holiday. The Visit Dubai DSF page shows these dates and the DFRE release (distributed via Zawya, press coverage dated 14 October 2026) confirms the edition and length. Returning features named in the release include etisalat DSF Nights, DSF x Hatta Wadi Hub, DSF Auto Season and etisalat MOTB in January; a release published on 10 November 2026 (read as carried by Emirates 24|7, secondary) restates the 4 December opening and adds a candlelight concert at DSF x Hatta Wadi Hub on 2 December 2026 for Eid Al Etihad, ahead of the official opening. A full sub-event calendar and the raffle schedule were not found as of 26 November 2026.",
+      "notes": "The 32nd edition runs from 4 December 2026 to 17 January 2027. The programme includes evening drone shows between The Beach JBR and Bluewaters and DSF Nights at Dubai Festival City Mall. The associated Market Outside The Box continues beyond the main festival.",
       "source_urls": [
         "https://www.visitdubai.com/en/festivals-and-events/dsf",
         "https://www.zawya.com/en/press-release/government-news/citywide-dubai-shopping-festival-returns-with-most-action-packed-season-yet-1650724",
         "https://www.mediaoffice.ae/en/news/2025/november/25-11/dubai-launches-2026-retail-calendar-marking-10-years-of-festivals-and-experiences",
         "https://www.dubaidet.gov.ae/en/newsroom/press-releases/31st-edition-of-dubai-shopping-festival",
-        "https://www.emirates247.com/uae/dubai-shopping-festival-to-launch-32nd-edition-on-4-december-with-citywide-events-and-experiences/7637"
+        "https://www.emirates247.com/uae/dubai-shopping-festival-to-launch-32nd-edition-on-4-december-with-citywide-events-and-experiences/7637",
+        "https://www.visitdubai.com/en/festivals-and-events/dubai-shopping-festival",
+        "https://www.wam.ae/en/article/c3efg2m-dubai-shopping-festival-unveils-45-day-programme"
       ],
-      "schedule_verified_as_of": "2026-11-26",
-      "source_url_note": "visitdubai.com and dubaidet.gov.ae return HTTP 403 to plain automated requests (bot blocking, not dead); the Visit Dubai DSF page was read on 2026-10-20 through a browser-like fetch and returned HTTP 403 again on 2026-11-26."
+      "schedule_verified_as_of": "2026-12-12",
+      "source_url_note": "Visit Dubai confirms the main dates. The sub-event dates come from the DFRE programme reported by WAM on 23 November 2026. Check Visit Dubai for updates.",
+      "status_as_of": "2026-12-12",
+      "status": "in_progress",
+      "sub_events": {
+        "hatta_glow_run": {
+          "start": "2026-12-19",
+          "end": "2026-12-19",
+          "notes": "3 km run with advance registration required."
+        },
+        "market_outside_the_box": {
+          "start": "2027-01-08",
+          "end": "2027-01-24",
+          "venue": "The Square, Nad Al Sheba"
+        },
+        "middle_east_cars_and_bikes_week": {
+          "start": "2027-01-09",
+          "end": "2027-01-10",
+          "venue": "Dubai Studio City"
+        }
+      }
     },
     {
       "id": "world_green_economy_summit_2026",
@@ -578,6 +616,6 @@
       "schedule_verified_as_of": "2026-10-13"
     }
   ],
-  "previous_knowledge_date": "2026-10-20",
-  "last_refresh_scope": "Targeted refresh of 2026-11-26: news since 2026-10-20 only. Supernova 0X (official page): now advertises USD 115,000 in equity-free cash prizes (USD 20,000 Pre-Seed, USD 30,000 Seed, USD 65,000 Series A), so prize_pool_usd is 115000 again (it was null on 2026-10-20); the final application deadline moved to 23 November 2026 and has passed (applications now closed); a finals round on 10 December is now listed (3 startups per stage). Expand North Star (8 to 10 December) and GITEX Global (summit 7 December at DWTC, expo 8 to 11 December at Expo City) have not taken place yet and are unchanged on the organiser sites; no Supernova winner exists yet and gitex.com gives no GITEX Global 2027 dates. Marked as passed, in the pack's existing status style: Dubai FinTech Summit (held, per the organiser site thank-you notice; no 2027 dates), Dubai AI Festival, WETEX, World Green Economy Summit, Dubai Festival of Lights and Dubai Future Week (dates_passed, no outcome figures read) and Dubai Home Festival (ended). Dubai Future Week 2027 added from the organiser site: 17 to 21 November 2027, Emirates Towers and the Museum of the Future. Dubai Fitness Challenge (in progress to 29 November): Dubai Run drew more than 310,000 runners on 22 November per Dubai Media Office; Dubai Ride drew 41,836 cyclists per The National citing Dubai Media Office (secondary); Dubai Yoga is on 29 November at DIFC. Dubai Shopping Festival: 4 December 2026 to 17 January 2027 unchanged; a 2 December candlelight concert at Hatta Wadi Hub added from a 10 November release read via Emirates 24|7 (secondary). Checked with no change on organiser sites: STEP Dubai 2027 (3 to 4 February), AIM Congress 2027 (12 to 14 April), Dubai Airshow 2027 (15 to 19 November), UN 2026 Water Conference (8 to 10 December, ADNEC), Gulfood 2027 (15 to 19 March). Unverified: outcomes of WETEX, WGES, Dubai AI Festival, Dubai Home Festival, Dubai Festival of Lights and Dubai Future Week (organiser sites blocked or without a report; WAM pages could not be read); Dubai Stand-Up Paddle outcome; WGS 2027 venue; Dubai FinTech Summit 2027, Dubai AI Week 2027, GITEX Global 2027 and WETEX 2027 dates (none announced on the sources read); DSF sub-event and raffle dates. All pack URLs were link-checked: visitdubai.com, dubaidet.gov.ae, wetex.ae, dewa.gov.ae and dubaifitnesschallenge.com still return HTTP 403 (bot blocking, kept) and apis.data.dubai returns 401 (OAuth, expected); no dead links. Not a full re-verification of every field in this pack; full_review_date is preserved."
+  "previous_knowledge_date": "2026-11-26",
+  "last_refresh_scope": "Targeted refresh of 2026-12-12. Updated GITEX Global, Expand North Star, the UN Water Conference, Dubai Fitness Challenge and Dubai Shopping Festival. Added the announced GITEX Global 2027 dates, the revised Supernova 0X timeline, Fitness Challenge outcomes and selected Shopping Festival events. Supernova winners, payouts and the 2027 venue split for GITEX were not verified. Other events retain their earlier review dates."
 }

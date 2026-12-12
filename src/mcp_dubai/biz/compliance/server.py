@@ -15,10 +15,12 @@ async def aml_requirements(business_category: str = "general") -> dict[str, obje
     """
     Return AML/CFT requirements for a business category.
 
-    Specifically flags DNFBP (Designated Non-Financial Business or
-    Profession) categories that must register on goAML. Common categories:
+    Match a DNFBP (Designated Non-Financial Business or Profession)
+    category. Check the activity and threshold in the matched notes to
+    determine whether registration applies. Common categories include
     real_estate, precious_metals, auditor, corporate_service_provider,
-    lawyer, notary.
+    trust_company_service_provider, lawyer, notary, independent_accountant
+    and commercial_gaming_operator.
     """
     return await tools.aml_requirements(business_category=business_category)
 

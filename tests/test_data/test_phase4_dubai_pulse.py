@@ -784,7 +784,10 @@ class TestRtaGtfsStaticUrl:
         assert "py7zr" in str(data["extraction_hint"])
         assert "GTFS_20250823" in str(data["feed_version_note"])
         assert "2026-10-13" in str(data["feed_version_note"])
-        # The www host returned HTTP 400 on direct requests; serve the apex.
+        # A failed download check must not advance the verified feed date.
+        assert "2026-12-12" in str(data["availability_note"])
+        assert "HTTP 500" in str(data["availability_note"])
+        assert "data_dubai_search" in str(data["tip"])
         assert str(data["download_url"]).startswith("https://dubaipulse.gov.ae/")
         assert "fresher" in str(data["staleness_note"])
         assert data["query_api_auth_required"] is True

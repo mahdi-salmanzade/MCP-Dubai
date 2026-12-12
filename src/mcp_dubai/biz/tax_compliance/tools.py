@@ -340,10 +340,10 @@ async def einvoicing_timeline() -> dict[str, object]:
     """
     einv = _block("e_invoicing")
     what_to_do_now = [
-        "Appoint an accredited service provider (ASP): revenue at or above "
-        "AED 50M must appoint by 30 October 2026, below AED 50M and government "
-        "entities by 31 March 2027. Pick from the official MoF fully accredited provider list; "
-        "pre-approval or final assessment alone is not full accreditation.",
+        "The ASP appointment deadline has passed for businesses with revenue at or above "
+        "AED 50M. If you missed it, select a provider from the MoF accredited list and "
+        "contact the FTA about late appointment. Businesses below AED 50M and government "
+        "entities must appoint an ASP by 31 March 2027.",
         "Make sure your ERP or accounting system can emit PINT AE invoices "
         "and exchange them on the DCTCE 5-corner model.",
         "Consider joining the voluntary phase (open since 1 July 2026) to "
@@ -360,6 +360,7 @@ async def einvoicing_timeline() -> dict[str, object]:
                 "model": einv.get("model"),
                 "penalties_law": einv.get("penalties_law"),
                 "penalties_law_note": einv.get("penalties_law_note"),
+                "penalties": einv.get("penalties", {}),
                 "status": einv.get("status"),
                 "amendments_2026": einv.get("amendments_2026", {}),
                 "rollout": einv.get("rollout", {}),

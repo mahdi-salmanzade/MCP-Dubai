@@ -199,14 +199,20 @@ async def dewa_bill_estimate(
             "typical_monthly_bill_aed": bill_range,
             "season_note": season_note,
             "verified_unchanged_as_of": utilities.get("verified_unchanged_as_of"),
+            "verified_unchanged_note": utilities.get("verified_unchanged_note"),
+            "tariffs_verified_as_of": utilities.get("tariffs_verified_as_of"),
             "housing_fee": utilities.get("housing_fee"),
             "electricity_slabs_fils_per_kwh": utilities.get("electricity_slabs_fils_per_kwh", []),
             "electricity_slab_note": utilities.get("electricity_slab_note"),
+            "water_slabs_aed_per_m3": utilities.get("water_slabs_aed_per_m3", []),
+            "water_slab_note": utilities.get("water_slab_note"),
             "water_first_slab_aed_per_imperial_gallon": utilities.get(
                 "water_first_slab_aed_per_imperial_gallon"
             ),
             "sewerage_rule": utilities.get("sewerage_rule"),
+            "sewerage_rule_note": utilities.get("sewerage_rule_note"),
             "vat_pct": utilities.get("vat_pct"),
+            "fuel_surcharge": utilities.get("fuel_surcharge"),
             "fuel_surcharge_note": utilities.get("fuel_surcharge_note"),
             "source_urls": utilities.get("source_urls", []),
         }
@@ -219,7 +225,7 @@ def _parse_hhmm(value: str) -> int | None:
     if len(parts) != 2:
         return None
     hh, mm = parts
-    if not (hh.isdigit() and mm.isdigit()):
+    if not (1 <= len(hh) <= 2 and len(mm) == 2 and hh.isdecimal() and mm.isdecimal()):
         return None
     hours = int(hh)
     minutes = int(mm)

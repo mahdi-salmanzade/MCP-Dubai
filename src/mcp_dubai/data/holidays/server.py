@@ -17,7 +17,8 @@ mcp: FastMCP = FastMCP("holidays")
 @mcp.tool
 async def uae_holidays(year: int | None = None) -> dict[str, object]:
     """
-    List all UAE federal public holidays for a Gregorian year.
+    List shared UAE public holidays for a Gregorian year. Extra days off for
+    ministries and federal entities appear in `additional_federal_holidays`.
 
     Lunar holidays (Eid al-Fitr, Eid al-Adha, Hijri New Year, Mawlid,
     Arafat Day) are returned with `provisional: true` until the relevant
@@ -40,7 +41,8 @@ async def uae_holidays(year: int | None = None) -> dict[str, object]:
 @mcp.tool
 async def uae_next_holiday(from_date_str: str | None = None) -> dict[str, object]:
     """
-    Find the next confirmed UAE public holiday on or after a reference date.
+    Find the next confirmed shared UAE public holiday on or after a reference date.
+    Earlier federal closures appear in `earlier_federal_holidays`.
 
     An earlier unannounced lunar-date candidate is returned separately as
     `next_provisional_candidate`; it is not presented as a confirmed day off.
@@ -65,7 +67,8 @@ async def is_uae_holiday(date_str: str) -> dict[str, object]:
 
     Returns:
         Dict with `date`, tri-state `is_holiday`, `determination`, and
-        `holiday`. `is_holiday` is null for an unannounced provisional date.
+        `holiday`. A null `is_holiday` means the date is provisional or
+        sector-specific. For sector-specific dates, check `by_sector`.
     """
     return await tools.is_uae_holiday(date_str=date_str)
 

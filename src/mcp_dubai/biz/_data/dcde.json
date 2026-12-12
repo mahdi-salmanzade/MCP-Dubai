@@ -1,6 +1,6 @@
 {
   "domain": "dcde",
-  "knowledge_date": "2026-11-26",
+  "knowledge_date": "2026-12-12",
   "full_review_date": "2026-10-13",
   "volatility": "medium",
   "verify_at": "https://www.dubaichamberdigital.com",
@@ -191,36 +191,39 @@
       "prize_per_category_aed": 550000,
       "prize_per_category_usd": 150000,
       "ai_agent_of_the_year_aed": 1000000,
-      "prize_pool_note": "Unresolved as of 2026-10-20. Dubai Media Office and the DCDE launch release cite a pool exceeding AED 2.5 million: AED 550,000 for each of four category winners, plus AED 1 million and the Dubai AI Agent of the Year title for one of them. The official championship FAQ states USD 750,000 in total grants, USD 150,000 per category winner, and unspecified additional funding for the AI Agent of the Year. No official source reconciles the two.",
-      "eligibility_summary": "Open worldwide to individuals and teams (up to 6 members), technical or non-technical, no minimum age; free to enter; ideas, prototypes and early MVPs accepted; submissions in English. Entrants submit an AI-agent prototype, pitch deck and demo video.",
+      "prize_pool_note": "The DCDE FAQ lists USD 750,000 in grants, with USD 150,000 for each of four winners and extra funding for the AI Agent of the Year. The launch announcement gave AED 550,000 per winner and AED 1 million for the overall winner. The sources do not clarify whether that AED 1 million includes the category grant. Do not add the USD and AED amounts.",
+      "eligibility_summary": "Free entry worldwide for individuals or teams of up to six. No minimum age or technical background is required. Each team member registers separately. Submit in English. Eligible entries include original ideas, prototypes and early MVPs. Existing businesses can propose a new agent or capability. The agent must not already be fully commercialised.",
       "registration_status": "open",
       "registration_opened": "2026-10-07",
-      "registration_close_note": "The official championship page (timeline and FAQ, rechecked 2026-10-20) now consistently says registration closes in January 2027; on 2026-10-13 its FAQ still said December 2026. The 7 October launch releases from Dubai Media Office and DCDE still say December 2026. Treat January 2027 as the organiser's current position, but register early because no exact day is published.",
+      "registration_close_note": "The DCDE timeline and general FAQ give January 2027, without an exact day. The team FAQ refers to November and December, and the 7 October launch announcement said December 2026. Register early and check the organiser page for the final deadline.",
       "indicative_timeline": {
         "submission": "2027-01",
         "semi_final_pitch_day": "2027-03",
         "finalists_announced": "2027-03",
         "grand_final": "first week of May 2027",
+        "registration_close": "2027-01",
         "semi_finalists_announced": "2027-01 (24 teams), per both the official timeline and FAQ",
-        "registration_close": "2027-01"
+        "tech_accelerator_starts": "2027-01"
       },
       "url": "https://www.dubaichamberdigital.com/en/create-ai-agents",
       "source_urls": [
         "https://mediaoffice.ae/en/news/2026/october/07-10/hamdan-bin-mohammed-launches-create-ai-agents-championship",
         "https://www.dubaichamberdigital.com/en/create-ai-agents",
         "https://www.dubaichamberdigital.com/en/e/dcde_news_detailed_page/29577/6375737",
-        "https://www.dubaichamberdigital.com/en/e/dcde_news_detailed_page/29577/6652658"
+        "https://www.dubaichamberdigital.com/en/e/dcde_news_detailed_page/29577/6652658",
+        "https://www.wam.ae/en/article/c2mg2qf-hamdan-bin-mohammed-launches-create-agents"
       ],
-      "verified_as_of": "2026-10-20",
+      "verified_as_of": "2026-12-12",
       "prize_pool_usd_total": 750000,
       "registration_close_official_page": "2027-01",
-      "submission_status": "Registration is open; the official page says registrants will be notified when submissions open.",
+      "submission_status": "The organiser lists January 2027 for submitting an agent prototype, pitch deck and demo video. Registrants will be notified when submissions open. The FAQ allows multiple applications from one registration.",
       "participant_perks": {
         "lovable_platform_credits": "Under a DCDE MoU signed on 19 October 2026, Lovable will provide platform credits, funded by Dubai Chambers, to Create AI Agents Championship participants. Amounts and how to claim them were not published.",
         "source_urls": [
           "https://www.dubaichamberdigital.com/en/e/dcde_news_detailed_page/29577/6652658"
         ]
-      }
+      },
+      "grand_final_requirement": "The 12 finalists must demonstrate a fully functional AI agent live on stage."
     },
     {
       "id": "agentic_ai_private_sector_programme",
@@ -372,6 +375,6 @@
       "https://mediaoffice.ae/en/news/2026/january/22-01/dubai-chamber-of-digital-economy-digital-startups"
     ]
   },
-  "previous_knowledge_date": "2026-10-20",
-  "last_refresh_scope": "Targeted refresh of 2026-11-26: news since 2026-10-20 only. Added the 3 November 2026 DCDE MoU with Alibaba Cloud (training through Dubai Chambers Academy, startup credits and mentorship, enterprise pilots) to the agentic_ai_private_sector_programme record, from the DCDE newsroom. Added a chamber_ai_hub record: Dubai Chambers launched the Chamber AI Hub marketplace on 26 October 2026 (22 AI agents across seven functional areas, target of 100 agents over two years, sandbox trial and complimentary credits for members), from the Dubai Chambers release. Checked with no change: the official Create AI Agents Championship page still says registration closes in January 2027 with no exact day, still states USD 750,000 in total grants (USD 150,000 per category winner plus unspecified additional funding for the AI Agent of the Year) and still says registrants will be notified when submissions open; no official source reconciles this with the over AED 2.5 million in the 7 October releases, so the dispute stands and that record is untouched. The DCDE newsroom shows no item since 20 October other than the Alibaba Cloud MoU; no new DCDE cohort or deadline found (FRWRDx not rechecked beyond its URL loading). Unverified: a WAM item of 18 November 2026 headlined as DCDE targeting 100 AI agents within 18 months could not be read (the Dubai Chambers release says two years), so that timeline is not recorded. All pack URLs were link-checked: dubaifoundershq.com still returns HTTP 403 (bot blocking, kept); antler.co/apply redirects to antler.co/pitch and loads; no dead links. Not a full re-verification of every field in this pack; full_review_date is preserved."
+  "previous_knowledge_date": "2026-11-26",
+  "last_refresh_scope": "Targeted refresh of 2026-12-12 covering the Create AI Agents Championship. Rechecked team registration, January submission timing, grant wording and the live demonstration requirement against the organiser page. The exact closing date and grant total remain unresolved. Other programmes and membership fees retain their earlier review dates."
 }

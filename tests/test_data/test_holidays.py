@@ -46,9 +46,30 @@ class TestUaeHolidays:
         assert data["year"] == 2027
         assert isinstance(data["holidays"], list)
         assert len(data["holidays"]) == len(HOLIDAYS_2027)
-        assert len(data["holidays"]) == 12
+        assert len(data["holidays"]) == 13
         assert "dataset_note" in data
-        assert "2026-11-26" in str(data["dataset_note"])
+        assert HOLIDAY_DATA_DATE in str(data["dataset_note"])
+
+    async def test_conditional_fourth_day_of_eid_is_provisional(self) -> None:
+        result = await tools.is_uae_holiday("2027-03-12")
+        assert result["data"]["is_holiday"] is None
+        assert result["data"]["determination"] == "provisional_candidate"
+        assert "10 March" in result["data"]["holiday"]["note"]
+
+    @pytest.mark.parametrize("day", ["2026-05-25", "2026-12-04"])
+    async def test_additional_federal_days_are_separate_from_shared_holidays(
+        self, day: str
+    ) -> None:
+        calendar = (await tools.uae_holidays(2026))["data"]
+        assert day not in {h["date"] for h in calendar["holidays"]}
+        assert day in {h["date"] for h in calendar["additional_federal_holidays"]}
+        answer = (await tools.is_uae_holiday(day))["data"]
+        assert answer["is_holiday"] is None
+        assert answer["determination"] == "sector_specific"
+        assert answer["by_sector"] == {"federal_government": True, "private": False}
+        upcoming = (await tools.uae_next_holiday(day))["data"]
+        assert upcoming["earlier_federal_holidays"] == [answer["holiday"]]
+        assert upcoming["next_holiday"]["date"] > day
 
     @pytest.mark.asyncio
     async def test_includes_new_year(self) -> None:
@@ -185,6 +206,11 @@ class TestUaeHolidays:
 
 
 class TestUaeNextHoliday:
+    async def test_does_not_skip_an_entire_uncovered_year(self) -> None:
+        result = await tools.uae_next_holiday("2025-01-01")
+        assert result["success"] is False
+        assert "No curated holiday data for 2025" in result["error"]
+
     @pytest.mark.asyncio
     async def test_finds_next_holiday_after_reference(self) -> None:
         result = await tools.uae_next_holiday(from_date_str="2026-06-01")

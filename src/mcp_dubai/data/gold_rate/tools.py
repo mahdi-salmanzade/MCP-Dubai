@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
+import math
+import re
+
 import httpx
+from lxml import etree, html
 
 from mcp_dubai._shared.errors import now_iso, upstream_error_response
 from mcp_dubai._shared.health import mark_failure as mark_upstream_failure
@@ -42,27 +46,55 @@ def _ok(data: dict[str, object]) -> dict[str, object]:
     )
 
 
-def _parse_rates(page: str) -> dict[str, float]:
-    """Extract karat -> AED/gram pairs from the page, keyed like "24k"."""
+def _parse_price(value: str) -> float | None:
+    """Reject malformed thousands separators and non-positive or non-finite prices."""
+    if not re.fullmatch(r"(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)(?:\.[0-9]+)?", value.strip()):
+        return None
+    price = float(value.replace(",", ""))
+    return price if math.isfinite(price) and price > 0 else None
+
+
+def _parse_page(page: str) -> tuple[dict[str, float], str | None, str | None]:
+    """Read the DJG rate card or the earlier list, keeping each layout's own timestamp."""
     rates: dict[str, float] = {}
-    for karat, value in constants.KARAT_RATE_RE.findall(page):
+    if "djg-ratecard" in page:
         try:
-            rates[f"{int(karat)}k"] = float(value.replace(",", ""))
-        except ValueError:
-            continue
-    return rates
+            cards = html.fromstring(page).find_class("djg-ratecard")
+        except (etree.ParserError, ValueError):
+            return {}, None, None
+        for card in cards:
+            if not any(
+                re.search(r"\bAED\s*/\s*Gram\b", meta.text_content(), re.I)
+                for meta in card.find_class("djg-ratecard__meta")
+            ):
+                continue
+            # A change amount can precede the actual price. Only read data-rate
+            # from the same row as the karat and ignore other numbers on the page.
+            for row in card.iter("li"):
+                labels = row.find_class("djg-ratecard__karat")
+                value = row.find("strong[@data-rate]")
+                if not labels or value is None:
+                    continue
+                karat = labels[0].text_content().strip().lower()
+                if karat not in {"24k", "22k", "21k", "18k", "14k"}:
+                    continue
+                price = _parse_price(value.get("data-rate"))
+                if price is not None:
+                    rates[karat] = price
+            hints = card.find_class("djg-ratecard__updated")
+            hint = " ".join(hints[0].text_content().split()) if hints else None
+            return rates, None, hint
 
-
-def _parse_rate_date(page: str) -> str | None:
-    """Extract the current rate date (YYYY-MM-DD) from the date dropdown."""
-    match = constants.RATE_DATE_RE.search(page)
-    return match.group(1) if match else None
-
-
-def _parse_updated_hint(page: str) -> str | None:
-    """Extract the "Updated N minutes ago" hint, whitespace-normalised."""
-    match = constants.UPDATED_HINT_RE.search(page)
-    return " ".join(match.group(1).split()) if match else None
+    # Older pages include an explicit date in the dropdown.
+    for karat, value in constants.KARAT_RATE_RE.findall(page):
+        price = _parse_price(value)
+        if price is not None:
+            rates[f"{int(karat)}k"] = price
+    date_match = constants.RATE_DATE_RE.search(page)
+    hint_match = constants.UPDATED_HINT_RE.search(page)
+    rate_date = date_match.group(1) if date_match else None
+    hint = " ".join(hint_match.group(1).split()) if hint_match else None
+    return rates, rate_date, hint
 
 
 async def dubai_gold_rate() -> dict[str, object]:
@@ -74,7 +106,7 @@ async def dubai_gold_rate() -> dict[str, object]:
 
     Returns:
         Dict with `rates_aed_per_gram` keyed by karat ("24k" ... "14k"),
-        `rate_date` (YYYY-MM-DD), `updated_hint`, `update_schedule`,
+        `rate_date` (YYYY-MM-DD when published), `updated_hint`, `update_schedule`,
         `attribution`, and `disclaimer`.
     """
     client = GoldRateClient()
@@ -84,7 +116,7 @@ async def dubai_gold_rate() -> dict[str, object]:
         mark_upstream_failure(_UPSTREAM, str(exc))
         return upstream_error_response(exc, verify_at=_VERIFY_AT, source=_SOURCE)
 
-    rates = _parse_rates(page)
+    rates, rate_date, updated_hint = _parse_page(page)
     if len(rates) < constants.MIN_KARAT_RATES:
         mark_upstream_failure(_UPSTREAM, f"parse_error: only {len(rates)} karat rates found")
         return _fail(
@@ -103,8 +135,8 @@ async def dubai_gold_rate() -> dict[str, object]:
     return _ok(
         {
             "rates_aed_per_gram": rates,
-            "rate_date": _parse_rate_date(page),
-            "updated_hint": _parse_updated_hint(page),
+            "rate_date": rate_date,
+            "updated_hint": updated_hint,
             "update_schedule": _UPDATE_SCHEDULE,
             "attribution": _ATTRIBUTION,
             "disclaimer": _DISCLAIMER,

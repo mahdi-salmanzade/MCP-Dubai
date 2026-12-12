@@ -23,7 +23,7 @@ from pathlib import Path
 
 import pytest
 
-from mcp_dubai._shared.constants import uae_today
+from mcp_dubai._shared.constants import KNOWLEDGE_DATE, uae_today
 
 _DATA_DIR = Path(__file__).resolve().parents[2] / "src" / "mcp_dubai" / "biz" / "_data"
 
@@ -104,6 +104,7 @@ def test_freshness_script_covers_all_domains_and_preserves_full_review_age() -> 
     assert freshness.MAX_AGE_DAYS == {"high": 100, "medium": 190, "stable": 365}
     audit_rows = freshness.audit()
     assert len(audit_rows) == 19
+    assert max(str(row["knowledge_date"]) for row in audit_rows) == KNOWLEDGE_DATE
     assert {row["source_kind"] for row in audit_rows} == {"json", "code"}
     domains = {str(row["domain"]) for row in audit_rows}
     assert {"setup_advisor", "data_analyst", "arabic_writer"}.issubset(domains)
@@ -113,14 +114,13 @@ def test_freshness_script_covers_all_domains_and_preserves_full_review_age() -> 
     assert funding["targeted_refresh"] is False
     assert funding["full_review_date"] == "2026-11-26"
     # A scope written by a same-day full review is not reported as targeted.
-    same_day = rows["ip_trademark.json"]
-    assert same_day["full_review_date"] == same_day["knowledge_date"]
-    assert same_day["targeted_refresh"] is False
+    assert funding["full_review_date"] == funding["knowledge_date"]
+    assert funding["last_refresh_scope"]
     # A later targeted refresh keeps the older full-review date.
     tax = rows["tax_compliance.json"]
     assert tax["targeted_refresh"] is True
     assert tax["full_review_date"] == "2026-10-20"
-    assert tax["previous_knowledge_date"] == "2026-10-20"
+    assert tax["previous_knowledge_date"] == "2026-11-26"
 
     # A targeted update does not mask an old full-pack review.
     targeted = freshness._row(

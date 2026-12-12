@@ -137,11 +137,21 @@ class TestBootstrap:
         assert snap["open_meteo"]["features"] == ["open_meteo"]
         assert snap["open_meteo"]["status"] == "unknown"
 
-    def test_cbuae_base_rate_is_pre_marked_blocked(self) -> None:
+    def test_base_rate_audit_status_yields_to_session_results(self) -> None:
         reset_upstream_registry()
-        snap = {u["name"]: u for u in get_upstream_registry().snapshot()}
-        assert snap["cbuae_base_rate"]["status"] == "blocked"
-        assert "Cloudflare" in str(snap["cbuae_base_rate"]["reason"])
+        registry = get_upstream_registry()
+
+        def base_rate() -> dict[str, object]:
+            return next(u for u in registry.snapshot() if u["name"] == "cbuae_base_rate")
+
+        assert base_rate()["status"] == "working"
+        assert base_rate()["success_count"] == 0
+        assert base_rate()["last_success"] is None
+        registry.mark_failure("cbuae_base_rate", "HTTP 403")
+        assert base_rate()["status"] == "blocked"
+        registry.mark_success("cbuae_base_rate")
+        assert base_rate()["status"] == "working"
+        assert base_rate()["reason"] is None
 
     def test_fcsc_is_pre_marked_blocked(self) -> None:
         reset_upstream_registry()

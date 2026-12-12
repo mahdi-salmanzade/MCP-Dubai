@@ -12,14 +12,8 @@ under Cabinet Resolution 27/2024 it is a national observance (a minute of
 silence at 11:30) with NO day off, and it does not appear on the official
 u.ae public holidays list. Do not re-add it as a holiday entry.
 
-2027 note: no official Cabinet-approved 2027 holiday calendar has been
-published as of 2026-11-26 (re-checked against u.ae, last updated
-2026-10-29). Media lists of "2027 holidays" are predictions, not decisions. All 2027 lunar dates are astronomical
-expectations subject to moon sighting and MOHRE/FAHR confirmation.
-
-Knowledge date: 2026-11-26 (targeted re-check: still no 2027 calendar; FAHR
-announced the Eid Al Etihad 2026 federal government holiday on 2026-11-13;
-2026-09-05 corrected the Prophet's Birthday observance).
+The 2026-12-12 check covered the sector-specific 2026 holidays and the
+2027 Eid Al Fitr window. Lunar dates for 2027 remain provisional.
 Sources:
 - https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays
 - https://uaelegislation.gov.ae/en/legislations/2595 (Cabinet Resolution 27/2024)
@@ -45,11 +39,39 @@ class Holiday(TypedDict):
     source_url: NotRequired[str]
 
 
-HOLIDAY_DATA_DATE: Final[str] = "2026-11-26"
+HOLIDAY_DATA_DATE: Final[str] = "2026-12-12"
+
+_FAHR_ADHA = (
+    "https://www.fahr.gov.ae/en/news/the-federal-authority-for-human-resources-"
+    "announces-the-eid-al-adha-holiday-for-the-federal-government-from-may-25-29-2026/"
+)
+_FAHR_ETIHAD = (
+    "https://www.fahr.gov.ae/en/news/federal-government-holiday-for-the-"
+    "uaes-55th-eid-al-etihad-to-run-from-2-to-4-december-2026/"
+)
+
+# These additional federal closures are separate from the common holiday list.
+FEDERAL_ONLY: Final[dict[str, dict[str, str]]] = {
+    "2026-05-25": {
+        "name": "Additional federal holiday for Arafat Day and Eid Al Adha",
+        "federal_source_url": _FAHR_ADHA,
+        "private_source_url": (
+            "https://mohre.gov.ae/en/media-center/news/18/5/2026/"
+            "mohre-announces-private-sector-holiday-for-eid-al-adha-from-26-to-29-may"
+        ),
+    },
+    "2026-12-04": {
+        "name": "Additional federal holiday for Eid Al Etihad",
+        "federal_source_url": _FAHR_ETIHAD,
+        "private_source_url": (
+            "https://www.mohre.gov.ae/en/media-center/news/13/11/2026/"
+            "2-and-3-december-2026-declared-as-official-holiday-for-the-private-sector"
+        ),
+    },
+}
 
 
-# 2026 UAE federal public holidays. Observed dates confirmed through the
-# Prophet's Birthday (August), including the transferred day off.
+# 2026 public holidays common to federal and private employees.
 HOLIDAYS_2026: Final[list[Holiday]] = [
     {
         "name": "New Year's Day",
@@ -107,6 +129,7 @@ HOLIDAYS_2026: Final[list[Holiday]] = [
             "2026-05-25 off (FAHR circular, holiday 25-29 May); the private "
             "sector holiday ran 26-29 May (MOHRE circular)."
         ),
+        "source_url": _FAHR_ADHA,
     },
     {
         "name": "Eid Al Adha",
@@ -171,18 +194,11 @@ HOLIDAYS_2026: Final[list[Holiday]] = [
         "provisional": False,
         "category": "fixed",
         "note": (
-            "Fixed 2-3 December holiday under Cabinet Resolution 27/2024; in "
-            "2026 these fall on Wednesday and Thursday. On 2026-11-13 FAHR "
-            "announced that the federal government holiday runs from Wednesday "
-            "2 to Friday 4 December, with work resuming on Monday 7 December. "
-            "The private sector holiday is reported as 2 and 3 December only "
-            "(MOHRE, via press reports); 4 December is not listed here because "
-            "it applies to federal government entities."
+            "MoHRE confirmed 2 and 3 December for private sector employees. "
+            "FAHR confirmed 2 to 4 December for ministries and federal entities, "
+            "with work resuming on Monday 7 December."
         ),
-        "source_url": (
-            "https://www.fahr.gov.ae/en/news/federal-government-holiday-for-the-"
-            "uaes-55th-eid-al-etihad-to-run-from-2-to-4-december-2026/"
-        ),
+        "source_url": _FAHR_ETIHAD,
     },
     {
         "name": "Eid Al Etihad (UAE National Day) Holiday",
@@ -194,9 +210,7 @@ HOLIDAYS_2026: Final[list[Holiday]] = [
 ]
 
 
-# 2027 UAE federal public holidays. No official Cabinet-approved 2027
-# calendar exists as of 2026-11-26; all lunar dates are astronomical
-# expectations and flagged provisional=True.
+# The 2027 lunar entries are possible days off, subject to confirmation.
 HOLIDAYS_2027: Final[list[Holiday]] = [
     {
         "name": "New Year's Day",
@@ -206,12 +220,14 @@ HOLIDAYS_2027: Final[list[Holiday]] = [
         "category": "fixed",
     },
     {
-        "name": "Eid Al Fitr",
+        "name": "Eid Al Fitr Holiday",
         "name_ar": "عيد الفطر",
         "date": "2027-03-09",
         "provisional": True,
         "category": "lunar",
         "official_observance_announced": False,
+        "note": "Could be 30 Ramadan or 1 Shawwal, depending on moon sighting.",
+        "source_url": "https://www.thenationalnews.com/news/uae/2026/09/09/ramadan-2027-dates-eid-al-fitr-holiday/",
     },
     {
         "name": "Eid Al Fitr Holiday",
@@ -228,6 +244,16 @@ HOLIDAYS_2027: Final[list[Holiday]] = [
         "provisional": True,
         "category": "lunar",
         "official_observance_announced": False,
+    },
+    {
+        "name": "Eid Al Fitr Holiday",
+        "name_ar": "عيد الفطر",
+        "date": "2027-03-12",
+        "provisional": True,
+        "category": "lunar",
+        "official_observance_announced": False,
+        "note": "Only a candidate if 1 Shawwal falls on 10 March.",
+        "source_url": "https://www.thenationalnews.com/news/uae/2026/09/09/ramadan-2027-dates-eid-al-fitr-holiday/",
     },
     {
         "name": "Arafat Day",
@@ -297,9 +323,9 @@ HOLIDAYS_2027: Final[list[Holiday]] = [
 # Year-level caveats surfaced alongside the holiday list by the tools layer.
 DATASET_NOTES: Final[dict[int, str]] = {
     2027: (
-        "No official Cabinet-approved 2027 holiday calendar has been "
-        "published as of 2026-11-26. All 2027 lunar dates are astronomical "
-        "expectations subject to moon sighting and MOHRE/FAHR confirmation."
+        f"As of {HOLIDAY_DATA_DATE}, 2027 lunar observances await moon sighting "
+        "and official confirmation. The projected Eid Al Fitr break runs from "
+        "9 to 11 March if Ramadan lasts 29 days, or 9 to 12 March if it lasts 30 days."
     ),
 }
 

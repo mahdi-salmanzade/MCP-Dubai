@@ -36,11 +36,10 @@ class DfmClient:
 
     async def stocks(self) -> list[dict[str, Any]]:
         """
-        Fetch every listed security (458 records as of 2026-09-05).
+        Fetch every listed security.
 
         The server ignores query parameters, so callers filter client-side.
-        The ticker symbol lives in `id`; `name` was null for all records when
-        rechecked on 2026-09-05.
+        The ticker symbol lives in `id`. Names can be null.
         """
         async with HttpClient() as client:
             response = await client.get(constants.STOCKS_URL)

@@ -8,9 +8,9 @@ FEATURE_META: dict[str, object] = {
         "UAE intellectual property and trademark registration via the "
         "Ministry of Economy and Tourism (MOET, formerly Ministry of "
         "Economy). Includes Cabinet Resolution 102 of 2025 fee schedule "
-        "with 50% SME discount."
+        "for eligible SMEs and industrial property exemptions under Resolution 136 of 2026."
     ),
     "tier": 2,
     "requires_auth": False,
-    "source_url": "https://moet.gov.ae",
+    "source_url": "https://www.moet.gov.ae",
 }

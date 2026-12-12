@@ -40,7 +40,7 @@ async def prayer_times_for(
     with the matching Hijri and Gregorian dates.
 
     Args:
-        city: City name (default Dubai). Use this OR coordinates.
+        city: City name, e.g. Dubai. Use this OR coordinates.
         country: Country name. Defaults to "United Arab Emirates".
         latitude: Latitude in decimal degrees, -90 to 90.
         longitude: Longitude in decimal degrees, -180 to 180.

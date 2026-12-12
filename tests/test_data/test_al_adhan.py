@@ -2,16 +2,18 @@
 Tests for the al_adhan feature.
 
 Real Al-Adhan response shapes captured from
-https://api.aladhan.com/v1/timingsByCity?city=Dubai&country=United+Arab+Emirates&method=8
+https://api.aladhan.com/v1/timingsByCity/12-04-2026?city=Dubai&country=United+Arab+Emirates&method=8
 """
 
 from __future__ import annotations
+
+from datetime import date
 
 import pytest
 import respx
 from httpx import Response
 
-from mcp_dubai.data.al_adhan import constants, tools
+from mcp_dubai.data.al_adhan import client, constants, tools
 
 # ----------------------------------------------------------------------------
 # Fixture builders
@@ -106,10 +108,14 @@ def _date_conversion_payload() -> dict[str, object]:
 
 
 class TestPrayerTimesFor:
+    @pytest.fixture(autouse=True)
+    def freeze_dubai_date(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setattr(client, "uae_today", lambda: date(2026, 4, 12))
+
     @pytest.mark.asyncio
     @respx.mock
     async def test_by_city_returns_timings(self) -> None:
-        route = respx.get(constants.TIMINGS_BY_CITY).mock(
+        route = respx.get(f"{constants.TIMINGS_BY_CITY}/12-04-2026").mock(
             return_value=Response(200, json=_timings_payload())
         )
 
@@ -125,12 +131,29 @@ class TestPrayerTimesFor:
         assert data["date"]["hijri"]["year"] == "1447"
         assert data["date"]["gregorian"]["year"] == "2026"
         assert data["meta"]["timezone"] == "Asia/Dubai"
+        assert data["meta"]["latitude"] == 25.2048
         assert result["source"] == "api.aladhan.com"
 
     @pytest.mark.asyncio
     @respx.mock
+    async def test_omits_placeholder_city_coordinates(self) -> None:
+        payload = _timings_payload()
+        payload["data"]["meta"].update(latitude=8.8888888, longitude=7.7777777)
+        respx.get(f"{constants.TIMINGS_BY_CITY}/12-04-2026").mock(
+            return_value=Response(200, json=payload)
+        )
+
+        result = await tools.prayer_times_for(city="Dubai")
+
+        meta = result["data"]["meta"]
+        assert meta["timezone"] == "Asia/Dubai"
+        assert "latitude" not in meta
+        assert "longitude" not in meta
+
+    @pytest.mark.asyncio
+    @respx.mock
     async def test_by_city_sends_method_and_school_params(self) -> None:
-        route = respx.get(constants.TIMINGS_BY_CITY).mock(
+        route = respx.get(f"{constants.TIMINGS_BY_CITY}/12-04-2026").mock(
             return_value=Response(200, json=_timings_payload())
         )
 
@@ -147,7 +170,7 @@ class TestPrayerTimesFor:
     @pytest.mark.asyncio
     @respx.mock
     async def test_by_coords_calls_timings_endpoint(self) -> None:
-        route = respx.get(constants.TIMINGS).mock(
+        route = respx.get(f"{constants.TIMINGS}/12-04-2026").mock(
             return_value=Response(200, json=_timings_payload())
         )
 
@@ -163,15 +186,38 @@ class TestPrayerTimesFor:
 
     @pytest.mark.asyncio
     @respx.mock
-    async def test_with_explicit_date_formats_ddmmyyyy(self) -> None:
-        route = respx.get(constants.TIMINGS_BY_CITY).mock(
+    @pytest.mark.parametrize("use_coords", [True, False])
+    async def test_explicit_date_goes_in_path(
+        self, use_coords: bool, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        # A date query parameter is ignored by Al-Adhan and returns today's times.
+        monkeypatch.setattr(client, "uae_today", lambda: date(2026, 12, 12))
+        endpoint = constants.TIMINGS if use_coords else constants.TIMINGS_BY_CITY
+        route = respx.get(f"{endpoint}/12-04-2026").mock(
             return_value=Response(200, json=_timings_payload())
         )
 
-        await tools.prayer_times_for(city="Dubai", date_str="2026-04-12")
+        if use_coords:
+            result = await tools.prayer_times_for(
+                latitude=25.2048, longitude=55.2708, date_str="2026-04-12"
+            )
+        else:
+            result = await tools.prayer_times_for(city="Dubai", date_str="2026-04-12")
 
-        params = route.calls.last.request.url.params
-        assert params["date"] == "12-04-2026"
+        assert result["success"] is True
+        assert "date" not in route.calls.last.request.url.params
+
+    @pytest.mark.asyncio
+    @respx.mock
+    async def test_rejects_response_for_another_date(self) -> None:
+        respx.get(f"{constants.TIMINGS_BY_CITY}/13-04-2026").mock(
+            return_value=Response(200, json=_timings_payload())
+        )
+
+        result = await tools.prayer_times_for(city="Dubai", date_str="2026-04-13")
+
+        assert result["success"] is False
+        assert "date" in str(result["error"])
 
     @pytest.mark.asyncio
     async def test_no_city_no_coords_returns_fail(self) -> None:
@@ -188,7 +234,7 @@ class TestPrayerTimesFor:
     @pytest.mark.asyncio
     @respx.mock
     async def test_rate_limit_returns_structured_error(self) -> None:
-        respx.get(constants.TIMINGS_BY_CITY).mock(
+        respx.get(f"{constants.TIMINGS_BY_CITY}/12-04-2026").mock(
             return_value=Response(429, text="Too Many Requests")
         )
 
@@ -202,7 +248,9 @@ class TestPrayerTimesFor:
     @pytest.mark.asyncio
     @respx.mock
     async def test_malformed_success_payload_returns_structured_error(self) -> None:
-        respx.get(constants.TIMINGS_BY_CITY).mock(return_value=Response(200, text="not json"))
+        respx.get(f"{constants.TIMINGS_BY_CITY}/12-04-2026").mock(
+            return_value=Response(200, text="not json")
+        )
 
         result = await tools.prayer_times_for(city="Dubai")
 
@@ -214,7 +262,7 @@ class TestPrayerTimesFor:
     @pytest.mark.asyncio
     @respx.mock
     async def test_empty_success_payload_returns_structured_error(self) -> None:
-        respx.get(constants.TIMINGS_BY_CITY).mock(return_value=Response(204))
+        respx.get(f"{constants.TIMINGS_BY_CITY}/12-04-2026").mock(return_value=Response(204))
 
         result = await tools.prayer_times_for(city="Dubai")
 
@@ -225,7 +273,9 @@ class TestPrayerTimesFor:
     @respx.mock
     @pytest.mark.parametrize("payload", [{"code": 200}, ["unexpected"]])
     async def test_missing_data_envelope_returns_structured_error(self, payload: object) -> None:
-        respx.get(constants.TIMINGS_BY_CITY).mock(return_value=Response(200, json=payload))
+        respx.get(f"{constants.TIMINGS_BY_CITY}/12-04-2026").mock(
+            return_value=Response(200, json=payload)
+        )
 
         result = await tools.prayer_times_for(city="Dubai")
 
@@ -235,7 +285,7 @@ class TestPrayerTimesFor:
     @pytest.mark.asyncio
     @respx.mock
     async def test_schema_invalid_data_returns_structured_error(self) -> None:
-        respx.get(constants.TIMINGS_BY_CITY).mock(
+        respx.get(f"{constants.TIMINGS_BY_CITY}/12-04-2026").mock(
             return_value=Response(200, json={"code": 200, "data": {}})
         )
 

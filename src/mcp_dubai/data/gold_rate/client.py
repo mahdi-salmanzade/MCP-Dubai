@@ -14,8 +14,8 @@ class GoldRateClient:
         Fetch the server-rendered homepage HTML.
 
         The retail rates are embedded in the page markup (the site's JSON
-        API is WAF-blocked), so the caller parses this HTML with the
-        tolerant regexes in `constants`. The request carries a
+        API is WAF-blocked), so the caller parses this HTML directly.
+        The request carries a
         desktop-browser User-Agent with the project UA appended; see the
         constants module docstring for the rationale.
         """
