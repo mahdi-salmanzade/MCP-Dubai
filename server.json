@@ -3,7 +3,7 @@
   "name": "io.github.mahdi-salmanzade/mcp-dubai",
   "title": "MCP Dubai",
   "description": "Dubai and UAE public data plus curated business setup knowledge across 120 MCP tools.",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "websiteUrl": "https://github.com/mahdi-salmanzade/MCP-Dubai",
   "repository": {
     "url": "https://github.com/mahdi-salmanzade/MCP-Dubai",
@@ -14,7 +14,7 @@
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "mcp-dubai",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
