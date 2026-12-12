@@ -13,13 +13,9 @@ mcp: FastMCP = FastMCP("createapps")
 @mcp.tool
 async def createapps_championship() -> dict[str, object]:
     """
-    Return Create Apps Championship details for the current cycle.
+    Return the concluded Create Apps Championship Cycle 3 schedule and winners.
 
-    Operated by DCDE. Cycle 3 registration is closed and the competition is
-    ongoing in its finalist phase. Twelve finalists were announced on
-    14 April 2026, and the official structured timeline schedules the finals
-    for 7 October 2026. The page's stale FAQ says April 2026, so the returned
-    record flags that inconsistency and advises reconfirming before travel.
+    See submission_guide for the successor Create AI Agents Championship.
     """
     return await tools.createapps_championship()
 
@@ -27,10 +23,8 @@ async def createapps_championship() -> dict[str, object]:
 @mcp.tool
 async def submission_guide() -> dict[str, object]:
     """
-    Return submission guidance for Create Apps Championship.
-
-    Includes evaluation criteria, application URL, and the full program
-    list (Championship, Emirati Training Academy, Learning Lab).
+    Return Create Apps guidance and the full program list, including
+    Create AI Agents Championship registration, eligibility, and prizes.
     """
     return await tools.submission_guide()
 
@@ -38,11 +32,7 @@ async def submission_guide() -> dict[str, object]:
 _TOOLS: list[ToolMeta] = [
     ToolMeta(
         name="createapps_championship",
-        description=(
-            "Create Apps Championship details. Cycle 3 registration is closed, "
-            "12 finalists are in the ongoing finalist phase, and the structured "
-            "timeline schedules the finals for 7 October 2026."
-        ),
+        description="Create Apps Championship Cycle 3 timeline, finalists and winners.",
         feature="createapps",
         tier=TIER_BIZ,
         tags=[
@@ -58,12 +48,18 @@ _TOOLS: list[ToolMeta] = [
     ),
     ToolMeta(
         name="submission_guide",
-        description="Create Apps Championship submission guidance and evaluation criteria.",
+        description=(
+            "Create Apps submission guidance and Create AI Agents Championship "
+            "registration, eligibility, timeline and prizes."
+        ),
         feature="createapps",
         tier=TIER_BIZ,
         tags=[
             "submission",
             "create apps",
+            "create ai agents",
+            "championship",
+            "registration",
             "evaluation criteria",
             "application",
             "guide",

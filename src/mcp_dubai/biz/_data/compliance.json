@@ -1,6 +1,6 @@
 {
   "domain": "compliance",
-  "knowledge_date": "2026-10-20",
+  "knowledge_date": "2026-12-12",
   "full_review_date": "2026-07-02",
   "volatility": "medium",
   "verify_at": "https://uaefiu.gov.ae/en",
@@ -45,7 +45,7 @@
       "Proliferation financing added as a standalone offence category"
     ],
     "dfsa_alignment": "DFSA (DIFC) AML rulebook aligned with Federal Decree-Law 10 of 2025 effective 2026-03-02.",
-    "regulator": "Supervision depends on activity and jurisdiction: MOET, Ministry of Justice, DFSA or FSRA for the DNFBP categories described here.",
+    "regulator": "Supervision depends on the activity and jurisdiction. Relevant authorities include MOET, the Ministry of Justice, GCGRA, DFSA and FSRA.",
     "portal": "goAML",
     "portal_url": "https://services.uaefiu.gov.ae/goaml/",
     "applies_to": "DNFBPs (Designated Non-Financial Businesses and Professions)",
@@ -53,32 +53,94 @@
       {
         "category": "Real estate brokers",
         "registration_required": true,
-        "notes": "Must register on goAML, file Suspicious Transaction Reports (STRs)."
+        "notes": "Brokers and agents are covered when completing a property purchase, sale or related settlement for a client.",
+        "aliases": [
+          "real_estate",
+          "real_estate_broker",
+          "broker",
+          "brokers",
+          "real_estate_agent",
+          "real_estate_agents"
+        ]
       },
       {
         "category": "Dealers in precious metals and stones",
         "registration_required": true,
-        "notes": "DPMSR reporting applies at AED 55,000 or more: cash transactions with individuals and cash or wire-transfer transactions with entities, subject to FIU rules. Suspicious transactions require reporting regardless of amount.",
-        "source_note": "The FIU DPMS goAML report-submission guide previously cited for the individual and entity transaction split returned HTTP 404 on 2026-10-20 and was removed. MOET's DNFBP Guidelines (March 2026) still require CDD for occasional transactions of AED 55,000 or more and list DPMSRs among goAML reports; the cash and wire split was not re-verified on a current FIU page."
+        "notes": "Article 3(3) covers single or linked cash transactions totalling AED 55,000 or more. Check FIU rules separately for DPMS reports. Suspicious transactions require reporting regardless of amount.",
+        "source_note": "The FIU DPMS goAML report-submission guide previously cited for the individual and entity transaction split returned HTTP 404 on 2026-10-20 and was removed. MOET's DNFBP Guidelines (March 2026) still require CDD for occasional transactions of AED 55,000 or more and list DPMSRs among goAML reports; the cash and wire split was not re-verified on a current FIU page.",
+        "aliases": [
+          "precious_metals",
+          "precious_stones",
+          "precious_metals_and_stones",
+          "dpms"
+        ]
       },
       {
         "category": "Auditors",
         "registration_required": true,
-        "notes": "Register on goAML, conduct customer due diligence, and apply enhanced due diligence where the risk or applicable rule requires it."
+        "notes": "Register on goAML, conduct customer due diligence, and apply enhanced due diligence where the risk or applicable rule requires it.",
+        "aliases": [
+          "auditor",
+          "audit"
+        ]
       },
       {
         "category": "Corporate service providers",
         "registration_required": true,
-        "notes": "Setup firms, PRO agencies, registered agents."
+        "notes": "Check the specific client services under Article 3(5), such as incorporation or providing a registered office.",
+        "aliases": [
+          "corporate_service_provider",
+          "csp"
+        ]
       },
       {
         "category": "Trust and company service providers",
-        "registration_required": true
+        "registration_required": true,
+        "notes": "Article 3(5) covers specified services for clients, including incorporation, registered offices and arranging directors, trustees or nominee shareholders.",
+        "aliases": [
+          "trust_company_service_provider",
+          "trust_company_service_providers",
+          "trust_and_company_service_provider",
+          "company_and_trust_service_provider",
+          "company_and_trust_service_providers",
+          "trust_service_provider",
+          "trust_service_providers",
+          "company_service_provider",
+          "company_service_providers",
+          "tcsp"
+        ]
       },
       {
         "category": "Lawyers, notaries, and legal professionals",
         "registration_required": true,
-        "notes": "When acting on behalf of clients in financial transactions."
+        "notes": "Article 3(4) covers preparing or carrying out specified client transactions involving real estate, funds, accounts, company contributions, legal arrangements or purchases and sales of businesses.",
+        "aliases": [
+          "lawyer",
+          "lawyers",
+          "notary",
+          "notaries",
+          "legal_professional",
+          "legal_professionals"
+        ]
+      },
+      {
+        "category": "Independent accountants",
+        "registration_required": true,
+        "notes": "Article 3(4) covers preparing or carrying out specified client transactions involving real estate, funds, accounts, company contributions, legal arrangements or purchases and sales of businesses.",
+        "aliases": [
+          "independent_accountant",
+          "accountant",
+          "accountants"
+        ]
+      },
+      {
+        "category": "Commercial gaming operators",
+        "registration_required": true,
+        "notes": "Article 3(1) covers single or linked financial transactions totalling AED 11,000 or more. Transactions involving only gaming chips or gaming instruments are excluded.",
+        "aliases": [
+          "commercial_gaming",
+          "commercial_gaming_operator"
+        ]
       }
     ],
     "fines_aed": {
@@ -88,6 +150,9 @@
     },
     "vara_separate": "Crypto / virtual asset businesses in Dubai fall under VARA Law 4 of 2022, V2.0 Rulebook effective 19 June 2025. Travel Rule applies. Monero and Zcash are banned. Federal Decree-Law 10 of 2025 now also covers virtual assets at the federal AML level.",
     "source_urls": [
+      "https://www.moj.gov.ae/assets/6b3e3bf7/cabinet-resolution-no-134-of-2025-regarding-the-executive-regulations-of-federal-decree-law-no-639053857268671601.aspx",
+      "https://www.moj.gov.ae/assets/2f9be1b3/guideline-for-law-firms-and-legal-consultancy-offices-on-combating-money-laundering-639069438392780227.aspx",
+      "https://www.gcgra.gov.ae/en/legislation-compliance/legislation/",
       "https://uaelegislation.gov.ae/en/legislations/3314",
       "https://rulebook.centralbank.ae/en/rulebook/federal-decree-law-no-10-2025-regarding-anti-money-laundering-and-combating-financing",
       "https://www.whitecase.com/insight-alert/uae-enacts-new-aml-law-what-are-key-changes-and-what-does-mean-your-business",
@@ -117,8 +182,9 @@
       "h2_2026_deadline": "2026-12-31",
       "h2_2026_deadline_status": "UPCOMING. The second-half 1% increment is due by 31 December 2026, bringing total growth for the year to 2%.",
       "next_deadline": "2026-12-31",
-      "post_2026_note": "No Emiratisation targets beyond end-2026 have been announced as of 2026-10-20 on the MOHRE Emiratisation targets page. The current programme runs to a 10% skilled-role rate at end-2026; treat any 2027 target as unannounced rather than zero.",
+      "post_2026_note": "The MoHRE notice of 30 October 2026 confirms the 2026 year-end target only. No 2027 target was found in the MoHRE materials checked on 12 December 2026. Verify future targets with MoHRE.",
       "source_urls_h2": [
+        "https://mohre.gov.ae/en/media-center/news/30/10/2026/mohre-calls-on-private-sector-to-fast-track-emiratisation-efforts-achieve-targets-before-end-of",
         "https://gulfnews.com/uae/meet-emiratisation-targets-by-december-31-or-face-fines-warns-mohre-1.500322794",
         "https://mohre.gov.ae/en/guidance-and-awareness-portal-new/emiratisation-targets"
       ]
@@ -227,6 +293,6 @@
       "notes": "GDPR-aligned."
     }
   },
-  "previous_knowledge_date": "2026-09-28",
-  "last_refresh_scope": "Targeted refresh of 2026-10-20: searched for AML/CFT, goAML, UBO, ESR, PDPL and Emiratisation instruments dated 28 September to 20 October 2026. Changed: the federal PDPL regulator now records that the 14 June 2026 Artificial Intelligence and Data Authority takes over the UAE Data Office's functions (Dubai Media Office), the dead dataoffice.gov.ae regulator URL (DNS failure) is replaced with the u.ae data protection page, and an executive_regulations_status field records that no PDPL executive regulations were found on primary sources; the dead FIU DPMS goAML guide (HTTP 404) was removed from the AML sources with a note on the DPMS entry (MOET's March 2026 DNFBP Guidelines still give the AED 55,000 CDD threshold). Checked with no change: European Commission adequacy list (UAE, DIFC and ADGM still not listed, latest item 23 July 2026), MOHRE Emiratisation targets page (no 2027 target), no amendment to Federal Decree-Law 10 of 2025 or Cabinet Resolution 134 of 2025 found, no new UBO or ESR instrument. The 5 October 2026 UAE FIU and VARA MoU was noted (no new obligation). uaelegislation.gov.ae, whitecase.com and hsfkramer.com returned HTTP 403 and the goAML portal HTTP 401 to automated checks (blocked, not dead). Still unverified: PDPL executive regulations and which body enforces the PDPL after the June 2026 restructuring. Not a full re-verification of every field in this pack; full_review_date is preserved."
+  "previous_knowledge_date": "2026-10-20",
+  "last_refresh_scope": "Targeted refresh of 2026-12-12. Checked the DNFBP categories in Article 3 of Cabinet Resolution 134 of 2025, added commercial gaming operators and independent accountants, and clarified when covered activities trigger obligations. Added the MoHRE notice confirming the 31 December 2026 target for employers with at least 50 workers. Other compliance topics and charges were not reviewed."
 }

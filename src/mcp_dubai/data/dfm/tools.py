@@ -189,8 +189,8 @@ async def dfm_list_securities(search: str = "") -> dict[str, object]:
 
     Args:
         search: Optional substring matched case-insensitively against each
-            security's symbol or name (the upstream returns null names as
-            of 2026-09-05, so symbol is the practical filter). Empty lists
+            security's symbol or name. Prefer symbols because the upstream
+            can return null names. An empty string lists
             the first 50 securities alphabetically.
 
     Returns:

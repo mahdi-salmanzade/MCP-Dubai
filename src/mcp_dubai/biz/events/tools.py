@@ -53,7 +53,7 @@ async def startup_events(category: str | None = None) -> dict[str, object]:
 
 
 async def gitex_info() -> dict[str, object]:
-    """Return GITEX Global 2026 details and venue."""
+    """Return the GITEX Global 2026 details and the announced 2027 dates."""
     events = _all_events()
     for e in events:
         if str(e.get("id", "")) == "gitex_global_2026":

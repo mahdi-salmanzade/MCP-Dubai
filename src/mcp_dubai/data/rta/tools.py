@@ -238,11 +238,9 @@ async def rta_gtfs_static_url() -> dict[str, object]:
     """
     Return download details for the RTA GTFS static feed.
 
-    The direct FILE download (Dubai Pulse file store) is anonymous: no
-    credentials needed. Only the query API (`rta_gtfs-open-api` on
-    apis.data.dubai, or the legacy api.dubaipulse.gov.ae host) requires
-    OAuth credentials. The old Transitland mirror is dead (HTTP 401 since
-    2026, and its archived data is from 2021).
+    The anonymous Dubai Pulse archive failed the latest download check.
+    This tool returns the recorded URL and its last verified build details.
+    The separate query API requires OAuth credentials.
 
     NOTE: There is no GTFS-RT (real-time) feed for Dubai RTA.
     """
@@ -253,18 +251,16 @@ async def rta_gtfs_static_url() -> dict[str, object]:
                 "download_url": RTA_GTFS_DOWNLOAD_URL,
                 "download_auth_required": False,
                 "availability_note": (
-                    "Intermittent as of 2026-10-13: the apex-host URL above delivered "
-                    "a valid 7z archive on most tries but sometimes returns an HTTP 400 "
-                    "HTML page; the www host requested directly returned HTTP 400. "
-                    "Retry, and check the file size (about 10 MB) before extracting. "
-                    "This URL helper does not probe availability."
+                    "On 2026-12-12 the anonymous download redirected to the www host "
+                    "and returned HTTP 500 on all four attempts. It worked on 2026-11-26. "
+                    "This helper returns the recorded URL without probing availability."
                 ),
                 "archive_format": "7z",
                 "archive_size_mb_approx": 10.4,
                 "extraction_hint": (
-                    "The download is a 7-zip archive, NOT a plain zip, and is "
-                    "served with a wrong text/html Content-Type. Extract with "
-                    "py7zr (Python) or bsdtar."
+                    "Check for a successful HTTP response and a valid 7z archive "
+                    "before extracting with py7zr (Python) or bsdtar. The server "
+                    "has labelled valid archives as text/html."
                 ),
                 "feed_version_note": (
                     f"Archive contains {constants.GTFS_FEED_VERSION} (feed "
@@ -289,9 +285,9 @@ async def rta_gtfs_static_url() -> dict[str, object]:
                     }
                 ],
                 "tip": (
-                    "Use download_url for an anonymous, no-credentials copy "
-                    "of the static GTFS feed. Use the credentialed query API "
-                    "only if you need row-level filtering."
+                    "If the download fails, use data_dubai_search(query='gtfs') "
+                    "to check the current RTA catalogue entry. That tool returns "
+                    "metadata only."
                 ),
             },
             source="curated (www.dubaipulse.gov.ae file store)",

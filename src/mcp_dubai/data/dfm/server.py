@@ -115,10 +115,9 @@ _TOOLS: list[ToolMeta] = [
     ToolMeta(
         name="dfm_list_securities",
         description=(
-            "Search or list the 458 securities on the Dubai Financial "
-            "Market by symbol or name substring (max 50 results, reports "
-            "total; catalog count rechecked 2026-09-05). Keyless; not "
-            "investment advice."
+            "Search or list Dubai Financial Market securities by symbol "
+            "or name substring. Returns up to 50 results and the total "
+            "match count. Keyless. Not investment advice."
         ),
         feature="dfm",
         tier=TIER_OPEN,

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import pytest
 
+from mcp_dubai.biz.createapps import tools as createapps_tools
 from mcp_dubai.biz.dcde import tools as dcde_tools
 from mcp_dubai.biz.events import tools as events_tools
 from mcp_dubai.biz.parkin import tools as parkin_tools
@@ -41,7 +42,7 @@ class TestDcde:
         assert cycle["registration_status"] == "closed"
         assert cycle["dubai_app_of_the_year"] == "POP by Kwelio"
         assert dates["finals"] == "2026-10-07"
-        assert dcde_tools.KNOWLEDGE.knowledge_date == "2026-11-26"
+        assert dcde_tools.KNOWLEDGE.full_review_date == "2026-10-13"
 
     @pytest.mark.asyncio
     async def test_create_ai_agents_successor(self) -> None:
@@ -52,6 +53,14 @@ class TestDcde:
         assert data["registration_status"] == "open"
         assert data["prize_per_category_aed"] == 550000
         assert data["registration_close_official_page"] == "2027-01"
+
+    async def test_agent_championship_agrees_across_tools(self) -> None:
+        program_id = "create_ai_agents_championship"
+        chamber = (await dcde_tools.dcde_programs(program_id))["data"]
+        guide = (await createapps_tools.submission_guide())["data"]
+        record = next(p for p in guide["all_programs"] if p["id"] == program_id)
+        # DCDE also supplies the programme operator.
+        assert {k: v for k, v in chamber.items() if k != "operator"} == record
 
     @pytest.mark.asyncio
     async def test_unknown_program(self) -> None:
@@ -121,6 +130,8 @@ class TestEvents:
         assert dates["start"] == "2026-12-07"
         assert dates["end"] == "2026-12-11"
         assert "Expo City" in str(data["venue"])
+        assert data["status"] == "held"
+        assert data["next_edition_2027"]["dates"] == {"start": "2027-12-06", "end": "2027-12-09"}
 
     @pytest.mark.asyncio
     async def test_ens_calendar_returns_supernova_0x(self) -> None:
@@ -130,12 +141,14 @@ class TestEvents:
         supernova = data["supernova_format"]
         assert isinstance(supernova, dict)
         assert supernova["name"] == "Supernova 0X"
-        # The official page lists equity-free cash by stage again (checked 2026-11-26).
+        assert data["status"] == "held"
+        assert supernova["timeline"]["semifinalists_announced"] == "2026-12-05"
         assert supernova["prize_pool_usd"] == 115000
         assert "series_a" in supernova["prizes_by_stage"]
         applications = data["applications"]
         assert isinstance(applications, dict)
         assert applications["close"] == "2026-11-23"
+        assert applications["status"] == "closed"
 
     @pytest.mark.asyncio
     async def test_ens_dates_sit_inside_gitex_week(self) -> None:
@@ -147,8 +160,19 @@ class TestEvents:
         assert dates["start"] == "2026-12-08"
         assert dates["end"] == "2026-12-10"
 
+    @pytest.mark.asyncio
+    async def test_active_events_cover_the_last_review_date(self) -> None:
+        result = await events_tools.startup_events()
+        data = result["data"]
+        assert isinstance(data, dict)
+        for event in data["events"]:
+            if event.get("status") == "in_progress":
+                dates = event["dates"]
+                assert dates["start"] <= events_tools.KNOWLEDGE.knowledge_date <= dates["end"]
+
     def test_knowledge_date_refreshed(self) -> None:
-        assert events_tools.KNOWLEDGE.knowledge_date == "2026-11-26"
+        assert events_tools.KNOWLEDGE.knowledge_date == "2026-12-12"
+        assert events_tools.KNOWLEDGE.previous_knowledge_date == "2026-11-26"
 
 
 class TestParkin:

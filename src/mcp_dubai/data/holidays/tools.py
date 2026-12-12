@@ -8,6 +8,7 @@ from mcp_dubai._shared.constants import uae_today
 from mcp_dubai._shared.schemas import ToolResponse
 from mcp_dubai.data.holidays.data import (
     DATASET_NOTES,
+    FEDERAL_ONLY,
     HOLIDAY_DATA_DATE,
     HOLIDAYS_BY_YEAR,
     Holiday,
@@ -29,7 +30,7 @@ def _is_provisional(holiday: Holiday) -> bool:
 
 async def uae_holidays(year: int | None = None) -> dict[str, object]:
     """
-    List all UAE federal public holidays for a given Gregorian year.
+    List shared UAE public holidays and any additional federal closures.
 
     `year` defaults to the current year in Asia/Dubai. A hard-coded default
     would silently keep returning an old calendar once that year ends.
@@ -65,6 +66,11 @@ async def uae_holidays(year: int | None = None) -> dict[str, object]:
     payload: dict[str, object] = {
         "year": year,
         "holidays": list(holidays),
+        "additional_federal_holidays": [
+            {"date": day, **entry}
+            for day, entry in FEDERAL_ONLY.items()
+            if _parse_iso(day).year == year
+        ],
         "note": (
             "Lunar holidays (provisional=true) need to be re-verified against "
             "MOHRE/FAHR circulars closer to the date."
@@ -96,7 +102,14 @@ async def uae_next_holiday(from_date_str: str | None = None) -> dict[str, object
             .model_dump()
         )
 
-    year_holidays = HOLIDAYS_BY_YEAR.get(reference.year, [])
+    if reference.year not in HOLIDAYS_BY_YEAR:
+        return (
+            ToolResponse[dict[str, object]]
+            .fail(error=f"No curated holiday data for {reference.year}.", source=_SOURCE)
+            .model_dump()
+        )
+
+    year_holidays = HOLIDAYS_BY_YEAR[reference.year]
     upcoming = [h for h in year_holidays if _parse_iso(h["date"]) >= reference]
 
     if not upcoming:
@@ -147,6 +160,13 @@ async def uae_next_holiday(from_date_str: str | None = None) -> dict[str, object
             "day off."
         )
 
+    if next_h is not None:
+        payload["earlier_federal_holidays"] = [
+            {"date": day, **entry}
+            for day, entry in FEDERAL_ONLY.items()
+            if reference.isoformat() <= day < next_h["date"]
+        ]
+
     return (
         ToolResponse[dict[str, object]]
         .ok(
@@ -183,7 +203,26 @@ async def is_uae_holiday(date_str: str) -> dict[str, object]:
             .model_dump()
         )
 
-    year_holidays = HOLIDAYS_BY_YEAR.get(target.year, [])
+    federal_day = FEDERAL_ONLY.get(target.isoformat())
+    if federal_day:
+        return (
+            ToolResponse[dict[str, object]]
+            .ok(
+                {
+                    "date": target.isoformat(),
+                    "is_holiday": None,
+                    "determination": "sector_specific",
+                    "by_sector": {"federal_government": True, "private": False},
+                    "holiday": {"date": target.isoformat(), **federal_day},
+                    "warning": "Federal employees had the day off. The private sector holiday excluded this date.",
+                },
+                source=_SOURCE,
+                retrieved_at=HOLIDAY_DATA_DATE,
+            )
+            .model_dump()
+        )
+
+    year_holidays = HOLIDAYS_BY_YEAR[target.year]
 
     for holiday in year_holidays:
         if holiday["date"] == target.isoformat():

@@ -18,9 +18,8 @@ The public surface:
 The `get_upstream_status()` meta tool in `server.py` reads from this
 registry and never probes endpoints proactively. Health comes from what
 has actually happened during the session, plus any static state declared
-at registration time (e.g. we know Cloudflare is blocking centralbank.ae
-base-rate today, so that upstream is registered with initial_status
-`blocked` until someone wires a live retry that succeeds).
+at registration time. Dated audit observations are starting points only.
+They do not count as calls made by this process.
 """
 
 from __future__ import annotations
@@ -255,18 +254,15 @@ def _bootstrap_known_upstreams(registry: UpstreamRegistry) -> None:
             "endpoint": "www.centralbank.ae/umbraco/Surface/Exchange",
             "requires_auth": False,
             "initial_status": "working",
-            "initial_reason": "English/Arabic parser verified on 2026-10-13; all 77 currencies mapped.",
+            "initial_reason": "Returned 77 currencies on 2026-12-12.",
             "features": ["cbuae"],
         },
         {
             "name": "cbuae_base_rate",
             "endpoint": "www.centralbank.ae/umbraco/Surface/InterestRate",
             "requires_auth": False,
-            "initial_status": "blocked",
-            "initial_reason": (
-                "Cloudflare bot protection seen through 2026-10-20 (HTTP 403). The "
-                "endpoint answered on 2026-11-26; status updates on the first call."
-            ),
+            "initial_status": "working",
+            "initial_reason": "Base rate retrieved on 2026-11-26 and 2026-12-12.",
             "features": ["cbuae"],
         },
         {
@@ -275,7 +271,7 @@ def _bootstrap_known_upstreams(registry: UpstreamRegistry) -> None:
             "requires_auth": False,
             "initial_status": "blocked",
             "initial_reason": (
-                "Cloudflare bot protection rechecked 2026-10-13 (HTTP 403). "
+                "Cloudflare bot protection rechecked 2026-12-12 (HTTP 403). "
                 "The same FCSC datasets are browsable on bayanat.ae."
             ),
             "features": ["fcsc_ckan"],
@@ -305,7 +301,8 @@ def _bootstrap_known_upstreams(registry: UpstreamRegistry) -> None:
             "name": "osm_overpass",
             "endpoint": "overpass-api.de",
             "requires_auth": False,
-            "initial_status": "unknown",
+            "initial_status": "degraded",
+            "initial_reason": "Intermittent HTTP 502 on 2026-12-12. A later query succeeded.",
             "features": ["osm_overpass"],
         },
         {
@@ -357,9 +354,8 @@ def _bootstrap_known_upstreams(registry: UpstreamRegistry) -> None:
             "requires_auth": False,
             "initial_status": "degraded",
             "initial_reason": (
-                "Anonymous download was intermittent on 2026-10-13 (the www host returned HTTP 400; the apex host "
-                "served the valid 7z on 3 of 4 tries). The old "
-                "transit.land mirror now returns 401."
+                "The anonymous download redirected to www and returned HTTP 500 "
+                "on 2026-12-12. The URL helper does not test the archive."
             ),
             "features": ["rta"],
         },
@@ -368,7 +364,7 @@ def _bootstrap_known_upstreams(registry: UpstreamRegistry) -> None:
             "endpoint": "api2.dfm.ae",
             "requires_auth": False,
             "initial_status": "working",
-            "initial_reason": "Undocumented anonymous JSON endpoints, rechecked 2026-10-13.",
+            "initial_reason": "Index, securities and quotes retrieved on 2026-12-12.",
             "features": ["dfm"],
         },
         {
@@ -376,7 +372,7 @@ def _bootstrap_known_upstreams(registry: UpstreamRegistry) -> None:
             "endpoint": "www.makani.ae/MakaniPublicDataService",
             "requires_auth": False,
             "initial_status": "working",
-            "initial_reason": "Official Dubai Municipality public SOAP service, verified 2026-10-13.",
+            "initial_reason": "Dubai Municipality public SOAP service verified on 2026-12-12.",
             "features": ["makani"],
         },
         {
@@ -384,9 +380,7 @@ def _bootstrap_known_upstreams(registry: UpstreamRegistry) -> None:
             "endpoint": "dubaicityofgold.com",
             "requires_auth": False,
             "initial_status": "working",
-            "initial_reason": (
-                "Server-rendered DJG retail rates page, parsed as HTML. Verified 2026-10-13."
-            ),
+            "initial_reason": "Parsed five retail rates from the DJG rate card on 2026-12-12.",
             "features": ["gold_rate"],
         },
         {
@@ -396,7 +390,7 @@ def _bootstrap_known_upstreams(registry: UpstreamRegistry) -> None:
             "initial_status": "working",
             "initial_reason": (
                 "Credential-free catalog metadata API on the portal that "
-                "replaced Dubai Pulse. Rechecked 2026-10-13."
+                "replaced Dubai Pulse. Rechecked 2026-12-12."
             ),
             "features": ["data_dubai"],
         },

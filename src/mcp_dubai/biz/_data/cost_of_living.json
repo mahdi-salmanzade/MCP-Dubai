@@ -1,11 +1,11 @@
 {
   "domain": "cost_of_living",
-  "knowledge_date": "2026-11-26",
+  "knowledge_date": "2026-12-12",
   "full_review_date": "2026-10-13",
   "volatility": "high",
   "verify_at": "https://dubailand.gov.ae",
   "currency": "AED",
-  "disclaimer": "Rents and groceries are ballpark ranges that drift with the market (the DLD Smart Rental Index is the canonical rent source), and 2026 has been unusually volatile (see inflation_context: Dubai CPI ran at about 5.5% year on year through mid-2026 and was back at 5.5% in October 2026; fuel prices peaked in October 2026 and fell slightly for November). The deterministic parts are the DEWA tariff slabs and housing fee, the VAT-inclusive Salik toll windows, and the monthly Fuel Price Committee announcements. The usual KHDA fee-increase cap is suspended for 2026-27 (full fee freeze). Always verify current figures with the official source before budgeting.",
+  "disclaimer": "Rents and groceries are ballpark ranges that drift with the market (the DLD Smart Rental Index is the canonical rent source), and 2026 has been unusually volatile (see inflation_context: Dubai CPI ran at about 5.5% year on year through mid-2026 and was back at 5.5% in October 2026; fuel prices fell in November and again in December after an October peak). The deterministic parts are the DEWA tariff slabs and housing fee, the VAT-inclusive Salik toll windows, and the monthly Fuel Price Committee announcements. The usual KHDA fee-increase cap is suspended for 2026-27 (full fee freeze). Always verify current figures with the official source before budgeting.",
   "inflation_context": {
     "volatility": "high",
     "note": "Dubai CPI inflation hit 5.5% year on year in May 2026 and peaked at about 5.7% in June, driven by the regional Strait of Hormuz disruption: transport and food led the spike. It eased to 5.3% in July, rose back to about 5.54% in August 2026 as transport (fuel up about 31% year on year) pushed prices up again, then eased to 5.03% in September (prices down 0.05% month on month on cheaper airfares and holiday packages, while transport was still up 14.7% year on year and food and drinks 8.05%). It jumped back to 5.5% in October 2026 (prices up 1.1% month on month) as the October petrol increase fed through: transport inflation reached 19.3% year on year and food and beverages 9.1%, while housing eased to 5.8%. Treat the rent and grocery ranges in this pack as extra-volatile for 2026.",
@@ -80,7 +80,7 @@
     "provider": "DEWA",
     "volatility": "medium",
     "verified_unchanged_as_of": "2026-07-02",
-    "verified_unchanged_note": "Tariff slabs and the 5% residential housing fee verified unchanged as of this date. Not re-verified on 2026-10-13: dewa.gov.ae returned HTTP 403 to automated access; secondary 2026 sources still cite the same 23/28/32/38 fils slabs and the 5% housing fee. Rechecked 2026-11-26: dewa.gov.ae still returns HTTP 403 and no DEWA tariff change announcement was found; the monthly fuel surcharge figure for November 2026 could not be read.",
+    "verified_unchanged_note": "The 2026-07-02 date covers the earlier review of the tariffs and housing fee. The tariff review on 2026-12-12 covers electricity, water, fuel surcharges and VAT only.",
     "electricity_slabs_fils_per_kwh": [
       {
         "range": "0-2000",
@@ -99,17 +99,17 @@
         "fils": 38
       }
     ],
-    "electricity_slab_note": "confirm higher slabs on the DEWA tariff calculator",
+    "electricity_slab_note": "DEWA charges progressively for monthly consumption. The rates exclude the monthly fuel surcharge and 5% VAT.",
     "water_first_slab_aed_per_imperial_gallon": 0.035,
-    "sewerage_rule": "Dubai Municipality sewerage fee of 2 fils per gallon in 2026 (1.5 fils in 2025, rising to 2.8 fils from January 2027)",
+    "sewerage_rule": "Dubai Municipality charges 2 fils per gallon in 2026 and 2.8 fils from 1 January 2027 for public sewerage and private networks it operates and supervises. Units occupied by UAE nationals are exempt.",
     "sewerage_fils_per_gallon": {
       "2025": 1.5,
       "2026": 2,
       "2027": 2.8
     },
-    "sewerage_rule_note": "Corrected on 2026-11-26. This field previously said '100% of the water charge', which no source supports. Dubai Municipality announced on 5 November 2024 a phased sewerage tariff of 1.5 fils per gallon from the start of 2025, 2 fils in 2026 and 2.8 fils from January 2027 (up from 1 fil), as reported by The National and Khaleej Times (secondary). The DEWA slab tariff page that should show the current rate returns HTTP 403 to automated access, so confirm the rate on a DEWA bill.",
+    "sewerage_rule_note": "Article 1 of Decree 47 of 2024 changes the rates in Article 3(1) and (2) of Decree 1 of 2015. Other private networks fall under a separate provision in Article 3(3). The exclusion for UAE nationals is in Article 2.",
     "vat_pct": 5,
-    "fuel_surcharge_note": "a monthly fuel surcharge applies and varies",
+    "fuel_surcharge_note": "DEWA revises the surcharge monthly. The published surcharge excludes 5% VAT.",
     "housing_fee": {
       "residential_pct_of_annual_rent": 5,
       "owner_occupied_basis": "5% of the RERA-assessed annual rental value",
@@ -128,8 +128,33 @@
     "source_urls": [
       "https://www.dewa.gov.ae/en/consumer/billing/tariff-calculator",
       "https://www.thenationalnews.com/news/uae/2024/11/05/new-sewerage-fees-announced-for-dubai",
-      "https://www.khaleejtimes.com/uae/dubai-to-increase-sewage-fees-for-the-first-time-in-10-years"
-    ]
+      "https://www.khaleejtimes.com/uae/dubai-to-increase-sewage-fees-for-the-first-time-in-10-years",
+      "https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
+      "https://www.dewa.gov.ae/en/consumer/useful-tools/consumer-faqs?id=m25-tab-18",
+      "https://dlp.dubai.gov.ae/Legislation%20Reference/2015/Decree%20No.%20%281%29%20of%202015.pdf",
+      "https://www.dm.gov.ae/wp-content/uploads/2024/12/%D9%85%D8%B1%D8%B3%D9%88%D9%85-%D8%B1%D9%82%D9%85-47-%D9%84%D8%B3%D9%86%D8%A9-2024-%D8%A8%D8%AA%D8%B9%D8%AF%D9%8A%D9%84-%D8%A7%D9%84%D9%85%D8%B1%D8%B3%D9%88%D9%85-%D8%B1%D9%82%D9%85-1-%D9%84%D8%B3%D9%86%D8%A9-2015-%D8%A8%D8%B4%D8%A3%D9%86-%D8%B1%D8%B3%D9%85-%D8%A7%D9%84%D8%B5%D8%B1%D9%81-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A.pdf"
+    ],
+    "tariffs_verified_as_of": "2026-12-12",
+    "water_slabs_aed_per_m3": [
+      {
+        "up_to_m3": 27,
+        "aed_per_m3": 7.7
+      },
+      {
+        "up_to_m3": 54,
+        "aed_per_m3": 8.8
+      },
+      {
+        "up_to_m3": null,
+        "aed_per_m3": 10.12
+      }
+    ],
+    "water_slab_note": "DEWA has billed water in cubic metres since March 2025. Residential rates apply progressively. The first-slab per-gallon figure is a rounded conversion for comparison only.",
+    "fuel_surcharge": {
+      "month": "2026-12",
+      "electricity_aed_per_kwh": 0.06,
+      "water_aed_per_m3": 1.1
+    }
   },
   "groceries": {
     "volatility": "high",
@@ -255,9 +280,9 @@
       "e_plus_91": 3.21,
       "diesel": 3.6
     },
-    "trend_note": "November 2026 prices fell for the first time after three monthly increases: petrol down AED 0.24 per litre (Super 98 AED 4.40 to 4.16, Special 95 AED 4.28 to 4.04, E-Plus 91 AED 4.21 to 3.97) and diesel down AED 0.05 (AED 4.80 to 4.75). October 2026 prices had risen sharply from September: petrol up AED 0.59 to 0.60 per litre (Super 98 AED 3.80 to 4.40, Special 95 AED 3.69 to 4.28, E-Plus 91 AED 3.61 to 4.21) and diesel up AED 0.50 (AED 4.30 to 4.80). September had risen AED 0.20 (petrol) and AED 0.50 (diesel) over August. Earlier snapshots are historical.",
+    "trend_note": "Compared with November, December 2026 prices fell by AED 0.88 per litre for each petrol grade and AED 0.51 per litre for diesel. November 2026 prices fell for the first time after three monthly increases: petrol down AED 0.24 per litre (Super 98 AED 4.40 to 4.16, Special 95 AED 4.28 to 4.04, E-Plus 91 AED 4.21 to 3.97) and diesel down AED 0.05 (AED 4.80 to 4.75). October 2026 prices had risen sharply from September: petrol up AED 0.59 to 0.60 per litre (Super 98 AED 3.80 to 4.40, Special 95 AED 3.69 to 4.28, E-Plus 91 AED 3.61 to 4.21) and diesel up AED 0.50 (AED 4.30 to 4.80). September had risen AED 0.20 (petrol) and AED 0.50 (diesel) over August. Earlier snapshots are historical.",
     "november_2026_status": "Announced on 2026-10-31, effective 2026-11-01 to 2026-11-30; see november_2026_snapshot.",
-    "december_2026_status": "Not yet announced as of 2026-11-26. The Fuel Price Committee normally announces on the last day of the month (expected about 2026-11-30, effective 2026-12-01). November 2026 rates remain the latest published figures; do not assume December values.",
+    "december_2026_status": "The committee announced the rates on 30 November 2026 for 1 to 31 December 2026.",
     "verify_at": "https://u.ae/en/information-and-services/environment-and-energy/water-and-energy/energy-and-fuel-prices",
     "source_urls": [
       "https://u.ae/en/information-and-services/environment-and-energy/water-and-energy/energy-and-fuel-prices",
@@ -266,7 +291,9 @@
       "https://gulfnews.com/business/energy/uae-petrol-diesel-prices-for-october-2026-announced-1.500692323",
       "https://www.khaleejtimes.com/uae/petrol-diesel-prices-october-2026-announced",
       "https://www.thenationalnews.com/business/energy/2026/10/31/uae-petrol-prices-defy-expectations-with-surprise-drop-in-november/",
-      "https://gulfnews.com/business/energy/uae-petrol-diesel-prices-for-november-2026-announced-1.500730427"
+      "https://gulfnews.com/business/energy/uae-petrol-diesel-prices-for-november-2026-announced-1.500730427",
+      "https://www.wam.ae/en/article/c3ilgt6-uae-petrol-diesel-prices-for-december-2026",
+      "https://www.thenationalnews.com/business/energy/2026/11/30/uae-slashes-petrol-prices-by-more-than-20-for-december/"
     ],
     "september_2026_snapshot": {
       "effective_from": "2026-09-01",
@@ -289,11 +316,18 @@
       "e_plus_91": 3.97,
       "diesel": 4.75
     },
-    "latest_snapshot_key": "november_2026_snapshot",
-    "latest_month": "2026-11",
-    "verified_as_of": "2026-11-26",
+    "latest_snapshot_key": "december_2026_snapshot",
+    "latest_month": "2026-12",
+    "verified_as_of": "2026-12-12",
     "november_2026_source_note": "November 2026 rates were announced on 2026-10-31 and read from The National and Gulf News (secondary; the two agree on all four grades). The WAM release page could not be read by automated fetch.",
-    "october_2026_source_note": "October 2026 rates were announced by the UAE Fuel Price Committee on 2026-09-30 and cross-checked in Gulf News and Khaleej Times; the WAM release for October was not located by search."
+    "october_2026_source_note": "October 2026 rates were announced by the UAE Fuel Price Committee on 2026-09-30 and cross-checked in Gulf News and Khaleej Times; the WAM release for October was not located by search.",
+    "december_2026_snapshot": {
+      "effective_from": "2026-12-01",
+      "super_98": 3.28,
+      "special_95": 3.16,
+      "e_plus_91": 3.09,
+      "diesel": 4.24
+    }
   },
   "schooling": {
     "volatility": "medium",
@@ -344,6 +378,6 @@
       "https://insurancehub.ae/blog/health-insurance-cost-uae-2026-by-age-emirate"
     ]
   },
-  "previous_knowledge_date": "2026-10-20",
-  "last_refresh_scope": "Targeted refresh of 2026-11-26: news since 2026-10-20 only. Fuel: added November 2026 retail prices (Super 98 AED 4.16, Special 95 AED 4.04, E-Plus 91 AED 3.97, diesel AED 4.75; announced 2026-10-31), read from The National and Gulf News (secondary; the WAM release page could not be read); latest_snapshot_key is now november_2026_snapshot. December 2026 prices are not yet announced (expected about 2026-11-30) and are not recorded. Inflation: added Dubai CPI for October 2026 (5.5% year on year, up 1.1% month on month; transport 19.3%, food and beverages 9.1%, housing 5.8%), as reported by EnterpriseAM on 2026-11-11 citing the Dubai Data and Statistics Establishment (secondary; official release file not located). Rents: added Cavendish Maxwell Q3 2026 figures as covered by Khaleej Times on 2026-11-02 (secondary; 21.4% of Q3 rental transactions at a lower rent, average AED 77.3 per sq ft per year in September); area ranges and the citywide 1BR average retained. Utilities: corrected sewerage_rule from '100% of the water charge' to the Dubai Municipality per-gallon tariff (2 fils per gallon in 2026, 2.8 fils from January 2027; announced 5 November 2024), from The National and Khaleej Times reports (secondary); the DEWA page that would confirm it returns HTTP 403. Checked with no change: RTA nol fare table on rta.ae (silver 3/5/7.5, red ticket 4/6/8.50, 30-day passes 140/230/350); no new Salik gate or permanent tariff change found (salik.ae still returns HTTP 403; press reported one-day event pricing on 15 November only, not read on a primary source and not recorded); no DEWA tariff announcement found; KHDA 2026-27 fee freeze not reversed and no 2027-28 decision announced; no new DHA health insurance rule found. Unverified: DEWA slabs, water rate, housing fee and the November fuel surcharge (dewa.gov.ae returns HTTP 403), DLD rental index figures, grocery and health insurance figures. All pack URLs were link-checked: dewa.gov.ae, salik.ae and pacificprime.com return HTTP 403 (bot blocking, kept); no dead links. Not a full re-verification of every field in this pack; full_review_date is preserved."
+  "previous_knowledge_date": "2026-11-26",
+  "last_refresh_scope": "Targeted refresh of 2026-12-12. Added the December fuel prices announced on 30 November, verified DEWA residential tariffs and December fuel surcharges, and checked the scope of Dubai sewerage charges against Decrees 1 of 2015 and 47 of 2024. The housing fee, sample bills and other sections retain their earlier review dates."
 }

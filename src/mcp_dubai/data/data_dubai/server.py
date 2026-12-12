@@ -115,7 +115,7 @@ _TOOLS: list[ToolMeta] = [
     ToolMeta(
         name="data_dubai_entities",
         description=(
-            "List the 76 issuing entities publishing on data.dubai (RTA, "
+            "List the issuing entities publishing on data.dubai (RTA, "
             "DEWA, Dubai Police, Dubai Municipality, and more), with an "
             "optional client-side name filter. Credential-free."
         ),

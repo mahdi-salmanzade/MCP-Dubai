@@ -1,9 +1,9 @@
-"""dubaicityofgold.com page constants and tolerant HTML regexes.
+"""dubaicityofgold.com page constants and legacy HTML regexes.
 
 Dubai City of Gold is the Dubai Jewellery Group's consumer site. Its
 homepage is server-rendered HTML that embeds the suggested retail gold
-rates; the site's JSON API is WAF-blocked, so this feature parses that
-HTML directly with tolerant regexes (no extra parser dependency).
+rates. The December 2026 rate card uses a data-rate attribute on each
+row, parsed with lxml. The regexes below support the earlier layout.
 
 User-Agent decision: requests go out with a desktop-browser User-Agent
 and the project user-agent appended. The WAF that blocks the JSON API

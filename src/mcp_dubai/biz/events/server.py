@@ -24,11 +24,8 @@ async def startup_events(category: str | None = None) -> dict[str, object]:
 @mcp.tool
 async def gitex_info() -> dict[str, object]:
     """
-    Return GITEX Global 2026 details and venue.
-
-    Confirmed 7 to 11 December 2026 in a split-venue format: GITEX Summit on
-    7 December at Dubai World Trade Centre, expo 8 to 11 December at the
-    Dubai Exhibition Centre, Expo City Dubai.
+    Return the GITEX Global 2026 schedule and venues, plus the announced
+    dates for the next edition.
     """
     return await tools.gitex_info()
 
@@ -36,12 +33,9 @@ async def gitex_info() -> dict[str, object]:
 @mcp.tool
 async def ens_calendar() -> dict[str, object]:
     """
-    Return Expand North Star 2026 calendar.
-
-    Edition 11, 8 to 10 December 2026 at Dubai Exhibition Centre.
-    Supernova 0X format with 3 venture tracks and in-kind prizes per stage
-    (no cash prize pool is advertised). Applications open 1 May 2026, close
-    1 November 2026; only exhibiting startups can apply.
+    Return the Expand North Star 2026 calendar and Supernova 0X details,
+    including the application window, competition stages and advertised
+    cash and in-kind prizes.
     """
     return await tools.ens_calendar()
 
@@ -75,10 +69,10 @@ _TOOLS: list[ToolMeta] = [
     ),
     ToolMeta(
         name="gitex_info",
-        description="GITEX Global 2026 details: world's largest tech and AI event in Dubai.",
+        description="GITEX Global 2026 schedule and venues in Dubai, plus the 2027 dates.",
         feature="events",
         tier=TIER_BIZ,
-        tags=["gitex", "tech conference", "dwtc", "expo city", "dubai", "2026"],
+        tags=["gitex", "tech conference", "dwtc", "expo city", "dubai", "2026", "2027"],
     ),
     ToolMeta(
         name="ens_calendar",

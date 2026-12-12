@@ -18,7 +18,7 @@ async def dcde_programs(program_id: str | None = None) -> dict[str, object]:
     Args:
         program_id: Optional program id, e.g., "dubai_founders_hq",
             "antler_residency", "frwrdx", "unicorn_30",
-            "create_apps_championship", "canva_partnership".
+            "create_ai_agents_championship", "create_apps_championship".
     """
     return await tools.dcde_programs(program_id=program_id)
 
@@ -28,9 +28,8 @@ async def chamber_membership() -> dict[str, object]:
     """
     Return Dubai chamber membership rules.
 
-    DCDE has no standalone membership scheme. Dubai Chamber of Commerce
-    membership is mandatory for mainland commercial license holders
-    (AED 700 to AED 2,200 annual fee tiers).
+    DCDE has no standalone membership scheme. Check the returned Dubai
+    Chamber of Commerce rules for eligibility, exemptions and fees.
     """
     return await tools.chamber_membership()
 
@@ -40,7 +39,7 @@ _TOOLS: list[ToolMeta] = [
         name="dcde_programs",
         description=(
             "Dubai Chamber of Digital Economy programs: Dubai Founders HQ, "
-            "Antler Residency, FRWRDx, Unicorn 30, Create Apps Championship."
+            "Antler Residency, FRWRDx, Unicorn 30, Create Apps and Create AI Agents."
         ),
         feature="dcde",
         tier=TIER_BIZ,
@@ -53,6 +52,7 @@ _TOOLS: list[ToolMeta] = [
             "unicorn",
             "founders hq",
             "create apps",
+            "create ai agents",
             "program",
         ],
     ),

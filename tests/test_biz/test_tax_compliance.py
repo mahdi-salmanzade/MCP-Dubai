@@ -228,7 +228,7 @@ class TestEInvoicing:
         assert rollout["government_entities_from"] == "2027-10-01"
         what_to_do_now = data["what_to_do_now"]
         assert isinstance(what_to_do_now, list)
-        assert len(what_to_do_now) >= 1
+        assert "deadline has passed" in what_to_do_now[0]
 
     @pytest.mark.asyncio
     async def test_status_reflects_live_pilot(self) -> None:
@@ -270,9 +270,9 @@ class TestEInvoicing:
         register = data["asp_register"]
         assert isinstance(register, dict)
         assert register["pre_approved_provider_count"] is None
-        assert register["accredited_provider_count"] == 88
+        assert register["accredited_provider_count"] == 91
         assert register["under_final_assessment_count"] == 0
-        assert register["as_of"] == "2026-11-26"
+        assert register["as_of"] == "2026-12-12"
         assert register["register_url"] == (
             "https://mof.gov.ae/en/about-us/initiatives/einvoicing/"
             "einvoicing-accredited-service-providers-asps/"
@@ -280,8 +280,8 @@ class TestEInvoicing:
         assert "56 of 2026" in register["criteria_note"]
         docs = data["technical_docs"]
         assert isinstance(docs, dict)
-        assert "V-1.1" in docs["guidelines"]
-        assert "V-1.0" in docs["mandatory_fields"]
+        assert "Guidelines V 2.1" in docs["guidelines"]
+        assert "Mandatory Fields V 1.1" in docs["mandatory_fields"]
         assert "PINT AE" in docs["format"]
 
     @pytest.mark.asyncio
@@ -295,6 +295,10 @@ class TestEInvoicing:
         assert amendments["effective_from"] == "2026-10-01"
         assert any("tax group" in c for c in amendments["changes"])
         assert "173 of 2026" in str(data["penalties_law_note"])
+        penalties = data["penalties"]
+        assert penalties["law"] == data["penalties_law"]
+        assert len(penalties["violations"]) == 4
+        assert penalties["violations"][0]["cap_aed_per_12_consecutive_months"] == 50_000
 
 
 class TestLatePaymentPenalty:
@@ -356,8 +360,9 @@ class TestKnowledge:
         knowledge = result["knowledge"]
         assert isinstance(knowledge, dict)
         assert knowledge["volatility"] == "high"
-        assert knowledge["knowledge_date"] == "2026-11-26"
-        assert knowledge["previous_knowledge_date"] == "2026-10-20"
+        assert knowledge["knowledge_date"] == "2026-12-12"
+        assert knowledge["previous_knowledge_date"] == "2026-11-26"
+        assert knowledge["full_review_date"] == "2026-10-20"
         assert "Cabinet Decision 173 of 2026" in knowledge["last_refresh_scope"]
 
     def test_registers_with_knowledge_registry(self) -> None:
@@ -381,7 +386,7 @@ class TestCuratedPackAugust2026:
 
     def test_knowledge_date_bumped(self) -> None:
         data = self._data()
-        assert data["knowledge_date"] == "2026-11-26"
+        assert data["knowledge_date"] == "2026-12-12"
 
     def test_tax_procedures_fdl_17_2025(self) -> None:
         data = self._data()
@@ -472,6 +477,8 @@ class TestCuratedPackAugust2026:
         registration = dmtt["registration_status"]
         assert isinstance(registration, dict)
         assert registration["first_return_expected_due"] == "2027-06-30"
+        assert registration["registration_deadline_transitional"] == "2026-11-30"
+        assert registration["registration_deadline_transitional_status"].startswith("PASSED")
         assert "confirm" in str(registration["status"]).lower()
         sports = ct["sports_entities_exemption"]
         assert isinstance(sports, dict)

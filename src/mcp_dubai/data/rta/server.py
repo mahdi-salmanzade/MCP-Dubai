@@ -72,9 +72,9 @@ async def rta_gtfs_static_url() -> dict[str, object]:
     """
     Return download details for the RTA GTFS static feed.
 
-    The direct file download is anonymous (a 7z archive, no credentials);
-    only the credentialed query API requires OAuth. The old Transitland
-    mirror is dead (HTTP 401, 2021-era data).
+    The recorded anonymous 7z archive failed its last download check.
+    Review availability and build date before using it. The separate
+    query API requires OAuth. The old Transitland mirror is outdated.
     No GTFS-RT (real-time) feed exists for Dubai RTA.
     """
     return await tools.rta_gtfs_static_url()

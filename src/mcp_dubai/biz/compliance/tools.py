@@ -18,15 +18,8 @@ def _block(name: str) -> dict[str, Any]:
     return item if isinstance(item, dict) else {}
 
 
-VALID_DNFBP_CATEGORIES = {
-    "real_estate",
-    "precious_metals",
-    "auditor",
-    "corporate_service_provider",
-    "trust_company_service_provider",
-    "lawyer",
-    "notary",
-}
+def _category_key(value: str) -> str:
+    return "_".join(value.casefold().replace("_", " ").replace("-", " ").split())
 
 
 async def aml_requirements(
@@ -35,33 +28,37 @@ async def aml_requirements(
     """
     Return AML/CFT requirements applicable to a business category.
 
-    Specifically flags DNFBP (Designated Non-Financial Business or
-    Profession) categories that must register on goAML.
+    Flag matches to DNFBP categories. The actual obligations depend on
+    the activities and thresholds in the matching category notes.
     """
     aml = _block("aml_cft")
     dnfbp_list = aml.get("dnfbp_categories", [])
     if not isinstance(dnfbp_list, list):
         dnfbp_list = []
 
-    matching: list[dict[str, Any]] = []
-    if business_category != "general":
-        needle = business_category.lower().replace("_", " ")
-        for cat in dnfbp_list:
-            if isinstance(cat, dict):
-                cat_name = str(cat.get("category", "")).lower()
-                if needle in cat_name:
-                    matching.append(cat)
-
-    is_dnfbp = len(matching) > 0
+    # Substrings match unrelated categories and miss irregular plurals like "notaries".
+    key = _category_key(business_category)
+    matching = [
+        cat
+        for cat in dnfbp_list
+        if isinstance(cat, dict)
+        and key
+        and (key == _category_key(cat.get("category", "")) or key in cat.get("aliases", ()))
+    ]
 
     return (
         ToolResponse[dict[str, object]]
         .ok(
             {
                 "business_category": business_category,
-                "is_dnfbp": is_dnfbp,
+                "is_dnfbp": bool(matching),
+                "assessment_scope": (
+                    "is_dnfbp indicates a category match only. Check the activities and "
+                    "thresholds in the notes before determining your obligations."
+                ),
                 "matching_categories": matching,
                 "all_dnfbp_categories": dnfbp_list,
+                "source_urls": aml.get("source_urls", []),
                 "law": aml.get("law"),
                 "law_in_force_since": aml.get("law_in_force_since"),
                 "implementing_regulation": aml.get("implementing_regulation"),
@@ -74,14 +71,16 @@ async def aml_requirements(
                 "vara_separate_note": aml.get("vara_separate"),
                 "next_steps": (
                     [
-                        "Register on goAML at https://services.uaefiu.gov.ae/goaml/",
+                        "Check the matching activity and threshold with your regulator. "
+                        "If covered, register on goAML at https://services.uaefiu.gov.ae/goaml/",
                         "Appoint a Money Laundering Reporting Officer (MLRO)",
                         "Implement KYC and Customer Due Diligence procedures",
                         "File Suspicious Transaction Reports (STRs) when triggered",
                     ]
-                    if is_dnfbp
+                    if matching
                     else [
-                        "Not a DNFBP category. AML rules still apply for high-value transactions."
+                        "No specific category matched. Review the listed activities with "
+                        "your regulator before assuming an exemption."
                     ]
                 ),
             },

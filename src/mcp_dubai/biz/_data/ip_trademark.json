@@ -1,6 +1,6 @@
 {
   "domain": "ip_trademark",
-  "knowledge_date": "2026-10-13",
+  "knowledge_date": "2026-12-12",
   "full_review_date": "2026-10-13",
   "volatility": "medium",
   "verify_at": "https://www.moet.gov.ae",
@@ -141,9 +141,9 @@
       "notes": "WIPO Global Brand Database is HTML, no public REST API. The old www3.wipo.int/branddb URL now redirects to branddb.wipo.int."
     }
   },
-  "recommended_approach": "Ship reference tools with canonical URLs and the fee schedule. Build a calculator for the SME discount. Do not promise programmatic trademark search.",
-  "previous_knowledge_date": "2026-09-05",
-  "last_refresh_scope": "Full review of 2026-10-13: every fee, date and URL rechecked against moet.gov.ae, WIPO Lex, WIPO Madrid news and gccpo.org. Changed today: Locarno Agreement marked in force since 6 October 2026 (accession 6 July 2026); MOET URLs moved to the www host (bare https hosts fail); WIPO Brand Database URL updated to branddb.wipo.int; dead WIPO INSPIRE GCC PDF replaced with GCCPO notices (Qatar added from 1 July 2023 confirmed); added late-payment fines, extra Cabinet Resolution 102 of 2025 fees (grievances, infringement complaint, renewals), People of Determination exemption, copyright registration fees (AED 50 per author, AED 200 per company, 3 working days) and Berne dates. Confirmed unchanged: trademark fees AED 750 / 750 / 5,000 (AED 6,500 total), AED 2,250 one-day examination, AED 350 inquiry, 20 working days, 30-day objection period, 50% National SME Programme discount, Madrid in force 28 December 2021. An undated report that trademark fees would double was searched again and not adopted (no primary source). Not verified: free basic search and UAE Pass requirement, the exact effective date (14 vs 15 November 2025) of Cabinet Resolution 102 of 2025, the 6 January 2021 GCC stop date, and uaelegislation.gov.ae pages (HTTP 403).",
+  "recommended_approach": "Check the current MOET service page for required documents and fees. Confirm any exemption with MOET before filing.",
+  "previous_knowledge_date": "2026-10-13",
+  "last_refresh_scope": "Targeted refresh of 2026-12-12 covering industrial property fee exemptions under Cabinet Resolution 136 of 2026, MOET industrial design filing requirements and the Locarno treaty dates. Earlier trademark fees, GCC patent routes and copyright guidance retain their prior review dates.",
   "industrial_design": {
     "locarno_agreement": {
       "accession_date": "2026-07-06",
@@ -154,6 +154,27 @@
         "https://www.wipo.int/wipolex/en/treaties/ShowResults?code=AE"
       ],
       "related_treaties_note": "WIPO Lex (rechecked 2026-10-13) also lists the UAE in the Nice Agreement (in force 18 April 2022), Paris Convention (19 September 1996) and PCT (10 March 1999); the UAE is not listed in the Hague Agreement."
+    },
+    "registration": {
+      "as_of": "2026-12-12",
+      "summary": "MOET requires a new design. Check how any public disclosure before filing affects eligibility.",
+      "documents": "Provide drawings in Arabic and English, a representative drawing and a description. Companies also need an assignment deed, a valid trade licence and a memorandum of association. Individuals resident abroad and companies registered outside the UAE need a power of attorney.",
+      "source_urls": [
+        "https://www.moet.gov.ae/en/w/renew-registration-of-industrial-property-age-2"
+      ]
     }
+  },
+  "industrial_property_fee_exemptions": {
+    "as_of": "2026-12-12",
+    "basis": "Cabinet Resolution No. 136 of 2026",
+    "effective_from": "2026-09-14",
+    "eligible_groups": [
+      "Student inventors",
+      "People of Determination"
+    ],
+    "scope": "MOET lists 11 services free for both groups, including patent and industrial design applications, publication of registration and annual protection fees for years 2 to 5. Each group has nine additional exemptions. Confirm the specific service and applicant eligibility with MOET before relying on a waiver.",
+    "source_urls": [
+      "https://www.moet.gov.ae/en/-/ministry-of-economy-and-tourism-reviews-cabinet-resolution-no.-136-of-2026-exempting-student-inventors-and-people-of-determination-from-certain-industrial-property-service-fees"
+    ]
   }
 }

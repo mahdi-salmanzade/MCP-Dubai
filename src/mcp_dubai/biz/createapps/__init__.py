@@ -5,9 +5,9 @@ from __future__ import annotations
 FEATURE_META: dict[str, object] = {
     "name": "createapps",
     "description": (
-        "Create Apps in Dubai initiative by DCDE: Championship (USD 720K "
-        "prize pool, 4 categories at USD 150K each), Emirati Training "
-        "Academy with Udacity, and Learning Lab content hub."
+        "Create Apps in Dubai programs from DCDE, including Create Apps "
+        "Championship results, the successor Create AI Agents Championship, "
+        "the Emirati Training Academy and the Learning Lab."
     ),
     "tier": 2,
     "requires_auth": False,

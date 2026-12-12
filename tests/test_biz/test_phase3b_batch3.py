@@ -58,6 +58,7 @@ class TestIpTrademark:
         data = result["data"]
         assert isinstance(data, dict)
         assert data["ip_type"] == "trademark"
+        assert "fee_exemptions" not in data["details"]
 
     @pytest.mark.asyncio
     async def test_new_unitary_gcc_patent_filings_are_unavailable(self) -> None:
@@ -68,7 +69,20 @@ class TestIpTrademark:
         assert gcc["new_unitary_gcc_applications_accepted"] is False
         assert gcc["unitary_filing_stopped_on"] == "2021-01-06"
         assert "UAE national route" in gcc["uae_filing_note"]
-        assert ip_tools.KNOWLEDGE.knowledge_date == "2026-10-13"
+        assert ip_tools.KNOWLEDGE.full_review_date == "2026-10-13"
+
+    @pytest.mark.parametrize("ip_type", ["patent", "industrial_design"])
+    async def test_industrial_property_exemptions(self, ip_type: str) -> None:
+        result = await ip_tools.ip_protection(ip_type=ip_type)
+        assert result["success"] is True
+        details = result["data"]["details"]
+        exemptions = details["fee_exemptions"]
+        assert exemptions["effective_from"] == "2026-09-14"
+        assert exemptions["eligible_groups"] == ["Student inventors", "People of Determination"]
+        assert "136-of-2026" in exemptions["source_urls"][0]
+        if ip_type == "industrial_design":
+            assert "drawings" in details["registration"]["documents"]
+            assert details["locarno_agreement"]["in_force_from"] == "2026-10-06"
 
     @pytest.mark.asyncio
     async def test_ip_protection_invalid_type(self) -> None:
@@ -178,6 +192,19 @@ class TestCreateApps:
         criteria = guide["evaluation_criteria"]
         assert isinstance(criteria, list)
         assert len(criteria) >= 3
+
+    @pytest.mark.asyncio
+    async def test_guide_links_to_successor_championship(self) -> None:
+        result = await createapps_tools.submission_guide()
+        data = result["data"]
+        assert isinstance(data, dict)
+        successor = next(
+            p for p in data["all_programs"] if p["id"] == "create_ai_agents_championship"
+        )
+        assert data["submission_guide"]["application_url"] == successor["url"]
+        assert successor["registration_close_official_page"] == "2027-01"
+        assert successor["indicative_timeline"]["tech_accelerator_starts"] == "2027-01"
+        assert "fully functional" in successor["grand_final_requirement"]
 
 
 class TestKnowledgeRegistration:

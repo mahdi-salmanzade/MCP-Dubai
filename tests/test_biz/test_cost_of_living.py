@@ -84,6 +84,24 @@ class TestDewaBillEstimate:
         assert len(slabs) == 4
 
     @pytest.mark.asyncio
+    async def test_residential_water_slabs_and_monthly_surcharge(self) -> None:
+        result = await tools.dewa_bill_estimate()
+        data = result["data"]
+        assert isinstance(data, dict)
+        assert data["water_slabs_aed_per_m3"] == [
+            {"up_to_m3": 27, "aed_per_m3": 7.7},
+            {"up_to_m3": 54, "aed_per_m3": 8.8},
+            {"up_to_m3": None, "aed_per_m3": 10.12},
+        ]
+        assert data["fuel_surcharge"] == {
+            "month": "2026-12",
+            "electricity_aed_per_kwh": 0.06,
+            "water_aed_per_m3": 1.1,
+        }
+        assert data["tariffs_verified_as_of"] > data["verified_unchanged_as_of"]
+        assert "UAE nationals" in data["sewerage_rule"]
+
+    @pytest.mark.asyncio
     async def test_housing_fee_present(self) -> None:
         result = await tools.dewa_bill_estimate(unit_size="1BR")
         data = result["data"]
@@ -169,6 +187,22 @@ class TestSalikTollEstimate:
         result = await tools.salik_toll_estimate(time_of_day="8 oclock")
         assert result["success"] is False
 
+    @pytest.mark.parametrize(
+        "value", ["²:00", "8:3", "0" * 5000 + ":00"], ids=["digit", "minutes", "long"]
+    )
+    @pytest.mark.asyncio
+    async def test_malformed_time_returns_an_error(self, value: str) -> None:
+        result = await tools.salik_toll_estimate(time_of_day=value)
+        assert result["success"] is False
+        assert "HH:MM" in str(result["error"])
+
+    @pytest.mark.asyncio
+    async def test_arabic_decimal_digits(self) -> None:
+        result = await tools.salik_toll_estimate(time_of_day="٨:٣٣")
+        assert result["success"] is True
+        assert isinstance(result["data"], dict)
+        assert result["data"]["window_applied"] == "peak"
+
     @pytest.mark.asyncio
     async def test_out_of_range_time_fails(self) -> None:
         result = await tools.salik_toll_estimate(time_of_day="25:99")
@@ -250,14 +284,29 @@ class TestFuelPriceGuide:
         assert "u.ae" in data["verify_at"]
 
     @pytest.mark.asyncio
+    async def test_latest_month_matches_most_recent_snapshot(self) -> None:
+        result = await tools.fuel_price_guide()
+        data = result["data"]
+        assert isinstance(data, dict)
+        latest = data[data["latest_snapshot_key"]]
+        assert latest["effective_from"] == max(
+            value["effective_from"] for key, value in data.items() if key.endswith("_snapshot")
+        )
+        assert latest["effective_from"] == data["latest_month"] + "-01"
+        assert data["december_2026_snapshot"] == {
+            "effective_from": "2026-12-01",
+            "super_98": 3.28,
+            "special_95": 3.16,
+            "e_plus_91": 3.09,
+            "diesel": 4.24,
+        }
+        assert data["november_2026_snapshot"]["diesel"] == 4.75
+
+    @pytest.mark.asyncio
     async def test_august_2026_snapshot_figures(self) -> None:
         result = await tools.fuel_price_guide()
         data = result["data"]
         assert isinstance(data, dict)
-        assert data["latest_snapshot_key"] == "november_2026_snapshot"
-        latest = data[data["latest_snapshot_key"]]
-        assert latest["effective_from"] == "2026-11-01"
-        assert latest["diesel"] == 4.75
         snapshot = data["august_2026_snapshot"]
         assert isinstance(snapshot, dict)
         assert snapshot["effective_from"] == "2026-08-01"
@@ -285,7 +334,9 @@ class TestKnowledge:
         result = await tools.cost_of_living_overview()
         knowledge = result["knowledge"]
         assert isinstance(knowledge, dict)
-        assert knowledge["knowledge_date"] == "2026-11-26"
+        assert knowledge["knowledge_date"] == "2026-12-12"
+        assert knowledge["previous_knowledge_date"] == "2026-11-26"
+        assert knowledge["full_review_date"] == "2026-10-13"
         assert knowledge["volatility"] == "high"
 
     def test_registers_with_knowledge_registry(self) -> None:

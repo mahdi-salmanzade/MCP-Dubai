@@ -92,12 +92,12 @@ async def ip_protection(
     ip_type: str = "trademark",
 ) -> dict[str, object]:
     """
-    Return UAE IP protection guidance for trademark, patent, or copyright.
+    Return UAE filing guidance and applicable industrial property exemptions.
 
     Args:
-        ip_type: One of "trademark", "patent", "copyright".
+        ip_type: One of "trademark", "patent", "industrial_design", "copyright".
     """
-    valid = {"trademark", "patent", "copyright"}
+    valid = {"trademark", "patent", "industrial_design", "copyright"}
     if ip_type not in valid:
         return (
             ToolResponse[dict[str, object]]
@@ -105,13 +105,17 @@ async def ip_protection(
             .model_dump()
         )
 
+    details = _block(ip_type).copy()
+    if ip_type in {"patent", "industrial_design"}:
+        details["fee_exemptions"] = _block("industrial_property_fee_exemptions")
+
     return (
         ToolResponse[dict[str, object]]
         .ok(
             {
                 "ip_type": ip_type,
                 "authority": _block("authority"),
-                "details": _block(ip_type),
+                "details": details,
                 "api_status": _block("api_status"),
                 "recommended_approach": _DATA.get("recommended_approach"),
             },

@@ -16,7 +16,7 @@
 [![Status: Alpha](https://img.shields.io/badge/status-alpha-orange.svg)](#project-status)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-[Quick start](#quick-start) · [Tools](#tool-catalogue) · [Configuration](#configuration) · [Data freshness](#knowledge-freshness) · [Development](#development) · [Latest audit](AUDIT-2026-11-26.md)
+[Quick start](#quick-start) · [Tools](#tool-catalogue) · [Configuration](#configuration) · [Data freshness](#knowledge-freshness) · [Development](#development) · [Latest audit](AUDIT-2026-12-12.md)
 
 </div>
 
@@ -38,7 +38,7 @@ The current source includes **120 tools across 37 features**:
 
 ### Run the current source
 
-Requires Python 3.11 or newer and Git. The October 13 audit tested Python 3.11 through 3.14.
+Requires Python 3.11 or newer and Git. The December 12 audit tested Python 3.11 through 3.14.
 
 ```bash
 git clone https://github.com/mahdi-salmanzade/MCP-Dubai.git
@@ -96,7 +96,7 @@ This starts an MCP stdio process that waits for client messages.
 
 ### Use the published package
 
-**Release snapshot, October 20, 2026:** the public PyPI release is version **0.4.0 with 120 tools**, the same catalogue documented here.
+The October 20 release on PyPI is **0.4.0 with 120 tools**. To use the fixes and data updates from the November and December audits, install from this checkout.
 
 To run the published release with [uv](https://docs.astral.sh/uv/):
 
@@ -116,7 +116,7 @@ Tools are grouped by purpose below. All names are exposed without a feature pref
 |---|---|---|
 | `al_adhan` | `prayer_times_for`, `prayer_times_calendar`, `qibla_direction`, `hijri_to_gregorian`, `gregorian_to_hijri` | Prayer times, Qibla bearings, and Hijri/Gregorian conversion. |
 | `quran_cloud` | `quran_surah`, `quran_ayah`, `quran_juz`, `quran_search` | Quran text and translations with bounded, paginated search. |
-| `cbuae` | `cbuae_exchange_rates`, `cbuae_base_rate` | CBUAE exchange rates with English/Arabic labels and currency codes. The base-rate endpoint was blocked upstream until October 2026 and answered again on November 26. |
+| `cbuae` | `cbuae_exchange_rates`, `cbuae_base_rate` | CBUAE exchange rates with English and Arabic labels, currency codes and the current base rate. |
 | `fcsc_ckan` | `fcsc_search_dataset`, `fcsc_get_dataset`, `fcsc_list_organizations`, `fca_trade_stats` | Federal dataset discovery and trade-data search. The CKAN endpoint is recorded as blocked. |
 | `khda` | `khda_search_school`, `khda_list_curricula`, `khda_list_areas` | Search a bundled 16-school sample by area, curriculum, rating, or indicative fee ceiling. This is not a complete school directory. |
 | `aviation_weather` | `weather_uae_icao`, `weather_uae_all` | METAR observations and TAF forecasts for six UAE airports. |
@@ -124,7 +124,7 @@ Tools are grouped by purpose below. All names are exposed without a feature pref
 | `currency` | `currency_rates`, `currency_convert` | AED-based exchange rates and currency conversion. |
 | `air_quality` | `air_quality_dubai`, `air_quality_by_coords`, `air_quality_dubai_stations` | WAQI air-quality readings and a station reference list. Readings require a free token; the list does not. |
 | `osm_overpass` | `osm_search_poi`, `osm_list_categories` | Nearby OpenStreetMap points of interest across 22 categories. |
-| `holidays` | `uae_holidays`, `uae_next_holiday`, `is_uae_holiday` | UAE federal holidays for 2026 and a provisional 2027 calendar, with announced observances distinguished from estimates. |
+| `holidays` | `uae_holidays`, `uae_next_holiday`, `is_uae_holiday` | Shared holidays, additional federal days off and provisional 2027 lunar dates. For sector-specific dates, check `by_sector` when `is_holiday` is null. |
 | `dfm` | `dfm_index`, `dfm_stock_quote`, `dfm_list_securities` | DFM index snapshots, quotes, and securities from undocumented public endpoints. Data may be delayed or incomplete. |
 | `makani` | `makani_reverse_geocode`, `makani_details`, `makani_validate` | Makani address lookup, reverse geocoding, and number validation. |
 | `gold_rate` | `dubai_gold_rate` | Dubai Jewellery Group suggested retail gold rates in AED per gram. |
@@ -158,9 +158,9 @@ These tools use **16 bundled JSON packs** and a setup advisor that combines rele
 | `dcde` | `dcde_programs`, `chamber_membership` | Dubai Chamber of Digital Economy programs and Chamber membership guidance. |
 | `events` | `startup_events`, `gitex_info`, `ens_calendar` | Startup events, GITEX, and Expand North Star dates and venues. |
 | `parkin` | `parking_zones`, `nol_card_guide` | Parking zones, tariffs, and Nol card fares and passes. |
-| `ip_trademark` | `trademark_registration`, `ip_protection` | Trademark registration, patent, and copyright guidance. Industrial-design guidance is not yet a tool category. |
+| `ip_trademark` | `trademark_registration`, `ip_protection` | Trademark registration, patent, industrial design and copyright guidance. Use `ip_type="industrial_design"` for filing documents and fee exemptions. |
 | `halal` | `halal_certification`, `moiat_requirements` | Halal conformity, certification bodies, National Mark use, and MOIAT requirements. |
-| `createapps` | `createapps_championship`, `submission_guide` | Create Apps Championship rules, application guidance, and dated competition milestones. |
+| `createapps` | `createapps_championship`, `submission_guide` | Create Apps Championship results and entry guidance for its successor, the Create AI Agents Championship. |
 | `cost_of_living` | `cost_of_living_overview`, `rent_estimate`, `dewa_bill_estimate`, `salik_toll_estimate`, `grocery_estimate`, `school_fee_estimate`, `fuel_price_guide` | Indicative household budgets, utility and toll calculations, school fee estimates, and monthly fuel-price snapshots. |
 | `tenancy` | `ejari_guide`, `rera_rent_increase`, `rental_dispute_guide` | Ejari registration, RERA rent-increase calculations, and rental-dispute procedures. |
 
@@ -234,18 +234,20 @@ The former Dubai Pulse portal redirects to data.dubai. The project retains `PULS
 
 ## Availability and limitations
 
-The [November 26, 2026 audit](AUDIT-2026-11-26.md) records representative service checks, source verification, and remaining limits. These observations are a dated snapshot:
+The [December 12, 2026 audit](AUDIT-2026-12-12.md) records the following results from representative calls. Availability can change between checks.
 
 | Integration | Recorded result |
 |---|---|
-| CBUAE exchange rates | Working; 77 currencies returned |
-| CBUAE base rate | Working again (3.9%) after a parser fix for the new upstream layout; it was blocked at earlier audits |
+| CBUAE exchange rates | Current and historical requests each returned 77 currencies |
+| CBUAE base rate | Returned 4.15%, matching the [December 9 CBUAE announcement](https://centralbank.ae/media/nkrfmpuc/cbuae-raises-the-base-rate-by-25-basis-points-en.pdf) |
 | Four FCSC tools | Blocked by upstream access protection |
-| data.dubai catalogue | Working; 646 datasets, 11 themes, and 75 issuers |
-| DFM | Working; 480 securities, with names missing upstream |
-| RTA GTFS archive | Downloaded on 2 of 2 tries (10.4 MB) through the redirect to the www host; intermittent at earlier audits |
-| Other anonymous integrations | Successful representative calls for prayer times, Quran text, aviation and general weather, currencies, gold, and Makani. Overpass was at capacity (HTTP 502 and a timeout) |
-| OAuth datasets and WAQI readings | Not live-tested in the audit without representative credentials |
+| data.dubai catalogue | Returned 646 datasets, 11 themes and 75 issuers |
+| DFM | Returned 510 securities with ticker symbols. Security names were missing upstream. |
+| RTA GTFS archive | All four download attempts returned HTTP 500. The URL helper reports the last verified feed details. |
+| Overpass | Returned HTTP 502, then succeeded on retry |
+| Dubai gold rates | Parsed all five karats. The page gives a relative update time and no explicit rate date. |
+| Other anonymous integrations | Prayer times by city and coordinates, Quran text, aviation and general weather, currencies and Makani all responded. |
+| OAuth datasets and WAQI readings | Verified missing-credential responses. Live account access was unavailable. |
 
 The school dataset contains 16 selected records from an April 2026 snapshot. Nine records received targeted attribute corrections on September 5; school fees were not refreshed. Business costs and onboarding timelines can also be dated estimates, as indicated in the underlying records.
 
@@ -265,7 +267,7 @@ Freshness is tracked across **19 domains**: 16 JSON packs, `setup_advisor`, `dat
 | `verify_at` | Domain verification or source URL |
 | `disclaimer` | Domain-specific scope and use limitations |
 
-As of **November 26, 2026**, `funding` received a full review and eight more domains a targeted refresh (`tax_compliance`, `visas`, `free_zones`, `setup_advisor`, `events`, `cost_of_living`, `tenancy`, `dcde`). The other ten were checked for news and left unchanged. `tax_compliance` keeps its October 20 full review, nine domains keep their October 13 full reviews, and `arabic_writer` stays at `2026-04-13`. Targeted updates leave untouched fields and full-review dates at their earlier verification scope. Detailed corrections and source links are in the [audit report](AUDIT-2026-11-26.md).
+The [December 12, 2026 audit](AUDIT-2026-12-12.md) updated seven domains with targeted checks covering tax, compliance, living costs, events, Create Apps, DCDE and intellectual property. All 19 domains were within their full-review windows. Banking, compliance, parking and tenancy reach their review limits on January 8, 2027.
 
 The freshness checker uses the last **full review**, with alerting budgets of 100 days for high-volatility domains, 190 for medium, and 365 for stable. Monthly prices, deadlines, and events still need review on their own schedules. Passing the age check does not establish that every fact is current.
 
@@ -303,7 +305,9 @@ make check
 
 `make check` runs Ruff lint and format checks, strict mypy, pytest with coverage, and the informational freshness report. Use the `--strict` freshness command above to fail on overdue domains.
 
-The [November 26 audit](AUDIT-2026-11-26.md#verification) recorded **1009 passing tests** with **93.77% coverage** on Python 3.12, and CI runs the same suite on each supported version (3.11 to 3.14). Packaging, type checks, lint, and security scans also passed; the audit documents their scope.
+The [December 12 audit](AUDIT-2026-12-12.md#verification) recorded **1,043 passing tests** with **93.82% coverage** on each supported Python version (3.11 to 3.14). It also covers packaging, lint, type checking and dependency audits.
+
+After building a wheel and source archive with `python -m build`, run `python scripts/check_distributions.py` to compare the packaged files with the checkout. The check expects one wheel and one source archive in `dist/`.
 
 ### Architecture
 
@@ -319,7 +323,7 @@ src/mcp_dubai/
 └── agents/           # Arabic writing and data-analysis tools
 ```
 
-Feature `tools.py` modules implement the logic; `server.py` modules expose FastMCP wrappers and register discovery metadata. Shared response models carry results, errors, and knowledge metadata. The source supports `fastmcp>=3.4.11,<4` with `mcp>=1.30.0,<2`; dependencies and supported Python versions are declared in [pyproject.toml](pyproject.toml).
+Feature `tools.py` modules implement the logic; `server.py` modules expose FastMCP wrappers and register discovery metadata. Shared response models carry results, errors, and knowledge metadata. The source supports `fastmcp>=3.4.14,<4` with `mcp>=1.30.0,<2`; dependencies and supported Python versions are declared in [pyproject.toml](pyproject.toml).
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) for feature conventions, tests, and the review checklist. Report reproducible errors or source corrections through [GitHub issues](https://github.com/mahdi-salmanzade/MCP-Dubai/issues).
 
