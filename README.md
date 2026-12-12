@@ -96,15 +96,15 @@ This starts an MCP stdio process that waits for client messages.
 
 ### Use the published package
 
-The October 20 release on PyPI is **0.4.0 with 120 tools**. To use the fixes and data updates from the November and December audits, install from this checkout.
+**Version 0.5.0** includes all 120 tools and the updates from the [November](https://github.com/mahdi-salmanzade/MCP-Dubai/blob/v0.5.0/AUDIT-2026-11-26.md) and [December](https://github.com/mahdi-salmanzade/MCP-Dubai/blob/v0.5.0/AUDIT-2026-12-12.md) audits. It fixes date-specific prayer times, restores Dubai gold rates and updates UAE business guidance.
 
-To run the published release with [uv](https://docs.astral.sh/uv/):
+Run this version with [uv](https://docs.astral.sh/uv/).
 
 ```bash
-uvx mcp-dubai
+uvx mcp-dubai@0.5.0
 ```
 
-In a client configuration, set `command` to `uvx` and `args` to `["mcp-dubai"]`. Alternatively, install it in a virtual environment with `python -m pip install mcp-dubai` and run `mcp-dubai`.
+In a client configuration, set `command` to `uvx` and `args` to `["mcp-dubai@0.5.0"]`. For a virtual environment, run `python -m pip install --upgrade mcp-dubai` and then `mcp-dubai`. Restart the client and call `about()` to check the running version.
 
 ## Tool catalogue
 
@@ -329,7 +329,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) for feature conventions, tests, and the 
 
 ## Project status
 
-MCP-Dubai is **alpha software**. Version 0.4.0 was released on October 20, 2026 to [PyPI](https://pypi.org/project/mcp-dubai/) and to the MCP Registry from the [registry manifest](server.json).
+MCP-Dubai is **alpha software**. The [December 12, 2026 release](https://github.com/mahdi-salmanzade/MCP-Dubai/releases/tag/v0.5.0) is version **0.5.0** on [PyPI](https://pypi.org/project/mcp-dubai/0.5.0/) and the [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mahdi-salmanzade%2Fmcp-dubai/versions/0.5.0). The [registry manifest](server.json) specifies the package version and launch settings.
 
 Current priorities:
 
