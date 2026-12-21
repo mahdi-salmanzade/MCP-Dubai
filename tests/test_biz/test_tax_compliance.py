@@ -270,9 +270,9 @@ class TestEInvoicing:
         register = data["asp_register"]
         assert isinstance(register, dict)
         assert register["pre_approved_provider_count"] is None
-        assert register["accredited_provider_count"] == 91
+        assert register["accredited_provider_count"] == 92
         assert register["under_final_assessment_count"] == 0
-        assert register["as_of"] == "2026-12-12"
+        assert register["as_of"] == "2026-12-21"
         assert register["register_url"] == (
             "https://mof.gov.ae/en/about-us/initiatives/einvoicing/"
             "einvoicing-accredited-service-providers-asps/"
@@ -294,6 +294,10 @@ class TestEInvoicing:
         assert isinstance(amendments, dict)
         assert amendments["effective_from"] == "2026-10-01"
         assert any("tax group" in c for c in amendments["changes"])
+        december = data["amendments_december_2026"]
+        assert december["law"] in data["legislation"]
+        assert december["effective_from"] is None
+        assert any("AED 1,000" in c for c in december["changes"])
         assert "173 of 2026" in str(data["penalties_law_note"])
         penalties = data["penalties"]
         assert penalties["law"] == data["penalties_law"]
@@ -360,10 +364,10 @@ class TestKnowledge:
         knowledge = result["knowledge"]
         assert isinstance(knowledge, dict)
         assert knowledge["volatility"] == "high"
-        assert knowledge["knowledge_date"] == "2026-12-12"
-        assert knowledge["previous_knowledge_date"] == "2026-11-26"
+        assert knowledge["knowledge_date"] == "2026-12-21"
+        assert knowledge["previous_knowledge_date"] == "2026-12-12"
         assert knowledge["full_review_date"] == "2026-10-20"
-        assert "Cabinet Decision 173 of 2026" in knowledge["last_refresh_scope"]
+        assert "Ministerial Decision 269 of 2026" in knowledge["last_refresh_scope"]
 
     def test_registers_with_knowledge_registry(self) -> None:
         import importlib
@@ -386,7 +390,7 @@ class TestCuratedPackAugust2026:
 
     def test_knowledge_date_bumped(self) -> None:
         data = self._data()
-        assert data["knowledge_date"] == "2026-12-12"
+        assert data["knowledge_date"] == "2026-12-21"
 
     def test_tax_procedures_fdl_17_2025(self) -> None:
         data = self._data()

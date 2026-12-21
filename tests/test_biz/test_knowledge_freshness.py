@@ -120,7 +120,7 @@ def test_freshness_script_covers_all_domains_and_preserves_full_review_age() -> 
     tax = rows["tax_compliance.json"]
     assert tax["targeted_refresh"] is True
     assert tax["full_review_date"] == "2026-10-20"
-    assert tax["previous_knowledge_date"] == "2026-11-26"
+    assert tax["previous_knowledge_date"] == "2026-12-12"
 
     # A targeted update does not mask an old full-pack review.
     targeted = freshness._row(

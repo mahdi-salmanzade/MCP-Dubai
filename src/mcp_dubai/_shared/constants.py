@@ -31,7 +31,7 @@ PACKAGE_VERSION: str = _read_package_version()
 # ----------------------------------------------------------------------------
 # Bumped when at least one curated knowledge source is materially re-verified.
 # Consumers must inspect per-domain dates through get_knowledge_status().
-KNOWLEDGE_DATE: str = "2026-12-12"
+KNOWLEDGE_DATE: str = "2026-12-21"
 
 
 # ----------------------------------------------------------------------------
@@ -126,6 +126,8 @@ UAE_ICAO_CODES: tuple[str, ...] = (
 # HTTP defaults
 # ----------------------------------------------------------------------------
 HTTP_DEFAULT_TIMEOUT_SECONDS: float = float(os.getenv("MCP_DUBAI_HTTP_TIMEOUT", "30.0"))
+# Connecting takes well under a second when a host is reachable, so fail early.
+HTTP_CONNECT_TIMEOUT_SECONDS: float = min(10.0, HTTP_DEFAULT_TIMEOUT_SECONDS)
 HTTP_DEFAULT_MAX_RETRIES: int = int(os.getenv("MCP_DUBAI_HTTP_MAX_RETRIES", "3"))
 HTTP_USER_AGENT: str = (
     f"mcp-dubai/{PACKAGE_VERSION} (+https://github.com/mahdi-salmanzade/MCP-Dubai)"

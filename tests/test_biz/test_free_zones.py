@@ -171,6 +171,10 @@ class TestFreezoneToMainland:
         # The Meydan remote-setup item is single-source and must be flagged.
         meydan = next(d for d in developments if d["id"] == "meydan_remote_setup")
         assert meydan["tag"] == "single_source"
+        # Announced laws without a confirmed text must say so.
+        for law_id in ("financial_free_zones_decree_law", "non_financial_free_zones_common_law"):
+            law = next(d for d in developments if d["id"] == law_id)
+            assert "effective date" in law["caveat"]
 
     @pytest.mark.asyncio
     async def test_developments_do_not_add_zone_matrix_entries(self) -> None:
@@ -201,10 +205,10 @@ class TestKnowledgeMetadata:
         result = await tools.list_free_zones()
         knowledge = result["knowledge"]
         assert isinstance(knowledge, dict)
-        assert knowledge["knowledge_date"] == "2026-11-26"
+        assert knowledge["knowledge_date"] == "2026-12-21"
         assert knowledge["full_review_date"] == "2026-10-13"
-        assert knowledge["previous_knowledge_date"] == "2026-10-20"
-        assert "Targeted refresh of 2026-11-26" in knowledge["last_refresh_scope"]
+        assert knowledge["previous_knowledge_date"] == "2026-11-26"
+        assert "Targeted refresh of 2026-12-21" in knowledge["last_refresh_scope"]
         assert knowledge["volatility"] == "high"
 
 

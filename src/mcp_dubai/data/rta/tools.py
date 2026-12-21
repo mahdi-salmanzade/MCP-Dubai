@@ -251,8 +251,8 @@ async def rta_gtfs_static_url() -> dict[str, object]:
                 "download_url": RTA_GTFS_DOWNLOAD_URL,
                 "download_auth_required": False,
                 "availability_note": (
-                    "On 2026-12-12 the anonymous download redirected to the www host "
-                    "and returned HTTP 500 on all four attempts. It worked on 2026-11-26. "
+                    "The anonymous download redirected to the www host and returned "
+                    "HTTP 500 on 2026-12-12 and 2026-12-21. It worked on 2026-11-26. "
                     "This helper returns the recorded URL without probing availability."
                 ),
                 "archive_format": "7z",

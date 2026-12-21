@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from mcp_dubai._shared.constants import uae_today
 from mcp_dubai._shared.knowledge import register_domain_knowledge
 from mcp_dubai._shared.schemas import KnowledgeMetadata, ToolResponse
 from mcp_dubai.biz._data.loader import extract_knowledge, load_data_file
@@ -126,9 +127,17 @@ async def emiratisation_requirements(
                 f"The H1 deadline of {band.get('h1_2026_deadline', 'unknown')} has "
                 f"passed; unachieved positions are charged AED "
                 f"{charge.get('monthly_charge_aed_per_position', 10000):,} per month "
-                f"from {charge.get('charged_from', 'unknown')}. The next deadline is "
-                f"{band.get('next_deadline', 'unknown')}."
+                f"from {charge.get('charged_from', 'unknown')}. "
             )
+            next_deadline = str(band.get("next_deadline", "unknown"))
+            # ISO dates sort chronologically. Do not call a past date "next".
+            if next_deadline < uae_today().isoformat():
+                band_note += (
+                    f"The last recorded deadline, {next_deadline}, has also passed. "
+                    "Check MoHRE for current targets."
+                )
+            else:
+                band_note += f"The next deadline is {next_deadline}."
         elif employee_count >= 20:
             applicable_band = "firms_20_to_49"
             band_note = "Annual quota applies only if the company operates in one of the 14 selected sectors."
