@@ -5,18 +5,41 @@ from __future__ import annotations
 import logging
 import subprocess
 import sys
+from types import SimpleNamespace
 
+import httpx
 import pytest
 import respx
 from httpx import Response
 
 from mcp_dubai.__main__ import _configure_logging
+from mcp_dubai._shared.constants import HTTP_DEFAULT_MAX_RETRIES, HTTP_DEFAULT_TIMEOUT_SECONDS
 from mcp_dubai._shared.http_client import (
+    _RETRY_STOP,
     HttpClient,
     HttpClientError,
     RateLimitError,
     protect_http_dependency_logging,
 )
+
+
+class TestRetryBudget:
+    def test_fast_failures_use_every_attempt(self) -> None:
+        early = SimpleNamespace(attempt_number=1, seconds_since_start=0.1)
+        last = SimpleNamespace(attempt_number=HTTP_DEFAULT_MAX_RETRIES, seconds_since_start=0.1)
+        assert not _RETRY_STOP(early)  # type: ignore[arg-type]
+        assert _RETRY_STOP(last)  # type: ignore[arg-type]
+
+    def test_no_new_attempt_after_a_full_timeout(self) -> None:
+        state = SimpleNamespace(attempt_number=1, seconds_since_start=HTTP_DEFAULT_TIMEOUT_SECONDS)
+        assert _RETRY_STOP(state)  # type: ignore[arg-type]
+
+    @pytest.mark.asyncio
+    async def test_connect_timeout_is_capped(self) -> None:
+        async with HttpClient(timeout=30.0) as client:
+            assert client.client.timeout == httpx.Timeout(30.0, connect=10.0)
+        async with HttpClient(timeout=5.0) as client:
+            assert client.client.timeout == httpx.Timeout(5.0)
 
 
 class TestHttpClient:

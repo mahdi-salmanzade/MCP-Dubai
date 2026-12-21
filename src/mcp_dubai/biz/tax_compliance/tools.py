@@ -348,8 +348,8 @@ async def einvoicing_timeline() -> dict[str, object]:
         "and exchange them on the DCTCE 5-corner model.",
         "Consider joining the voluntary phase (open since 1 July 2026) to "
         "test end to end before your mandatory go-live date.",
-        "Watch for the mandatory date that matches your revenue band so you "
-        "are ready before it applies.",
+        "Mandatory go-live is 1 January 2027 at or above AED 50M, 1 July 2027 below "
+        "AED 50M and 1 October 2027 for government entities.",
     ]
     return (
         ToolResponse[dict[str, object]]
@@ -363,6 +363,7 @@ async def einvoicing_timeline() -> dict[str, object]:
                 "penalties": einv.get("penalties", {}),
                 "status": einv.get("status"),
                 "amendments_2026": einv.get("amendments_2026", {}),
+                "amendments_december_2026": einv.get("amendments_december_2026", {}),
                 "rollout": einv.get("rollout", {}),
                 "asp_appointment_deadlines": einv.get("asp_appointment_deadlines", {}),
                 "asp_register": einv.get("asp_register", {}),

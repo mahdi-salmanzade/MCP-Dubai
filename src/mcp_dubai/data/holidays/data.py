@@ -12,8 +12,8 @@ under Cabinet Resolution 27/2024 it is a national observance (a minute of
 silence at 11:30) with NO day off, and it does not appear on the official
 u.ae public holidays list. Do not re-add it as a holiday entry.
 
-The 2026-12-12 check covered the sector-specific 2026 holidays and the
-2027 Eid Al Fitr window. Lunar dates for 2027 remain provisional.
+The 2026-12-21 check added the New Year's Day 2027 announcement. Lunar
+dates for 2027 remain provisional.
 Sources:
 - https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays
 - https://uaelegislation.gov.ae/en/legislations/2595 (Cabinet Resolution 27/2024)
@@ -39,7 +39,7 @@ class Holiday(TypedDict):
     source_url: NotRequired[str]
 
 
-HOLIDAY_DATA_DATE: Final[str] = "2026-12-12"
+HOLIDAY_DATA_DATE: Final[str] = "2026-12-21"
 
 _FAHR_ADHA = (
     "https://www.fahr.gov.ae/en/news/the-federal-authority-for-human-resources-"
@@ -218,6 +218,13 @@ HOLIDAYS_2027: Final[list[Holiday]] = [
         "date": "2027-01-01",
         "provisional": False,
         "category": "fixed",
+        "note": (
+            "Announced on 13 December 2026 for federal government and private "
+            "sector employees. Federal entities resume work on Monday 4 January."
+        ),
+        "source_url": (
+            "https://gulfnews.com/uae/uae-new-year-holiday-2027-public-private-sectors-1.500782147"
+        ),
     },
     {
         "name": "Eid Al Fitr Holiday",

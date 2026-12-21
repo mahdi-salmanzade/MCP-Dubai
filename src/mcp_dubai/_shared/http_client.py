@@ -4,7 +4,7 @@ Async HTTP client with retry, backoff, and structured errors.
 A thin wrapper over httpx.AsyncClient that:
 - retries on transient network errors using tenacity exponential backoff,
 - raises typed errors (HttpClientError, RateLimitError) on >=400 responses,
-- defaults to a project user-agent and a 30s timeout,
+- defaults to a project user-agent, a 30s timeout and a 10s connect timeout,
 - supports use as an async context manager.
 
 Used by every feature client. Centralising the retry policy here means a
@@ -23,16 +23,25 @@ from tenacity import (
     retry,
     retry_if_exception_type,
     stop_after_attempt,
+    stop_after_delay,
     wait_exponential,
 )
 
 from mcp_dubai._shared.constants import (
+    HTTP_CONNECT_TIMEOUT_SECONDS,
     HTTP_DEFAULT_MAX_RETRIES,
     HTTP_DEFAULT_TIMEOUT_SECONDS,
     HTTP_USER_AGENT,
 )
 
 logger = logging.getLogger(__name__)
+
+# MCP clients commonly abandon a call after about 60 seconds. Three attempts at
+# the full timeout take over 90, so the caller never sees our structured error.
+# Start no new attempt once one full timeout has been spent.
+_RETRY_STOP = stop_after_attempt(HTTP_DEFAULT_MAX_RETRIES) | stop_after_delay(
+    HTTP_DEFAULT_TIMEOUT_SECONDS
+)
 
 _ERROR_EXCERPT_SCAN_LIMIT = 4096
 _ERROR_EXCERPT_OUTPUT_LIMIT = 200
@@ -184,7 +193,9 @@ class HttpClient:
     async def __aenter__(self) -> HttpClient:
         self._client = httpx.AsyncClient(
             base_url=self.base_url,
-            timeout=self.timeout,
+            timeout=httpx.Timeout(
+                self.timeout, connect=min(HTTP_CONNECT_TIMEOUT_SECONDS, self.timeout)
+            ),
             headers=self.default_headers,
             follow_redirects=self.follow_redirects,
         )
@@ -209,7 +220,7 @@ class HttpClient:
         return self._client
 
     @retry(
-        stop=stop_after_attempt(HTTP_DEFAULT_MAX_RETRIES),
+        stop=_RETRY_STOP,
         wait=wait_exponential(multiplier=1, min=1, max=10),
         retry=retry_if_exception_type((httpx.TimeoutException, httpx.NetworkError)),
         reraise=True,
@@ -226,7 +237,7 @@ class HttpClient:
         return response
 
     @retry(
-        stop=stop_after_attempt(HTTP_DEFAULT_MAX_RETRIES),
+        stop=_RETRY_STOP,
         wait=wait_exponential(multiplier=1, min=1, max=10),
         retry=retry_if_exception_type((httpx.TimeoutException, httpx.NetworkError)),
         reraise=True,

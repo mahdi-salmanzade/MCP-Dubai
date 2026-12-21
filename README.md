@@ -209,8 +209,8 @@ No environment variables are required to start the server. Set credentials in th
 | `MCP_DUBAI_PULSE_API_BASE` | `https://apis.data.dubai` | Government dataset API base URL |
 | `MCP_DUBAI_DATA_PORTAL_BASE` | `https://data.dubai` | Public metadata portal base URL |
 | `MCP_DUBAI_LOG_LEVEL` | `INFO` | Log verbosity |
-| `MCP_DUBAI_HTTP_TIMEOUT` | `30.0` | HTTP timeout in seconds |
-| `MCP_DUBAI_HTTP_MAX_RETRIES` | `3` | Total attempts per request; only timeouts and network errors are retried |
+| `MCP_DUBAI_HTTP_TIMEOUT` | `30.0` | HTTP timeout in seconds. Connecting is capped at 10 seconds. |
+| `MCP_DUBAI_HTTP_MAX_RETRIES` | `3` | Total attempts per request; only timeouts and network errors are retried, and no new attempt starts once `MCP_DUBAI_HTTP_TIMEOUT` seconds have passed |
 
 Request dataset access at [data.dubai](https://data.dubai) and a free WAQI token at [AQICN](https://aqicn.org/data-platform/token/). Keep credentials out of committed configuration files. The [credential guide](CREDENTIALS.md) covers setup and troubleshooting. `MCP_DUBAI_CALENDARIFIC_KEY` is reserved for a future holiday refresh integration and currently enables no additional tool.
 
@@ -234,17 +234,17 @@ The former Dubai Pulse portal redirects to data.dubai. The project retains `PULS
 
 ## Availability and limitations
 
-These results come from representative calls on December 12, 2026. Availability can change between checks.
+These results come from representative calls on December 21, 2026. Availability can change between checks.
 
 | Integration | Recorded result |
 |---|---|
-| CBUAE exchange rates | Current and historical requests each returned 77 currencies |
+| CBUAE exchange rates | Current and historical requests returned 77 and 78 currencies |
 | CBUAE base rate | Returned 4.15%, matching the [December 9 CBUAE announcement](https://centralbank.ae/media/nkrfmpuc/cbuae-raises-the-base-rate-by-25-basis-points-en.pdf) |
 | Four FCSC tools | Blocked by upstream access protection |
-| data.dubai catalogue | Returned 646 datasets, 11 themes and 75 issuers |
-| DFM | Returned 510 securities with ticker symbols. Security names were missing upstream. |
-| RTA GTFS archive | All four download attempts returned HTTP 500. The URL helper reports the last verified feed details. |
-| Overpass | Returned HTTP 502, then succeeded on retry |
+| data.dubai catalogue | Search, 11 themes and 75 issuers responded |
+| DFM | Index, quote and securities list responded with ticker symbols. Security names were missing upstream. |
+| RTA GTFS archive | The download returned HTTP 500, as on December 12. The URL helper reports the last verified feed details. |
+| Overpass | Returned HTTP 502 because the public server was at capacity |
 | Dubai gold rates | Parsed all five karats. The page gives a relative update time and no explicit rate date. |
 | Other anonymous integrations | Prayer times by city and coordinates, Quran text, aviation and general weather, currencies and Makani all responded. |
 | OAuth datasets and WAQI readings | Verified missing-credential responses. Live account access was unavailable. |
@@ -267,7 +267,7 @@ Freshness is tracked across **19 domains**: 16 JSON packs, `setup_advisor`, `dat
 | `verify_at` | Domain verification or source URL |
 | `disclaimer` | Domain-specific scope and use limitations |
 
-The December 12, 2026 review updated seven domains with targeted checks covering tax, compliance, living costs, events, Create Apps, DCDE and intellectual property. All 19 domains were within their full-review windows. Banking, compliance, parking and tenancy reach their review limits on January 8, 2027.
+The December 21, 2026 review updated three domains with targeted checks covering tax, compliance and free zones. All 19 domains were within their full-review windows. Banking, compliance, parking and tenancy reach their review limits on January 8, 2027.
 
 The freshness checker uses the last **full review**, with alerting budgets of 100 days for high-volatility domains, 190 for medium, and 365 for stable. Monthly prices, deadlines, and events still need review on their own schedules. Passing the age check does not establish that every fact is current.
 

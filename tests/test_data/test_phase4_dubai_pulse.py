@@ -785,7 +785,7 @@ class TestRtaGtfsStaticUrl:
         assert "GTFS_20250823" in str(data["feed_version_note"])
         assert "2026-10-13" in str(data["feed_version_note"])
         # A failed download check must not advance the verified feed date.
-        assert "2026-12-12" in str(data["availability_note"])
+        assert "2026-12-21" in str(data["availability_note"])
         assert "HTTP 500" in str(data["availability_note"])
         assert "data_dubai_search" in str(data["tip"])
         assert str(data["download_url"]).startswith("https://dubaipulse.gov.ae/")

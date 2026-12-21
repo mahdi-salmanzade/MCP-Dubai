@@ -254,7 +254,7 @@ def _bootstrap_known_upstreams(registry: UpstreamRegistry) -> None:
             "endpoint": "www.centralbank.ae/umbraco/Surface/Exchange",
             "requires_auth": False,
             "initial_status": "working",
-            "initial_reason": "Returned 77 currencies on 2026-12-12.",
+            "initial_reason": "Returned 77 currencies on 2026-12-21.",
             "features": ["cbuae"],
         },
         {
@@ -262,7 +262,7 @@ def _bootstrap_known_upstreams(registry: UpstreamRegistry) -> None:
             "endpoint": "www.centralbank.ae/umbraco/Surface/InterestRate",
             "requires_auth": False,
             "initial_status": "working",
-            "initial_reason": "Base rate retrieved on 2026-11-26 and 2026-12-12.",
+            "initial_reason": "Base rate retrieved on 2026-12-12 and 2026-12-21.",
             "features": ["cbuae"],
         },
         {
@@ -271,7 +271,7 @@ def _bootstrap_known_upstreams(registry: UpstreamRegistry) -> None:
             "requires_auth": False,
             "initial_status": "blocked",
             "initial_reason": (
-                "Cloudflare bot protection rechecked 2026-12-12 (HTTP 403). "
+                "Cloudflare bot protection rechecked 2026-12-21 (HTTP 403). "
                 "The same FCSC datasets are browsable on bayanat.ae."
             ),
             "features": ["fcsc_ckan"],
@@ -302,7 +302,7 @@ def _bootstrap_known_upstreams(registry: UpstreamRegistry) -> None:
             "endpoint": "overpass-api.de",
             "requires_auth": False,
             "initial_status": "degraded",
-            "initial_reason": "Intermittent HTTP 502 on 2026-12-12. A later query succeeded.",
+            "initial_reason": "At capacity (HTTP 502) on 2026-12-21. Intermittent on 2026-12-12.",
             "features": ["osm_overpass"],
         },
         {
@@ -355,7 +355,7 @@ def _bootstrap_known_upstreams(registry: UpstreamRegistry) -> None:
             "initial_status": "degraded",
             "initial_reason": (
                 "The anonymous download redirected to www and returned HTTP 500 "
-                "on 2026-12-12. The URL helper does not test the archive."
+                "on 2026-12-12 and 2026-12-21. The URL helper does not test the archive."
             ),
             "features": ["rta"],
         },
@@ -364,7 +364,7 @@ def _bootstrap_known_upstreams(registry: UpstreamRegistry) -> None:
             "endpoint": "api2.dfm.ae",
             "requires_auth": False,
             "initial_status": "working",
-            "initial_reason": "Index, securities and quotes retrieved on 2026-12-12.",
+            "initial_reason": "Index, securities and quotes retrieved on 2026-12-21.",
             "features": ["dfm"],
         },
         {
@@ -372,7 +372,7 @@ def _bootstrap_known_upstreams(registry: UpstreamRegistry) -> None:
             "endpoint": "www.makani.ae/MakaniPublicDataService",
             "requires_auth": False,
             "initial_status": "working",
-            "initial_reason": "Dubai Municipality public SOAP service verified on 2026-12-12.",
+            "initial_reason": "Dubai Municipality public SOAP service verified on 2026-12-21.",
             "features": ["makani"],
         },
         {
@@ -380,7 +380,7 @@ def _bootstrap_known_upstreams(registry: UpstreamRegistry) -> None:
             "endpoint": "dubaicityofgold.com",
             "requires_auth": False,
             "initial_status": "working",
-            "initial_reason": "Parsed five retail rates from the DJG rate card on 2026-12-12.",
+            "initial_reason": "Parsed five retail rates from the DJG rate card on 2026-12-21.",
             "features": ["gold_rate"],
         },
         {
@@ -390,7 +390,7 @@ def _bootstrap_known_upstreams(registry: UpstreamRegistry) -> None:
             "initial_status": "working",
             "initial_reason": (
                 "Credential-free catalog metadata API on the portal that "
-                "replaced Dubai Pulse. Rechecked 2026-12-12."
+                "replaced Dubai Pulse. Rechecked 2026-12-21."
             ),
             "features": ["data_dubai"],
         },

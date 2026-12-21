@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from datetime import date
+
 import pytest
 
 from mcp_dubai.biz.compliance import tools as compliance_tools
@@ -57,6 +59,24 @@ class TestCompliance:
         assert isinstance(charge, dict)
         assert charge["monthly_charge_aed_per_position"] == 10_000
         assert charge["charged_from"] == "2026-07-01"
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize(
+        ("today", "expected"),
+        [
+            (date(2026, 12, 31), "The next deadline is 2026-12-31."),
+            (date(2027, 1, 1), "The last recorded deadline, 2026-12-31, has also passed."),
+        ],
+    )
+    async def test_emiratisation_deadline_note_follows_the_date(
+        self, monkeypatch: pytest.MonkeyPatch, today: date, expected: str
+    ) -> None:
+        monkeypatch.setattr(compliance_tools, "uae_today", lambda: today)
+        result = await compliance_tools.emiratisation_requirements(employee_count=120)
+        data = result["data"]
+        assert isinstance(data, dict)
+        assert expected in str(data["band_note"])
+        assert "equally" in data["firms_50_plus"]["private_healthcare_split"]["rule"]
 
     @pytest.mark.asyncio
     async def test_emiratisation_20_49_band(self) -> None:

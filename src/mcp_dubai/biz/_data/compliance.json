@@ -1,6 +1,6 @@
 {
   "domain": "compliance",
-  "knowledge_date": "2026-12-12",
+  "knowledge_date": "2026-12-21",
   "full_review_date": "2026-07-02",
   "volatility": "medium",
   "verify_at": "https://uaefiu.gov.ae/en",
@@ -180,14 +180,26 @@
         "notes": "From 1 July 2026 MOHRE collects AED 10,000 per month for each unachieved Emiratisation position (AED 120,000 per year per position). The rate started at AED 6,000/month in 2022 and rises AED 1,000 each year. The AED 10,000/month stream running from 2026-07-01 relates to the H1 shortfall; a separate assessment follows the 31 December 2026 H2 deadline."
       },
       "h2_2026_deadline": "2026-12-31",
-      "h2_2026_deadline_status": "UPCOMING. The second-half 1% increment is due by 31 December 2026, bringing total growth for the year to 2%.",
+      "h2_2026_deadline_status": "The second-half 1% increment is due by 31 December 2026, bringing total growth for the year to 2%.",
       "next_deadline": "2026-12-31",
-      "post_2026_note": "The MoHRE notice of 30 October 2026 confirms the 2026 year-end target only. No 2027 target was found in the MoHRE materials checked on 12 December 2026. Verify future targets with MoHRE.",
+      "post_2026_note": "The MoHRE notice of 30 October 2026 confirms the 2026 year-end target only. No general 2027 target was found in the MoHRE news listing or press coverage checked on 21 December 2026. Verify future targets with MoHRE.",
       "source_urls_h2": [
         "https://mohre.gov.ae/en/media-center/news/30/10/2026/mohre-calls-on-private-sector-to-fast-track-emiratisation-efforts-achieve-targets-before-end-of",
         "https://gulfnews.com/uae/meet-emiratisation-targets-by-december-31-or-face-fines-warns-mohre-1.500322794",
         "https://mohre.gov.ae/en/guidance-and-awareness-portal-new/emiratisation-targets"
-      ]
+      ],
+      "private_healthcare_split": {
+        "applies_to": "Private healthcare facilities with 50 or more employees",
+        "rule": "The 2% annual growth in skilled roles must be split equally between specialised healthcare professions and other skilled jobs. Half of the annual growth is due in each half of the year.",
+        "announced_on": "2026-06-16",
+        "assessment_from": "2027-01",
+        "assessment_note": "MoHRE said it would assess compliance from the beginning of 2027 and that non-compliant facilities must pay financial contributions. No separate amount was stated.",
+        "source_urls": [
+          "https://www.wam.ae/en/article/c0r62yf-mohre-issues-amendment-requiring-half-healthcare",
+          "https://www.zawya.com/en/business/healthcare/uae-mohre-amends-healthcare-emiratisation-requirements-xzf833b9",
+          "https://www.thenationalnews.com/news/uae/2026/06/18/at-least-50-per-cent-of-emiratis-working-for-private-health-companies-must-be-in-specialised-roles/"
+        ]
+      }
     },
     "firms_20_to_49": {
       "scope": "Private-sector companies with 20 to 49 employees in 14 selected economic sectors",
@@ -204,7 +216,22 @@
       "https://www.mohre.gov.ae/ar/media-center/news/22/6/2026/mohre-30-june-final-deadline-for-achieving-private-sector-emiratisation-targets-for-the-first-half",
       "https://gulfnews.com/uae/uae-urges-private-sector-to-meet-emiratisation-target-before-june-30-1.500529886",
       "https://www.mohre.gov.ae"
-    ]
+    ],
+    "labour_law_amendment_2026": {
+      "announced_on": "2026-12-17",
+      "law": "Federal Decree-Law amending certain provisions of the labour relations law (number not stated in the announcement)",
+      "effective_from": null,
+      "effective_note": "The MoHRE announcement gives no effective date. Check the published decree-law.",
+      "changes": [
+        "Establishing, managing or using a fictitious establishment (licensed but with no actual business activity) to bypass the labour law carries a fine of AED 200,000 to AED 1 million. The establishment faces the same fine.",
+        "The Cabinet may set terms for additional maternity leave beyond the current 60 days and designate the government entity that pays the wages.",
+        "A foreign worker reported for unauthorised absence may return to the original employer with its consent or transfer to a new employer, subject to conditions and procedures.",
+        "Absence caused by proven forced labour or exploitation is not unauthorised absence, and the worker keeps wages and entitlements for that period."
+      ],
+      "source_urls": [
+        "https://www.mohre.gov.ae/en/media-center/news/17/12/2026/uae-government-issues-federal-decree-law-amending-certain-provisions-of-federal-decree-law"
+      ]
+    }
   },
   "ubo": {
     "name": "Ultimate Beneficial Owner",
@@ -293,6 +320,6 @@
       "notes": "GDPR-aligned."
     }
   },
-  "previous_knowledge_date": "2026-10-20",
-  "last_refresh_scope": "Targeted refresh of 2026-12-12. Checked the DNFBP categories in Article 3 of Cabinet Resolution 134 of 2025, added commercial gaming operators and independent accountants, and clarified when covered activities trigger obligations. Added the MoHRE notice confirming the 31 December 2026 target for employers with at least 50 workers. Other compliance topics and charges were not reviewed."
+  "previous_knowledge_date": "2026-12-12",
+  "last_refresh_scope": "Targeted refresh of 2026-12-21. Added the private healthcare Emiratisation split assessed from 2027 and the labour law amendment announced on 17 December 2026, and rechecked for a general 2027 Emiratisation target. Other compliance topics and charges were not reviewed."
 }

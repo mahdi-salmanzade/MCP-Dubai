@@ -1,6 +1,6 @@
 {
   "domain": "tax_compliance",
-  "knowledge_date": "2026-12-12",
+  "knowledge_date": "2026-12-21",
   "full_review_date": "2026-10-20",
   "volatility": "high",
   "verify_at": "https://tax.gov.ae",
@@ -545,12 +545,13 @@
       "Ministerial Resolution 66 of 2026",
       "Ministerial Decision 168 of 2026",
       "Ministerial Decision 197 of 2026",
+      "Ministerial Decision 269 of 2026",
       "Cabinet Decision 173 of 2026"
     ],
     "model": "PINT AE on a Decentralized Continuous Transaction Control and Exchange (DCTCE) 5-corner model; e-invoices exchanged via accredited service providers (ASPs) and reported to the FTA through EmaraTax",
     "penalties_law": "Cabinet Decision 173 of 2026",
     "penalties_law_note": "Cabinet Decision 173 of 2026 on violations and administrative penalties under the e-invoicing legislation was announced by the MoF on 30 October 2026 and its English text is on the MoF eInvoicing and tax legislation pages. Article 4 repeals Cabinet Decision 106 of 2025, and the MoF page now marks that decision Repealed. Article 5 brings it into force the day after publication in the Official Gazette; the published English text leaves the issue date blank and the gazette date was not confirmed, so the exact in-force date is unverified. Penalties: AED 5,000 for a first failure to implement the system (including failure to appoint an Accredited Service Provider) or, for a Recipient, to maintain compliance, plus AED 5,000 for each month or part month the non-compliance continues, capped at AED 50,000 in any 12 consecutive months; AED 100 per e-invoice or e-credit note not issued and transmitted, capped at AED 5,000 per calendar month for each; AED 250 per day or part day for not notifying the ASP of changes to data registered with the FTA, capped at AED 5,000 per calendar month. A person acting as Issuer, Recipient or both receives one penalty per violation, voluntary adopters are excepted (Article 2), and the former penalty for not notifying the FTA of a system failure is removed.",
-    "status": "pilot phase live: the 5-corner model has been operational since July 2026 (pilot launched 2026-07-01 with a selected Taxpayer Working Group; voluntary adoption open to any business). The 30 October 2026 deadline for businesses with revenue at or above AED 50M to appoint an ASP passed without extension: the FTA restated it on 25 October 2026 and the MoF UAE Electronic Invoicing Guidelines V 2.1 (25 November 2026) still show 30 October 2026 and a 1 January 2027 go-live for that band, 31 March 2027 and 1 July 2027 for businesses below AED 50M, and 31 March 2027 and 1 October 2027 for government entities. Cabinet Decision 173 of 2026 (announced 30 October 2026) replaces Cabinet Decision 106 of 2025 on penalties; failure to implement, including failure to appoint an ASP, carries AED 5,000 plus AED 5,000 per month or part month, capped at AED 50,000 in any 12 consecutive months. Ministerial Decision 197 of 2026 (in force 1 October 2026, announced 19 October 2026) excludes transactions within a VAT tax group for 24 months from 1 January 2027, removes the UAE data-storage and System Failure notification rules, and sets 14 Business Days to issue and transmit an e-invoice. Businesses must select and contract an ASP, integrate, and then complete the EmaraTax procedures.",
+    "status": "pilot phase live: the 5-corner model has been operational since July 2026 (pilot launched 2026-07-01 with a selected Taxpayer Working Group; voluntary adoption open to any business). The 30 October 2026 deadline for businesses with revenue at or above AED 50M to appoint an ASP passed without extension: the FTA restated it on 25 October 2026 and the MoF UAE Electronic Invoicing Guidelines V 2.1 (25 November 2026) still show 30 October 2026 and a 1 January 2027 go-live for that band, 31 March 2027 and 1 July 2027 for businesses below AED 50M, and 31 March 2027 and 1 October 2027 for government entities. Cabinet Decision 173 of 2026 (announced 30 October 2026) replaces Cabinet Decision 106 of 2025 on penalties; failure to implement, including failure to appoint an ASP, carries AED 5,000 plus AED 5,000 per month or part month, capped at AED 50,000 in any 12 consecutive months. Ministerial Decision 197 of 2026 (in force 1 October 2026, announced 19 October 2026) excludes transactions within a VAT tax group for 24 months from 1 January 2027, removes the UAE data-storage and System Failure notification rules, and sets 14 Business Days to issue and transmit an e-invoice. Ministerial Decision 269 of 2026 (announced 21 December 2026) also excludes board member duties, transactions of natural persons who are not Taxable Persons, and certain imports of up to AED 1,000 through an import agent. Businesses must select and contract an ASP, integrate, and then complete the EmaraTax procedures.",
     "amendments_2026": {
       "law": "Ministerial Decision 197 of 2026",
       "amends": "Ministerial Decision 243 of 2025",
@@ -566,6 +567,23 @@
       "source_urls": [
         "https://mof.gov.ae/wp-content/uploads/2026/10/Ministerial-Decision-No.-197-of-2026-%E2%80%93-Amending-Certain-Provisions-of-Ministerial-Decision-No.-243-of-2025-on-the-Electronic-Invoicing-System_En.pdf",
         "https://mof.gov.ae/en/news/ministry-of-finance-amends-electronic-invoicing-regulations-to-ease-the-burden-on-businesses/"
+      ]
+    },
+    "amendments_december_2026": {
+      "law": "Ministerial Decision 269 of 2026",
+      "amends": "Ministerial Decision 243 of 2025",
+      "announced_on": "2026-12-21",
+      "effective_from": null,
+      "effective_note": "Article 4 brings the decision into effect on publication in the Official Gazette. The published English text leaves the issue date blank and the gazette date was not confirmed.",
+      "changes": [
+        "Duties performed by a board member of a government entity or private sector establishment for that board or any of its sub-committees are Excluded Transactions.",
+        "Business transactions carried out by a natural person who is not a Taxable Person are Excluded Transactions.",
+        "Goods imported through an import agent, including the agent's related charges to the importer, are Excluded Transactions if the customs value is at most AED 1,000, the clearing agent is VAT-registered and the goods are customs-cleared by 30 June 2027.",
+        "The exclusions already in place are restated, including the 24-month VAT tax group exclusion from 1 January 2027."
+      ],
+      "source_urls": [
+        "https://mof.gov.ae/wp-content/uploads/2026/12/Ministerial-Decision-No.-269-of-2026-amending-MD-No.-243-of-2025-En.pdf",
+        "https://mof.gov.ae/en/news/ministry-of-finance-issues-a-decision-to-introduce-amendments-to-the-electronic-invoicing-system-provisions-to-address-specific-business-scenarios/"
       ]
     },
     "rollout": {
@@ -594,10 +612,10 @@
     },
     "asp_register": {
       "pre_approved_provider_count": null,
-      "accredited_provider_count": 91,
+      "accredited_provider_count": 92,
       "under_final_assessment_count": 0,
-      "as_of": "2026-12-12",
-      "status": "On 12 December 2026 the MoF register listed 91 accredited providers, up from 88 on 26 November. It showed no separate pre-approval or final-assessment list. The number of applications in progress is unknown.",
+      "as_of": "2026-12-21",
+      "status": "On 21 December 2026 the MoF register listed 92 accredited providers, up from 91 on 12 December. It showed no separate pre-approval or final-assessment list. The number of applications in progress is unknown.",
       "register_url": "https://mof.gov.ae/en/about-us/initiatives/einvoicing/einvoicing-accredited-service-providers-asps/",
       "criteria_note": "Ministerial Decision 168 of 2026 (in force 1 October 2026, announced 9 October 2026) repeals Ministerial Decision 64 of 2025 and its amendments, including Ministerial Decision 56 of 2026, and removes the pre-approval stage: providers must complete the accreditation assessment and testing before accreditation. Providers holding preliminary approval under the old framework have up to 30 days from 1 October 2026 to complete the requirements, or the approval is terminated. Providers may still use third-party Peppol Service Provider Products and outsource parts of their service while remaining responsible for compliance. The framework also covers renewal, ongoing evaluation, termination and objections."
     },
@@ -629,7 +647,9 @@
       "https://mof.gov.ae/wp-content/uploads/2026/10/Cabinet-Decision-No.-173-of-2026-On-the-Violations-and-Administrative-Penalties-Resulting-from-Violation-of-the-Legislation-Regulating-the-Electronic-Invoicing-System_En.pdf",
       "https://mof.gov.ae/en/news/mof-announces-updated-administrative-penalties-related-to-the-uae-einvoicing-system-to-enhance-clarity-and-support-business-compliance/",
       "https://mof.gov.ae/wp-content/uploads/2026/10/UAE-Electronic-Invoicing-Guidelines_En.pdf",
-      "https://tax.gov.ae/en/media.centre/News/federal.tax.authority.calls.on.persons.subject.to.einvoicing.to.comply.wit.the.prescribed.legal.deadlines.and.avoid.administrative.penalties.aspx"
+      "https://tax.gov.ae/en/media.centre/News/federal.tax.authority.calls.on.persons.subject.to.einvoicing.to.comply.wit.the.prescribed.legal.deadlines.and.avoid.administrative.penalties.aspx",
+      "https://mof.gov.ae/wp-content/uploads/2026/12/Ministerial-Decision-No.-269-of-2026-amending-MD-No.-243-of-2025-En.pdf",
+      "https://mof.gov.ae/en/news/ministry-of-finance-issues-a-decision-to-introduce-amendments-to-the-electronic-invoicing-system-provisions-to-address-specific-business-scenarios/"
     ],
     "penalties": {
       "law": "Cabinet Decision 173 of 2026",
@@ -684,6 +704,6 @@
       "https://tax.gov.ae/Datafolder/Files/Legislation/2025/Cabinet%20Decision%20No.%2040%20of%202017%20and%20its%20amendments%20-%20publishing%2011%202025.pdf"
     ]
   },
-  "previous_knowledge_date": "2026-11-26",
-  "last_refresh_scope": "Targeted refresh of 2026-12-12. Updated the MoF register from 88 to 91 accredited e-invoicing providers. Rechecked the rollout dates, Guidelines V 2.1, Mandatory Fields V 1.1 and the penalty table in Cabinet Decision 173 of 2026. Marked the transitional DMTT registration deadline as passed under FTA Decision 12 of 2026. Added four FTA publications to the guide index. Other sections retain their previous review dates."
+  "previous_knowledge_date": "2026-12-12",
+  "last_refresh_scope": "Targeted refresh of 2026-12-21. Added the e-invoicing exclusions in Ministerial Decision 269 of 2026, read from the MoF text, and updated the MoF register from 91 to 92 accredited providers. Other sections retain their previous review dates."
 }

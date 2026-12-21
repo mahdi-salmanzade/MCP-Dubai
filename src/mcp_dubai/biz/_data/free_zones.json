@@ -1,6 +1,6 @@
 {
   "domain": "free_zones",
-  "knowledge_date": "2026-11-26",
+  "knowledge_date": "2026-12-21",
   "full_review_date": "2026-10-13",
   "volatility": "high",
   "verify_at": "https://www.dubai.ae/investing/starting-a-business/free-zones-in-dubai",
@@ -121,6 +121,33 @@
       "source_urls": [
         "https://mediaoffice.ae/en/news/2026/april/09-04/dubai-integrated-economic-zones-authority-launches-set-of-economic-measures",
         "https://gulfnews.com/business/markets/economic-relief-measures-rolled-out-for-3-dubai-free-zones-1.500501568"
+      ]
+    },
+    {
+      "id": "financial_free_zones_decree_law",
+      "zone_id": "difc",
+      "date": "2026-11-29",
+      "headline": "Federal Decree-Law on financial free zones eases mainland activity for DIFC and ADGM firms",
+      "summary": "Firms licensed in a financial free zone may conduct activities on the mainland, without a physical presence there, subject to conditions set by the competent authorities. Fintechs may settle customer transactions in dirhams through a separate account at a bank licensed by the CBUAE. Free zone banks may take mainland deposits only for regional treasury centre activity, once a regulating decision is issued. This does not extend to ordinary free zones such as DMCC, IFZA or Meydan.",
+      "tag": "official",
+      "caveat": "As of 2026-12-21 the decree-law number, effective date and implementing conditions had not been confirmed from a published text. Do not treat mainland access as automatic; ask the DIFC or ADGM regulator and the relevant mainland authority.",
+      "source_urls": [
+        "https://www.wam.ae/en/article/17jssx9-uae-government-issues-federal-decree-law-regarding",
+        "https://www.thenationalnews.com/business/economy/2026/11/29/uae-eases-rules-for-financial-free-zones-to-do-business-on-mainland/",
+        "https://www.gibsondunn.com/uae-announces-new-decree-law-on-financial-free-zones/"
+      ]
+    },
+    {
+      "id": "non_financial_free_zones_common_law",
+      "zone_id": null,
+      "date": "2026-12-09",
+      "headline": "Federal Decree-Law lets non-financial free zones adopt DIFC or ADGM legislation",
+      "summary": "An emirate may apply a financial free zone's civil and commercial legislation in full to a non-financial free zone. This requires a Cabinet resolution and local legislation naming the zone, the legislation adopted and the courts with jurisdiction. The zone keeps its legal status and gains none of the benefits or exemptions of a financial free zone. Existing zones need a transition period, and existing contracts stay under their original law unless the parties agree otherwise.",
+      "tag": "official",
+      "caveat": "The coverage checked on 2026-12-21 names no designated zone and gives no decree-law number or effective date. Nothing changes for a company until its zone is designated.",
+      "source_urls": [
+        "https://www.thenationalnews.com/business/economy/2026/12/09/uae-to-allow-use-of-financial-free-zone-legislation-for-companies-based-outside-them/",
+        "https://www.dubaieye1038.com/news/business/uae-enables-non-financial-free-zones-to-adopt-financial-free-zone-laws/"
       ]
     }
   ],
@@ -803,6 +830,6 @@
       "price_note": "Not re-confirmable on an official page on 2026-10-13 (no published tariff); kept as an unverified historical snapshot dated 2025-Q4. The RAK ICC site blocked automated access. Secondary 2026 sources cite a registry incorporation fee of about AED 3,250 for one year excluding registered-agent fees; this is not confirmed on an official RAK ICC page."
     }
   ],
-  "previous_knowledge_date": "2026-10-20",
-  "last_refresh_scope": "Targeted refresh of 2026-11-26: searched for free zone package, fee and rule announcements dated 20 October to 26 November 2026 and re-opened the official zone pages. Changed: the DMCC initial price is now an official published price, since DMCC's Business Setup Packages page lists the Basic Biz package at AED 35,484 (individual shareholders, flexi desk eligible for one visa) along with other package prices; the Meydan remote-setup caveat now records that Meydan's official page itself advertises a guaranteed bank account while its FAQ makes approval subject to the bank; Meydan and DMCC check dates advanced. Checked with no change: Meydan launch page (AED 12,500 licence and Non-Resident Licence, AED 15,000 Fawri, up to 15% off multi-year), DMCC set-up page (AED 10,345 to 84,515), IFZA set-up page (still no published price), JAFZA company-formation page (no price, lease required), DIFC Innovation Licence page (USD 1,500 for 2 to 5 years), Dubai South and DMCC newsrooms (no licence, fee or incentive item since 20 October). No DET or Dubai Media Office update to the Free Zone Mainland Operating Permit, its regulated-sector phase, the Resolution 11 of 2025 fees or the regularisation deadline was found, and no new Dubai free zone was announced; the developments_2026 entries were not re-opened one by one. tecomgroup.ae, dpc.ae and dubai.ae returned HTTP 403 and difc.com HTTP 429 to automated checks but load in a browser fetch (blocked, not dead). Still unverified: IFZA, Dubai South and DAFZA package prices, the DMCC renewal price and other renewal prices, IFZA and other zone visa caps, JAFZA Offshore and RAK ICC setup costs, and banking-acceptance ratings. Not a full re-verification of every field in this pack; full_review_date is preserved."
+  "previous_knowledge_date": "2026-11-26",
+  "last_refresh_scope": "Targeted refresh of 2026-12-21. Added the federal decree-laws on financial free zones (announced 29 November 2026) and on applying financial free zone legislation in non-financial free zones (announced 9 December 2026). Zone packages, prices and permits were not rechecked."
 }
