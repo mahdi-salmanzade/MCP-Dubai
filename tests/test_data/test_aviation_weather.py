@@ -222,3 +222,8 @@ class TestDiscovery:
         )
         assert results
         assert results[0].name == "weather_uae_icao"
+
+
+def test_airport_codes_cover_fujairah_and_match_lookup() -> None:
+    assert constants.UAE_AIRPORTS["OMFJ"] == "Fujairah International"
+    assert tuple(constants.UAE_AIRPORTS) == constants.UAE_ICAO_CODES

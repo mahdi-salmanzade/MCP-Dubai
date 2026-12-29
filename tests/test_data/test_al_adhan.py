@@ -92,8 +92,8 @@ def _date_conversion_payload() -> dict[str, object]:
                 "designation": {"abbreviated": "AH", "expanded": "Anno Hegirae"},
             },
             "gregorian": {
-                "date": "12-04-2026",
-                "day": "12",
+                "date": "11-04-2026",
+                "day": "11",
                 "month": {"number": 4, "en": "April"},
                 "year": "2026",
                 "designation": {"abbreviated": "AD", "expanded": "Anno Domini"},
@@ -304,12 +304,15 @@ class TestPrayerTimesCalendar:
     @pytest.mark.asyncio
     @respx.mock
     async def test_returns_list_of_days(self) -> None:
-        # Calendar payload is the timings shape repeated, one entry per day.
-        day_data = _timings_payload()["data"]
+        days = []
+        for day in range(1, 31):
+            entry = _timings_payload()["data"]
+            entry["date"]["gregorian"]["date"] = f"{day:02d}-04-2026"
+            days.append(entry)
         calendar_payload = {
             "code": 200,
             "status": "OK",
-            "data": [day_data, day_data, day_data],
+            "data": days,
         }
         route = respx.get(constants.CALENDAR_BY_CITY).mock(
             return_value=Response(200, json=calendar_payload)
@@ -323,8 +326,18 @@ class TestPrayerTimesCalendar:
         assert params["year"] == "2026"
         data = result["data"]
         assert isinstance(data, dict)
-        assert data["count"] == 3
+        assert data["count"] == 30
         assert data["days"][0]["timings"]["fajr"] == "05:12"
+
+    @pytest.mark.asyncio
+    @respx.mock
+    async def test_truncated_month_fails(self) -> None:
+        respx.get(constants.CALENDAR_BY_CITY).mock(
+            return_value=Response(200, json={"data": [_timings_payload()["data"]]})
+        )
+        result = await tools.prayer_times_calendar(city="Dubai", month=4, year=2026)
+        assert result["success"] is False
+        assert "mismatched" in str(result["error"])
 
     @pytest.mark.asyncio
     async def test_invalid_month_returns_fail(self) -> None:
@@ -395,8 +408,27 @@ class TestQiblaDirection:
 class TestDateConversion:
     @pytest.mark.asyncio
     @respx.mock
+    async def test_wrong_calendar_date_rejected_in_both_directions(self) -> None:
+        for path, func, args in [
+            ("hToG/20-07-1448", tools.hijri_to_gregorian, (20, 7, 1448)),
+            ("gToH/29-12-2026", tools.gregorian_to_hijri, (29, 12, 2026)),
+        ]:
+            route = respx.get(
+                f"{constants.ALADHAN_BASE}/{path}", params={"calendarMethod": "UAQ"}
+            ).mock(return_value=Response(200, json=_date_conversion_payload()))
+            result = await func(*args)
+            assert route.called and not result["success"]
+            assert "source date" in str(result["error"])
+
+    @pytest.mark.asyncio
+    async def test_invalid_calendar_date_rejected(self) -> None:
+        assert not (await tools.gregorian_to_hijri(29, 2, 2027))["success"]
+        assert not (await tools.hijri_to_gregorian(1, 1, 0))["success"]
+
+    @pytest.mark.asyncio
+    @respx.mock
     async def test_hijri_to_gregorian(self) -> None:
-        route = respx.get(f"{constants.HIJRI_TO_GREGORIAN}/23-10-1447").mock(
+        route = respx.get(f"{constants.ALADHAN_BASE}/hToG/23-10-1447").mock(
             return_value=Response(200, json=_date_conversion_payload())
         )
 
@@ -406,17 +438,17 @@ class TestDateConversion:
         data = result["data"]
         assert isinstance(data, dict)
         assert data["gregorian"]["year"] == "2026"
-        assert data["gregorian"]["date"] == "12-04-2026"
+        assert data["gregorian"]["date"] == "11-04-2026"
         assert data["hijri"]["year"] == "1447"
 
     @pytest.mark.asyncio
     @respx.mock
     async def test_gregorian_to_hijri(self) -> None:
-        route = respx.get(f"{constants.GREGORIAN_TO_HIJRI}/12-04-2026").mock(
+        route = respx.get(f"{constants.ALADHAN_BASE}/gToH/11-04-2026").mock(
             return_value=Response(200, json=_date_conversion_payload())
         )
 
-        result = await tools.gregorian_to_hijri(day=12, month=4, year=2026)
+        result = await tools.gregorian_to_hijri(day=11, month=4, year=2026)
 
         assert route.called
         data = result["data"]

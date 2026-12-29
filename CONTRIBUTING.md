@@ -279,7 +279,7 @@ If you are filing a PR to refresh stale curated knowledge:
 
 ## License
 
-By contributing, you agree your contributions are licensed under the MIT License (same as the rest of the project).
+By contributing, you agree to license your contributions under the [GNU Affero General Public License version 3 only](LICENSE) (`AGPL-3.0-only`).
 
 ---
 

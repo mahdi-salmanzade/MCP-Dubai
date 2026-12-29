@@ -16,6 +16,7 @@ UAE_AIRPORTS: Final[dict[str, str]] = {
     "OMAA": "Zayed International Airport",
     "OMAL": "Al Ain International",
     "OMRK": "Ras Al Khaimah International",
+    "OMFJ": "Fujairah International",
 }
 
 # Re-export so other modules can do "from constants import UAE_ICAO_CODES".

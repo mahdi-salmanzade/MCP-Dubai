@@ -26,7 +26,7 @@ async def weather_uae_icao(
     Args:
         icao: ICAO code. Valid: OMDB (Dubai International), OMDW (Al Maktoum),
             OMSJ (Sharjah), OMAA (Zayed International), OMAL (Al Ain),
-            OMRK (Ras Al Khaimah).
+            OMRK (Ras Al Khaimah), OMFJ (Fujairah).
         include_taf: If True, fetch the TAF forecast as well.
 
     Returns:
@@ -38,7 +38,7 @@ async def weather_uae_icao(
 @mcp.tool
 async def weather_uae_all(include_taf: bool = False) -> dict[str, object]:
     """
-    Get METAR observations for all 6 UAE airports in a single call.
+    Get METAR observations for seven UAE airports in a single call.
 
     Args:
         include_taf: If True, also fetch TAF forecasts (slower).
@@ -52,7 +52,7 @@ _TOOLS: list[ToolMeta] = [
         description=(
             "METAR (current weather) and TAF (forecast) for a UAE airport "
             "(OMDB Dubai, OMDW Al Maktoum, OMSJ Sharjah, OMAA Zayed International, "
-            "OMAL Al Ain, OMRK RAK)."
+            "OMAL Al Ain, OMRK RAK, OMFJ Fujairah)."
         ),
         feature="aviation_weather",
         tier=TIER_OPEN,
@@ -74,7 +74,7 @@ _TOOLS: list[ToolMeta] = [
     ),
     ToolMeta(
         name="weather_uae_all",
-        description="METAR observations for all 6 UAE international airports in one call.",
+        description="METAR observations for seven UAE international airports in one call.",
         feature="aviation_weather",
         tier=TIER_OPEN,
         tags=[

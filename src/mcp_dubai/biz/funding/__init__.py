@@ -7,7 +7,7 @@ FEATURE_META: dict[str, object] = {
     "description": (
         "UAE startup funding ecosystem: accelerators (in5, Hub71, DIFC "
         "Innovation Hub, Dtec, AstroLabs), active VCs, and government "
-        "grant programs (MBRIF, DFDF, Dubai SME, Khalifa Fund)."
+        "government support programmes (MBRIF, DFDF, Dubai SME, Khalifa Fund)."
     ),
     "tier": 2,
     "requires_auth": False,

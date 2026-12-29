@@ -133,9 +133,9 @@ class TestBootstrap:
         snap = {u["name"]: u for u in get_upstream_registry().snapshot()}
 
         assert snap["currency"]["features"] == ["currency"]
-        assert snap["currency"]["status"] == "unknown"
+        assert snap["currency"]["status"] == "working"
         assert snap["open_meteo"]["features"] == ["open_meteo"]
-        assert snap["open_meteo"]["status"] == "unknown"
+        assert snap["open_meteo"]["status"] == "working"
 
     def test_base_rate_audit_status_yields_to_session_results(self) -> None:
         reset_upstream_registry()

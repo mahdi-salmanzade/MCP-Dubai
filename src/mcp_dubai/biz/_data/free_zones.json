@@ -1,17 +1,17 @@
 {
   "domain": "free_zones",
-  "knowledge_date": "2026-12-21",
-  "full_review_date": "2026-10-13",
+  "knowledge_date": "2026-12-29",
+  "full_review_date": "2026-12-29",
   "volatility": "high",
   "verify_at": "https://www.dubai.ae/investing/starting-a-business/free-zones-in-dubai",
   "source_brief_section": "6.2",
-  "disclaimer": "Free zone pricing is indicative and changes annually. Most zones no longer publish a licence tariff, so several figures in this pack are dated historical snapshots that could not be re-confirmed on 2026-10-13 (see each record's price_status and price_note). Verify with the official free zone website or a written quotation before quoting figures to a founder; visa, premises, establishment card and service fees are usually extra.",
+  "disclaimer": "Amounts describe different licence or package scopes. Quote-only and historical prices cannot establish current affordability. Visa quotas depend on premises, approvals and the selected package. An allocation is separate from visa issuance. Confirm eligibility and renewal costs with the authority.",
   "currency": "AED",
   "renewal_note": "Renewal fees depend on the zone, activity, premises, visa package and any introductory subsidy. Do not infer a universal renewal percentage from the indicative historical prices in this pack.",
   "freezone_to_mainland": {
     "name": "Free Zone Mainland Operating Permit",
     "legislation": "Dubai Executive Council Resolution No. 11 of 2025",
-    "status": "Operational. Under Resolution 11 of 2025 DET may issue a branch licence within the Emirate, a licence for a branch operating out of the free zone, or a temporary permit. On 8 October 2025 DET (DBLC) and the Dubai Free Zones Council launched the Free Zone Mainland Operating Permit (the temporary-permit route) for eligible free zone companies holding a Dubai Unified Licence. No DET or Dubai Media Office update to the permit terms was found between that launch and 2026-10-13.",
+    "status": "Operational. Under Resolution 11 of 2025 DET may issue a branch licence within the Emirate, a licence for a branch operating out of the free zone, or a temporary permit. On 8 October 2025 DET (DBLC) and the Dubai Free Zones Council launched the Free Zone Mainland Operating Permit (the temporary-permit route) for eligible free zone companies holding a Dubai Unified Licence.",
     "launched": "2025-10-08",
     "apply_via": "Invest in Dubai platform (fully digital application; requires a Dubai Unified Licence)",
     "permit_types": [
@@ -34,18 +34,18 @@
         "fee_note": "Article 12(2): AED 5,000 to issue or renew. Marketed by DET as the Free Zone Mainland Operating Permit (6 months, AED 5,000)."
       }
     ],
-    "phase_one_scope": "Per the 8 October 2025 DET launch, the Operating Permit's initial phase covers non-regulated activities (technology, consultancy, design, professional services, trading). Regulated sectors are planned for a later phase; no extension to regulated sectors had been announced as of 2026-10-13.",
+    "phase_one_scope": "Per the 8 October 2025 DET launch, the Operating Permit's initial phase covers non-regulated activities (technology, consultancy, design, professional services, trading). Check the latest activity list and approvals with DET before applying.",
     "regularisation_deadline": "2026-03-21",
-    "regularisation_status": "Article 13 required existing free zone establishments conducting activity in mainland Dubai to regularise within one year from the Resolution's effective date. Article 15 made the Resolution effective on publication in Official Gazette issue 707, published 21 March 2025 (re-checked 2026-10-13), producing a 21 March 2026 deadline; some law-firm commentary uses the 3 March 2025 issue date instead. The Director General may grant one extension for the same period where necessary; no public DET announcement of an extension was found as of 2026-10-13, and this pack does not assert that an extension is automatic or that a particular establishment received one. Confirm current status with DET before relying on the deadline.",
+    "regularisation_status": "Article 13 required existing free zone establishments conducting activity in mainland Dubai to regularise within one year from the Resolution's effective date. Article 15 made the Resolution effective on publication in Official Gazette issue 707, published 21 March 2025 (re-checked 2026-10-13), producing a 21 March 2026 deadline; some law-firm commentary uses the 3 March 2025 issue date instead. The Director General may grant one extension for the same period where necessary. Confirm any extension with DET.",
     "tax_note": "Keep separate financial records for mainland activities. DET's launch statement says related mainland revenue is subject to 9% corporate tax; the exact treatment still depends on QFZP status, income classification and any domestic permanent establishment, so do not assume every dirham of mainland-sourced revenue is taxed the same way.",
     "source_urls": [
-      "https://www.mediaoffice.ae/en/news/2025/october/08-10/dubai-launches-free-zone-mainland-operating-permit",
+      "https://mediaoffice.ae/en/news/2025/october/08-10/dubai-launches-free-zone-mainland-operating-permit",
       "https://dlp.dubai.gov.ae/Legislation%20Reference/2025/Executive%20Council%20Resolution%20No.%20(11)%20of%202025%20Regulating%20the%20Conduct%20of%20Free%20Zone%20Establishments%E2%80%99%20Activities.html",
       "https://legal.dubai.gov.ae/OfficialGazette/2025/OGD-2025-707.pdf",
       "https://slc.dubai.gov.ae/en/legislation-portal/detail?id=0900000a80372d09"
     ],
     "excluded_entities": "Article 2: the Resolution does not apply to financial establishments licensed to operate in the DIFC.",
-    "verified_as_of": "2026-10-13"
+    "verified_as_of": "2026-12-29"
   },
   "developments_2026": [
     {
@@ -66,10 +66,10 @@
       "id": "meydan_remote_setup",
       "zone_id": "meydan",
       "date": "2026-03-19",
-      "headline": "Meydan launches fully remote non-residency setup with a guaranteed corporate account via MPlus",
-      "summary": "Fully remote company formation: founders anywhere can obtain a UAE trade licence online in as little as 60 minutes (24 hours for complex structures) across 2,500+ activities, then open a corporate bank account via Meydan's MPlus banking team (26+ banking partners, up to 17 currencies) without travelling to the UAE. Marketed as a guaranteed bank account with the licence.",
-      "tag": "single_source",
-      "caveat": "Originally a single-source Gulf News company-news item. Meydan's official launch page lists a Non-Resident Licence at AED 12,500, confirming the remote-setup product. Re-checked 2026-11-26: the same official page now advertises 'a guaranteed business bank account with hands-on support from our MPlus team', but its FAQ states that final approval is subject to the bank's internal policies and compliance requirements. Treat the guarantee as Meydan marketing wording, not an assured account.",
+      "headline": "Meydan advertises remote company setup and MPlus banking assistance",
+      "summary": "The Non-Resident Licence is offered online. The bank decides whether to open the account.",
+      "tag": "official",
+      "caveat": "Meydan markets a guarantee but its FAQ reserves the final decision to the bank's compliance process.",
       "source_urls": [
         "https://gulfnews.com/gn-focus/company-news/meydan-free-zone-launches-non-residency-business-setup-with-guaranteed-corporate-bank-account-1.500479010",
         "https://www.meydanfz.ae/launch-your-business"
@@ -92,7 +92,7 @@
       "zone_id": "dmcc",
       "date": "2026-06-16",
       "headline": "DMCC crosses 26,000 members and signs a Tether MoU",
-      "summary": "DMCC signed an MoU with Tether covering blockchain and payment infrastructure within DMCC, tokenisation advisory and ecosystem programmes. DMCC reports 26,000+ member companies including 4,000+ tech firms; the Crypto Centre crossed 700 members (38% YoY growth). DMCC also announced a Crypto.com commodities-tokenisation partnership and launched DMCC Quantum in H1 2026.",
+      "summary": "DMCC signed an MoU with Tether covering blockchain and payment infrastructure within DMCC, tokenisation advisory and ecosystem programmes. At the time DMCC reported 26,000+ member companies including 4,000+ tech firms; the Crypto Centre crossed 700 members (38% YoY growth). DMCC also announced a Crypto.com commodities-tokenisation partnership and launched DMCC Quantum in H1 2026.",
       "tag": "official",
       "source_urls": [
         "https://dmcc.ae/latest-news/dmcc-and-tether-sign-mou-to-advance-blockchain-tokenisation-and-digital-finance-collaboration",
@@ -105,9 +105,10 @@
       "zone_id": null,
       "date": "2026-05-06",
       "headline": "Al Selmiyyah Defence Industrial Free Zone announced in Abu Dhabi (outside Dubai)",
-      "summary": "Tawazun Council and AD Ports Group announced a defence industrial free zone in Abu Dhabi aimed at global defence OEMs, domestic production, technology transfer and SME participation in defence supply chains, under the Operation 300bn industrial strategy. No size, timeline or investment figures disclosed yet. Outside Dubai; noted for completeness only and not part of the Dubai zone matrix.",
+      "summary": "Tawazun Council and AD Ports Group announced a defence industrial free zone in Abu Dhabi aimed at global defence OEMs, domestic production, technology transfer and SME participation in defence supply chains, under the Operation 300bn industrial strategy. Outside Dubai; noted for completeness only and not part of the Dubai zone matrix.",
       "tag": "official",
       "source_urls": [
+        "https://www.adportsgroup.com/en/news-and-media/2026/05/06/ad-ports-group-to-develop-al-selmiyyah-defence-industrial-free-zone",
         "https://www.thenationalnews.com/business/economy/2026/05/06/new-defence-free-zone-to-be-set-up-in-abu-dhabi/"
       ]
     },
@@ -116,7 +117,7 @@
       "zone_id": "dafza",
       "date": "2026-04-09",
       "headline": "DIEZ launches temporary economic relief measures for DAFZ, DSO and Dubai CommerCity",
-      "summary": "Announced via the Dubai Media Office: rent held stable at contract renewal, waiver of certain administrative penalties including late licence renewal fines, monthly rent instalments with instalment fees waived, three-month deferral of shareholder-amendment and activity-amendment fees, and waiver of restructuring and authorised-capital amendment fees. Linked to Dubai's AED 1 billion facilitation package (from 1 April 2026 for three to six months). Waivers run 'until conditions stabilise'; no end date or extension was found as of 2026-10-13, so confirm current status with DIEZ.",
+      "summary": "Announced via the Dubai Media Office: rent held stable at contract renewal, waiver of certain administrative penalties including late licence renewal fines, monthly rent instalments with instalment fees waived, three-month deferral of shareholder-amendment and activity-amendment fees, and waiver of restructuring and authorised-capital amendment fees. Linked to Dubai's AED 1 billion facilitation package (from 1 April 2026 for three to six months). This was a temporary announcement. Confirm any continuing relief with DIEZ.",
       "tag": "official",
       "source_urls": [
         "https://mediaoffice.ae/en/news/2026/april/09-04/dubai-integrated-economic-zones-authority-launches-set-of-economic-measures",
@@ -128,14 +129,18 @@
       "zone_id": "difc",
       "date": "2026-11-29",
       "headline": "Federal Decree-Law on financial free zones eases mainland activity for DIFC and ADGM firms",
-      "summary": "Firms licensed in a financial free zone may conduct activities on the mainland, without a physical presence there, subject to conditions set by the competent authorities. Fintechs may settle customer transactions in dirhams through a separate account at a bank licensed by the CBUAE. Free zone banks may take mainland deposits only for regional treasury centre activity, once a regulating decision is issued. This does not extend to ordinary free zones such as DMCC, IFZA or Meydan.",
+      "summary": "From 1 January 2027, firms licensed in a financial free zone may conduct activities on the mainland, without a physical presence there, subject to conditions set by the competent authorities. Fintechs may settle customer transactions in dirhams through a separate account at a bank licensed by the CBUAE. Free zone banks may take mainland deposits only for regional treasury centre activity, once a regulating decision is issued. This does not extend to ordinary free zones such as DMCC, IFZA or Meydan.",
       "tag": "official",
-      "caveat": "As of 2026-12-21 the decree-law number, effective date and implementing conditions had not been confirmed from a published text. Do not treat mainland access as automatic; ask the DIFC or ADGM regulator and the relevant mainland authority.",
+      "caveat": "From the effective date, access remains subject to authority conditions, regulatory permissions and any required implementing decisions. Confirm with the relevant regulator before operating.",
       "source_urls": [
         "https://www.wam.ae/en/article/17jssx9-uae-government-issues-federal-decree-law-regarding",
         "https://www.thenationalnews.com/business/economy/2026/11/29/uae-eases-rules-for-financial-free-zones-to-do-business-on-mainland/",
-        "https://www.gibsondunn.com/uae-announces-new-decree-law-on-financial-free-zones/"
-      ]
+        "https://www.gibsondunn.com/uae-announces-new-decree-law-on-financial-free-zones/",
+        "https://lexmena.net/law/ar_fed~2026-10-01_00006/",
+        "https://www.nortonrosefulbright.com/en-middle-east/insights/publications/2026/12/the-uae-issues-a-new-federal-decree-law-on-financial-free-zones"
+      ],
+      "legislation": "Federal Decree-Law No. 6 of 2026",
+      "effective_date": "2027-01-01"
     },
     {
       "id": "non_financial_free_zones_common_law",
@@ -144,11 +149,16 @@
       "headline": "Federal Decree-Law lets non-financial free zones adopt DIFC or ADGM legislation",
       "summary": "An emirate may apply a financial free zone's civil and commercial legislation in full to a non-financial free zone. This requires a Cabinet resolution and local legislation naming the zone, the legislation adopted and the courts with jurisdiction. The zone keeps its legal status and gains none of the benefits or exemptions of a financial free zone. Existing zones need a transition period, and existing contracts stay under their original law unless the parties agree otherwise.",
       "tag": "official",
-      "caveat": "The coverage checked on 2026-12-21 names no designated zone and gives no decree-law number or effective date. Nothing changes for a company until its zone is designated.",
+      "caveat": "The effective date of 1 January 2027 does not automatically change the legal system of any specific zone. Verify the implementing decisions and local legislation.",
       "source_urls": [
+        "https://www.wam.ae/en/article/c3nydld-uae-government-issues-federal-decree-law",
+        "https://lexmena.net/law/ar_fed~2026-10-02_00017/",
+        "https://habibalmulla.com/the-expansion-of-common-law-into-the-uaes-non-financial-free-zones/",
         "https://www.thenationalnews.com/business/economy/2026/12/09/uae-to-allow-use-of-financial-free-zone-legislation-for-companies-based-outside-them/",
         "https://www.dubaieye1038.com/news/business/uae-enables-non-financial-free-zones-to-adopt-financial-free-zone-laws/"
-      ]
+      ],
+      "legislation": "Federal Decree-Law No. 17 of 2026",
+      "effective_date": "2027-01-01"
     }
   ],
   "free_zones": [
@@ -171,8 +181,8 @@
         "currency": "AED",
         "as_of": "2025-Q4",
         "price_status": "dated_indicative_snapshot",
-        "price_note": "Re-checked 2026-10-13: IFZA's official Set Up Your Business page still publishes no licence price or visa tiers (consultation and tailored proposal only). The AED 12,900 / 12,500 figures are an unverified historical 2025-Q4 snapshot, not a current IFZA quote.",
-        "checked_as_of": "2026-10-13"
+        "price_note": "Historical 2025-Q4 estimate. A comparable current general tariff was not confirmed. Ask the authority for a package-specific quote.",
+        "checked_as_of": "2026-12-29"
       },
       "office": {
         "options": [
@@ -185,14 +195,14 @@
         "notes": "IFZA's official setup page says virtual workplaces are allowed for some free zone companies; office solutions are set in the tailored proposal."
       },
       "visas": {
-        "min": 0,
-        "max": 6,
-        "tiers_described": "Packages from 0 (zero-visa) up to 6 visas per 2025-Q4 market packages. IFZA's official pages do not publish tiers; unverified as of 2026-10-13."
+        "min": null,
+        "max": null,
+        "tiers_described": "Ask for a written quota for the selected activity, premises and licence."
       },
       "banking": {
-        "acceptance": "moderate",
-        "tag": "founder_report",
-        "notes": "Single-source consultancy report (July 2025) cites approximately 68% banking delays for IFZA setups. Treat as a prior, not a fact."
+        "acceptance": null,
+        "tag": "unverified_assessment",
+        "notes": "No comparable approval rate is published here. Confirm the activity, presence and documentation requirements with the bank."
       },
       "restrictions": [],
       "best_for": [
@@ -203,7 +213,8 @@
       "website": "https://ifza.com",
       "source_urls": [
         "https://ifza.com/en/set-up-your-business/",
-        "https://ifza.com/en/benefits-of-renewing-ifza-license/"
+        "https://ifza.com/en/benefits-of-renewing-ifza-license/",
+        "https://ifza.com/en/answering-your-questions-about-business-setup-in-dubai/"
       ]
     },
     {
@@ -220,12 +231,12 @@
       ],
       "license": {
         "initial_aed": 12500,
-        "renewal_aed": 12500,
+        "renewal_aed": null,
         "currency": "AED",
-        "as_of": "2025-Q4",
+        "as_of": "2026-12-29",
         "price_status": "official_published_price",
-        "verified_note": "Meydan's official launch page, re-checked 2026-11-26, advertises company formation from AED 12,500 per year (licence, registration, digital application, portal access and a flexi desk), a Fawri instant licence at AED 15,000, a Non-Resident Licence at AED 12,500, and up to 15% off multi-year licences. Visas, medical, Emirates ID and office upgrades are extra. Renewal at AED 12,500 is not separately confirmed.",
-        "verified_as_of": "2026-11-26"
+        "verified_note": "Licence starting at AED 12,500, including a flexi desk. Meydan lists Fawri at AED 15,000 and a non-resident licence at AED 12,500. Confirm renewal, visa issuance, medical, ID and upgrade charges.",
+        "verified_as_of": "2026-12-29"
       },
       "office": {
         "options": [
@@ -239,12 +250,13 @@
       "visas": {
         "min": 0,
         "max": 6,
-        "tiers_described": "Base setup has 0 visa allocations; allocations are pay-as-you-go at AED 1,850 each, up to 6 per licence (Meydan official cost breakdown, updated 2026-06-30)."
+        "tiers_described": "No allocations in the base setup. Add AED 1,850 per allocation up to six. Visa issuance is extra.",
+        "allocation_fee_aed": 1850
       },
       "banking": {
-        "acceptance": "difficult",
-        "tag": "founder_report",
-        "notes": "Most-cited problem zone for bank rejections. Meydan runs an in-house bank-assistance desk to mitigate. Use it before submitting applications to multiple banks."
+        "acceptance": null,
+        "tag": "unverified_assessment",
+        "notes": "No comparable approval rate is published here. Confirm the activity, presence and documentation requirements with the bank."
       },
       "restrictions": [],
       "best_for": [
@@ -276,8 +288,8 @@
         "as_of": "2025-Q4",
         "notes": "License from approximately AED 10,000. General Trading variant from approximately AED 20,000.",
         "price_status": "dated_indicative_snapshot",
-        "price_note": "Not re-confirmable on an official page on 2026-10-13 (no published tariff); kept as an unverified historical snapshot dated 2025-Q4. Dubai South's official site publishes no licence prices (call-back form only); third-party package figures conflict.",
-        "checked_as_of": "2026-10-13"
+        "price_note": "Historical 2025-Q4 estimate. A comparable current general tariff was not confirmed. Ask the authority for a package-specific quote.",
+        "checked_as_of": "2026-12-29"
       },
       "office": {
         "options": [
@@ -288,13 +300,14 @@
         "physical_required": true
       },
       "visas": {
-        "min": 1,
-        "max": 6
+        "min": null,
+        "max": null,
+        "tiers_described": "Ask for a written quota for the selected activity, premises and licence."
       },
       "banking": {
-        "acceptance": "moderate",
-        "tag": "founder_report",
-        "notes": "Solid aviation/logistics positioning helps with bank acceptance for sector-aligned activities."
+        "acceptance": null,
+        "tag": "unverified_assessment",
+        "notes": "No comparable approval rate is published here. Confirm the activity, presence and documentation requirements with the bank."
       },
       "restrictions": [],
       "best_for": [
@@ -326,8 +339,9 @@
         "currency": "AED",
         "as_of": "2025-Q4",
         "price_status": "dated_indicative_snapshot",
-        "price_note": "Not re-confirmable on an official page on 2026-10-13 (no published tariff); kept as an unverified historical snapshot dated 2025-Q4. DAFZ publishes no tariff; its homepage could not be read and consultancy estimates conflict widely.",
-        "checked_as_of": "2026-10-13"
+        "price_note": "Historical 2025-Q4 estimate. A comparable current general tariff was not confirmed. Ask the authority for a package-specific quote.",
+        "checked_as_of": "2026-12-29",
+        "notes": "DAFZ Scality is a distinct subscription offer with an upfront setup fee of AED 3,000. Visa, work permit, insurance and workspace fees depend on the selection."
       },
       "office": {
         "options": [
@@ -338,13 +352,14 @@
         "physical_required": true
       },
       "visas": {
-        "min": 1,
-        "max": 6
+        "min": null,
+        "max": null,
+        "tiers_described": "Ask for a written quota for the selected activity, premises and licence."
       },
       "banking": {
-        "acceptance": "easy",
-        "tag": "founder_report",
-        "notes": "Premium location and DAFZA brand carry weight with most banks."
+        "acceptance": null,
+        "tag": "unverified_assessment",
+        "notes": "No comparable approval rate is published here. Confirm the activity, presence and documentation requirements with the bank."
       },
       "restrictions": [],
       "best_for": [
@@ -354,7 +369,8 @@
       ],
       "website": "https://www.dafz.ae/en",
       "source_urls": [
-        "https://www.dafz.ae/en"
+        "https://www.dafz.ae/en",
+        "https://www.dafz.ae/en/scality"
       ]
     },
     {
@@ -370,12 +386,24 @@
         "coworking"
       ],
       "license": {
-        "initial_aed": null,
+        "initial_aed": 18000,
         "renewal_aed": null,
         "currency": "AED",
-        "as_of": "2025-Q4",
-        "notes": "Cost varies by Dtec membership tier and licence package. Dtec's site lists hot desks, dedicated desks and private offices but did not expose prices on 2026-10-13; use Dtec's Plans and Pricing section or ask for a quote.",
-        "price_status": "quote_required"
+        "as_of": "2026-12-29",
+        "price_status": "official_published_price",
+        "notes": "Dtec company setup packages. First-year flexi desk AED 18,000 and fixed desk AED 24,200. Furnished private office from AED 47,820 and unfurnished from AED 62,500. Confirm licence scope, taxes and visa fees.",
+        "packages": [
+          {
+            "name": "Flexi desk",
+            "initial_aed": 18000,
+            "visa_quota": 2
+          },
+          {
+            "name": "Fixed desk",
+            "initial_aed": 24200,
+            "visa_quota": 3
+          }
+        ]
       },
       "office": {
         "options": [
@@ -386,24 +414,29 @@
         "physical_required": true
       },
       "visas": {
-        "min": 1,
-        "max": 6
+        "min": null,
+        "max": null,
+        "tiers_described": "Up to two visas per flexi desk and three per fixed desk. Furnished offices allow two per desk. For unfurnished offices quota depends on area."
       },
       "banking": {
-        "acceptance": "moderate",
-        "tag": "founder_report",
-        "notes": "Tech-focused brand helps with sector-aligned banks."
+        "acceptance": null,
+        "tag": "unverified_assessment",
+        "notes": "No comparable approval rate is published here. Confirm the activity, presence and documentation requirements with the bank."
       },
-      "restrictions": [],
+      "restrictions": [
+        "Dtec requires innovative technology to be central to the startup. Confirm that Dtec accepts your activity before relying on these prices.",
+        "Flexi desk members must use their hot desk at least 36 hours per month. DIEZ may cancel the licence and lease if usage falls short.",
+        "The licence subsidy ends after five years even if membership continues."
+      ],
       "best_for": [
-        "tech",
-        "iot",
-        "early-stage with coworking + incubation"
+        "Technology startups with a Dtec-approved activity",
+        "IoT and other innovative technology businesses needing workspace and incubation"
       ],
       "website": "https://dtec.ae",
       "source_urls": [
-        "https://dtec.ae/",
-        "https://dtec.ae/coworking/#pricing"
+        "https://dtec.ae/faqs/",
+        "https://dtec.ae/coworking/",
+        "https://dtec.ae/blog/how-to-start-an-online-business-in-dubai/"
       ]
     },
     {
@@ -423,8 +456,9 @@
         "renewal_aed": null,
         "currency": "AED",
         "as_of": "2025-Q4",
-        "notes": "Pricing varies by business district and package. TECOM Group's setup page (re-checked 2026-10-13) publishes no prices and covers 10 districts: Dubai Internet City, Dubai Media City, Dubai Design District, Dubai Industrial City, Dubai Science Park, Dubai International Academic City, Dubai Knowledge Park, Dubai Studio City, Dubai Production City and Dubai Outsource City. Get a quote directly.",
-        "price_status": "quote_required"
+        "notes": "TECOM comprises multiple business districts. Request a quote by district, licence, activity and workspace.",
+        "price_status": "quote_required",
+        "checked_as_of": "2026-12-29"
       },
       "office": {
         "options": [
@@ -435,13 +469,14 @@
         "physical_required": true
       },
       "visas": {
-        "min": 1,
-        "max": 6
+        "min": null,
+        "max": null,
+        "tiers_described": "Ask for a written quota for the selected activity, premises and licence."
       },
       "banking": {
-        "acceptance": "easy",
-        "tag": "founder_report",
-        "notes": "Established tech and media zones; banks are familiar with TECOM tenants."
+        "acceptance": null,
+        "tag": "unverified_assessment",
+        "notes": "No comparable approval rate is published here. Confirm the activity, presence and documentation requirements with the bank."
       },
       "restrictions": [],
       "best_for": [
@@ -453,7 +488,8 @@
       "website": "https://tecomgroup.ae",
       "source_urls": [
         "https://tecomgroup.ae/how-to-setup",
-        "https://dda.gov.ae/en/about/tecom-group"
+        "https://dda.gov.ae/en/about/tecom-group",
+        "https://www.tecomgroup.ae/business-districts"
       ]
     },
     {
@@ -470,18 +506,38 @@
       ],
       "license": {
         "initial_aed": 35484,
-        "renewal_aed": 30000,
+        "renewal_aed": null,
         "currency": "AED",
-        "as_of": "2025-Q4",
+        "as_of": "2026-12-29",
         "notes": "DMCC's entry-level Basic Biz package is AED 35,484 in year one (advance payment in full, listed against an original price of AED 57,481). It is for individual shareholders only, not branches or subsidiaries, and its flexi desk options are eligible for one UAE residency visa; no visa is listed as included, so visa costs are extra and a 3-visa setup needs a larger package.",
         "price_status": "official_published_price",
-        "verified_note": "DMCC's official Business Setup Packages page, checked 2026-11-26, lists Basic Biz at AED 35,484 (original AED 57,481), Jump Start from AED 43,780 with one residency visa included, Prime Plus at AED 40,145 for one year, a JLT Resident package at AED 29,205, Crypto, Gaming and AI Centre packages at AED 31,000 each, and the Nook co-working package at AED 10,345. All list 0% instalment options through Wio Bank, subject to the bank's terms. No offer end dates are published. Renewal at AED 30,000 is not confirmed on that page.",
-        "verified_as_of": "2026-11-26",
-        "official_range_note": "DMCC's official set-up page, re-checked 2026-11-26, states initial setup costs typically range from AED 10,345 to AED 84,515 depending on licence duration and office space; registration takes about 10 working days. The AED 30,000 renewal figure remains an unverified dated 2025-Q4 snapshot.",
+        "verified_note": "Standard Basic Biz is AED 35,484 with advance payment. Jump Start starts at AED 43,780 and Prime Plus at AED 40,145. Other packages have different eligibility. Confirm renewal fees.",
+        "verified_as_of": "2026-12-29",
+        "official_range_note": "DMCC gives a typical initial setup range of AED 10,345 to AED 84,515 depending on term and office type.",
         "official_range_aed": {
           "min": 10345,
           "max": 84515,
-          "as_of": "2026-11-26"
+          "as_of": "2026-12-29"
+        },
+        "packages": [
+          {
+            "name": "Basic Biz",
+            "initial_aed": 35484,
+            "visa_quota": 1
+          },
+          {
+            "name": "Jump Start",
+            "initial_aed": 43780,
+            "visa_quota": 3
+          }
+        ],
+        "promotion": {
+          "reference": "DMCC/LD/2026/432",
+          "first_stage_deadline": "2026-12-31",
+          "second_stage_deadline": "2027-02-28",
+          "basic_biz_discount_percent": 15,
+          "conditions": "Conditional Q4 offer for eligible digital applications. Stage, package, non-combination and other limits apply. DMCC may withdraw or change the offer. Comparison prices exclude this discount.",
+          "source_url": "https://landing.dmcc.ae/hubfs/Final%20Version%20-%20Terms%20and%20Conditions%20-%20Year%20End%202026%20Discount%20%28PD%20and%20Corporate%20Sales%29-%20Final.pdf?hsLang=en"
         }
       },
       "office": {
@@ -494,14 +550,14 @@
         "notes": "Options range from flexi-desks and serviced offices to private office space; every company needs a registered DMCC office address. Visa eligibility depends on office space and licence type."
       },
       "visas": {
-        "min": 1,
-        "max": 999,
-        "tiers_described": "Visa quota is tied to office space and licence type (DMCC official set-up page, 2026-10-13). No fixed cap published."
+        "min": null,
+        "max": null,
+        "tiers_described": "The Basic Biz flexi desk allows one visa. Jump Start offers eligibility for three and includes one. Other quotas depend on workspace and licence."
       },
       "banking": {
-        "acceptance": "easy",
-        "tag": "founder_report",
-        "notes": "Established free zone with broad bank familiarity. DUL coverage is Dubai-wide rather than a special programme limited to selected free zones."
+        "acceptance": null,
+        "tag": "unverified_assessment",
+        "notes": "No comparable approval rate is published here. Confirm the activity, presence and documentation requirements with the bank."
       },
       "restrictions": [],
       "best_for": [
@@ -512,7 +568,9 @@
       "website": "https://www.dmcc.ae",
       "source_urls": [
         "https://dmcc.ae/business/set-up-a-new-business",
-        "https://dmcc.ae/business/business-setup-packages"
+        "https://dmcc.ae/business/business-setup-packages",
+        "https://dmcc.ae/members/support/schedule-charges",
+        "https://landing.dmcc.ae/hubfs/Final%20Version%20-%20Terms%20and%20Conditions%20-%20Year%20End%202026%20Discount%20%28PD%20and%20Corporate%20Sales%29-%20Final.pdf?hsLang=en"
       ]
     },
     {
@@ -529,14 +587,20 @@
         "advisory"
       ],
       "license": {
-        "initial_aed": 5510,
+        "initial_aed": 5509,
         "initial_usd": 1500,
         "renewal_aed": 44070,
         "renewal_usd": 12000,
         "currency": "USD",
-        "as_of": "2026-10-20",
-        "subsidy_notes": "DIFC's official page (re-checked 2026-10-20) states the licence is subsidised for 2 to 5 years at USD 1,500 per year. DIFC's Private Company, Non-Financial and Retail Handbook (DIFC-CS-GL-12 Rev.06, approved 29 September 2026) sets a USD 100 incorporation fee and a USD 1,500 annual Innovation Licence fee: discounted for the first 2 years for all entities, discounted in years 3 to 7 only for entities with 10 or fewer employees, and the normal USD 12,000 fee for entities with more than 10 employees from year 3 and for all entities from year 8. DIFC's Innovation Licence setup guide (January 2025) gives the taper for 10 or fewer full-time employees: USD 1,500 in years 1 to 5, USD 4,000 in year 6, USD 8,000 in year 7 and USD 12,000 from year 8. renewal_usd is that USD 12,000 normal fee, not the year-2 renewal for a small company.",
-        "price_status": "official_published_price"
+        "as_of": "2026-12-29",
+        "subsidy_notes": "DIFC's official page (re-checked 2026-12-29) states the licence is subsidised for 2 to 5 years at USD 1,500 per year. DIFC's Private Company, Non-Financial and Retail Handbook (DIFC-CS-GL-12 Rev.06, approved 29 September 2026) sets a USD 100 incorporation fee and a USD 1,500 annual Innovation Licence fee: discounted for the first 2 years for all entities, discounted in years 3 to 7 only for entities with 10 or fewer employees, and the normal USD 12,000 fee for entities with more than 10 employees from year 3 and for all entities from year 8. DIFC's Innovation Licence setup guide (January 2025) gives the taper for 10 or fewer full-time employees: USD 1,500 in years 1 to 5, USD 4,000 in year 6, USD 8,000 in year 7 and USD 12,000 from year 8. renewal_usd is that USD 12,000 normal fee, not the year-2 renewal for a small company.",
+        "price_status": "official_published_price",
+        "verified_as_of": "2026-12-29",
+        "first_year_usd": {
+          "licence": 1500,
+          "registration": 100,
+          "flexi_desk_monthly_before_vat": 500
+        }
       },
       "office": {
         "options": [
@@ -550,12 +614,12 @@
       "visas": {
         "min": 0,
         "max": 4,
-        "tiers_described": "Up to 4 visas on the first desk and discounted visa costs, per DIFC's official Innovation Licence setup guide (January 2025, re-checked 2026-10-20); the web page only says visas are discounted. Visas beyond the first desk depend on additional DIFC space; confirm with DIFC."
+        "tiers_described": "Up to 4 visas on the first desk and discounted visa costs, per DIFC's official Innovation Licence setup guide (January 2025, re-checked 2026-12-29); the web page only says visas are discounted. Visas beyond the first desk depend on additional DIFC space; confirm with DIFC."
       },
       "banking": {
-        "acceptance": "easy",
+        "acceptance": null,
         "tag": "unverified_assessment",
-        "notes": "Bank acceptance depends on the bank and applicant. No official acceptance rating is published for this zone."
+        "notes": "No comparable approval rate is published here. Confirm the activity, presence and documentation requirements with the bank."
       },
       "restrictions": [
         "No regulated financial services (DFSA licence required separately)",
@@ -595,7 +659,8 @@
         "currency": "USD",
         "as_of": "2026-10-13",
         "notes": "Pricing depends on DFSA category and is materially higher than the Innovation Licence. Get a direct quote from DIFC.",
-        "price_status": "quote_required"
+        "price_status": "quote_required",
+        "checked_as_of": "2026-12-29"
       },
       "office": {
         "options": [
@@ -605,14 +670,14 @@
         "physical_required": true
       },
       "visas": {
-        "min": 1,
-        "max": 999,
-        "tiers_described": "Scales with office size."
+        "min": null,
+        "max": null,
+        "tiers_described": "Ask for a written quota for the selected activity, premises and licence."
       },
       "banking": {
-        "acceptance": "easy",
+        "acceptance": null,
         "tag": "unverified_assessment",
-        "notes": "Bank acceptance depends on the bank and applicant. No official acceptance rating is published for this zone."
+        "notes": "No comparable approval rate is published here. Confirm the activity, presence and documentation requirements with the bank."
       },
       "restrictions": [
         "Requires DFSA authorisation"
@@ -625,7 +690,8 @@
       ],
       "website": "https://www.difc.com",
       "source_urls": [
-        "https://www.difc.com/business"
+        "https://www.difc.com/business",
+        "https://www.dfsa.ae/what-we-do/authorisation-services/overview"
       ]
     },
     {
@@ -645,8 +711,9 @@
         "renewal_aed": null,
         "currency": "AED",
         "as_of": "2025-Q4",
-        "notes": "JAFZA publishes no price list; its company-formation page points to a cost calculator. No minimum share capital for an FZE or FZCO. Get a quote directly from JAFZA.",
-        "price_status": "quote_required"
+        "notes": "Use Jafza's cost calculator and confirm required capital and facilities for the chosen formation type.",
+        "price_status": "quote_required",
+        "checked_as_of": "2026-12-29"
       },
       "office": {
         "options": [
@@ -659,13 +726,14 @@
         "notes": "A lease agreement must be in place at company set-up (JAFZA official page). Facility types include land, warehouses, offices, showrooms and co-working workstations. Founders looking for cheap no-office setups should look at IFZA or Meydan instead."
       },
       "visas": {
-        "min": 1,
-        "max": 999
+        "min": null,
+        "max": null,
+        "tiers_described": "Ask for a written quota for the selected activity, premises and licence."
       },
       "banking": {
-        "acceptance": "easy",
-        "tag": "founder_report",
-        "notes": "Large industrial and logistics free zone with broad bank familiarity. DUL coverage is Dubai-wide rather than a special programme limited to selected free zones."
+        "acceptance": null,
+        "tag": "unverified_assessment",
+        "notes": "No comparable approval rate is published here. Confirm the activity, presence and documentation requirements with the bank."
       },
       "restrictions": [],
       "best_for": [
@@ -693,12 +761,22 @@
         "pharmacy"
       ],
       "license": {
-        "initial_aed": null,
+        "initial_aed": 22050,
         "renewal_aed": null,
         "currency": "AED",
-        "as_of": "2025-Q4",
-        "notes": "Healthcare licenses are sector-specific. Pricing varies. Get a quote directly from DHCC.",
-        "price_status": "quote_required"
+        "as_of": "2026-12-29",
+        "price_status": "official_published_price",
+        "notes": "DHCC commercial bundle totals include one additional activity and one-time registration and application charges. Essentials has a standard AED 15,000 annual licence. Confirm any temporary subsidy and separate clinical permits, facility costs and approvals.",
+        "standard_bundle_total_aed": {
+          "essentials": 22050,
+          "accelerate": 39050,
+          "ultimate": 56050
+        },
+        "limited_time_bundle_aed": {
+          "essentials": 16550,
+          "accelerate": 26550,
+          "ultimate": 36550
+        }
       },
       "office": {
         "options": [
@@ -710,13 +788,14 @@
         "physical_required": true
       },
       "visas": {
-        "min": 1,
-        "max": 999
+        "min": null,
+        "max": null,
+        "tiers_described": "Ask for a written quota for the selected activity, premises and licence."
       },
       "banking": {
-        "acceptance": "moderate",
-        "tag": "founder_report",
-        "notes": "Sector-specific. Healthcare banks are comfortable; generalist banks may want extra documentation."
+        "acceptance": null,
+        "tag": "unverified_assessment",
+        "notes": "No comparable approval rate is published here. Confirm the activity, presence and documentation requirements with the bank."
       },
       "restrictions": [
         "Healthcare and wellness focus; supporting commercial activities (e.g. retail, F&B) are also licensed. Clinical facilities and professionals need separate healthcare regulatory licensing."
@@ -729,7 +808,9 @@
       ],
       "website": "https://www.dhcc.ae",
       "source_urls": [
-        "https://www.dhcc.ae/business"
+        "https://www.dhcc.ae/business",
+        "https://www.dhcc.ae/E-Services/DepartmentService/view/commercial-license-bundle",
+        "https://www.dhcc.ae/gallery/SPL-DHCA-01_DHCA_Service_Price_List_V1.1_2026.pdf"
       ]
     },
     {
@@ -752,8 +833,9 @@
         "renewal_aed": null,
         "currency": "AED",
         "as_of": "2025-Q4",
-        "notes": "Pricing varies by activity and is not published (TECOM Group districts). Get a quote directly.",
-        "price_status": "quote_required"
+        "notes": "Request a district-specific quote for the licence, workspace and activity.",
+        "price_status": "quote_required",
+        "checked_as_of": "2026-12-29"
       },
       "office": {
         "options": [
@@ -765,12 +847,14 @@
         "physical_required": true
       },
       "visas": {
-        "min": 1,
-        "max": 999
+        "min": null,
+        "max": null,
+        "tiers_described": "Ask for a written quota for the selected activity, premises and licence."
       },
       "banking": {
-        "acceptance": "moderate",
-        "tag": "founder_report"
+        "acceptance": null,
+        "tag": "unverified_assessment",
+        "notes": "No comparable approval rate is published here. Confirm the activity, presence and documentation requirements with the bank."
       },
       "restrictions": [],
       "best_for": [
@@ -784,7 +868,8 @@
       "website": "https://www.dpc.ae",
       "source_urls": [
         "https://dpc.ae/",
-        "https://tecomgroup.ae/how-to-setup"
+        "https://tecomgroup.ae/how-to-setup",
+        "https://dpc.ae/connect/faqs"
       ],
       "sector_note": "Dubai Production City (TECOM Group) targets production, printing, publishing and packaging and offers sound stages and boutique studios; Dubai Studio City targets film, TV and broadcast."
     }
@@ -805,10 +890,12 @@
       ],
       "website": "https://www.jafza.ae",
       "source_urls": [
-        "https://www.jafza.ae/business-setup/company-formation/"
+        "https://www.jafza.ae/business-setup/company-formation/",
+        "https://www.jafza.ae/resource-centre/downloads/jafza-offshore-companies-regulation/"
       ],
       "price_status": "dated_indicative_snapshot",
-      "price_note": "Not re-confirmable on an official page on 2026-10-13 (no published tariff); kept as an unverified historical snapshot dated 2025-Q4. JAFZA's official company-formation page confirms offshore companies (one or more shareholders) but publishes no fee."
+      "price_note": "Historical setup range. Request a current quote from an approved agent.",
+      "restrictions": "Under Jafza Offshore Companies Regulations 14 and 31, activities require appropriate licences or permits. An approved designated freehold lease can serve as registered office. An offshore company owning property in a designated UAE freehold area may apply for member residency subject to the authority's eligibility requirements."
     },
     {
       "id": "rak_icc",
@@ -818,18 +905,23 @@
       "currency": "USD",
       "as_of": "2025-Q4",
       "best_for": [
-        "most popular UAE offshore",
         "asset holding",
         "international structuring"
       ],
       "website": "https://www.rakicc.com",
       "source_urls": [
-        "https://www.rakicc.com/"
+        "https://www.rakicc.com/faqs/new-incorporation/",
+        "https://www.rakicc.com/wp-content/uploads/2026/01/RAK-ICC-Fee-Schedule-2026.pdf"
       ],
       "price_status": "dated_indicative_snapshot",
-      "price_note": "Not re-confirmable on an official page on 2026-10-13 (no published tariff); kept as an unverified historical snapshot dated 2025-Q4. The RAK ICC site blocked automated access. Secondary 2026 sources cite a registry incorporation fee of about AED 3,250 for one year excluding registered-agent fees; this is not confirmed on an official RAK ICC page."
+      "price_note": "The AED figures are RAK ICC registry charges for an International Business Company. Obtain a current total including agent services and any supplements. The historical USD setup estimate has a different scope.",
+      "registry_fees_aed": {
+        "effective_from": "2026-01-01",
+        "ibc_incorporation_one_year": 3250,
+        "ibc_renewal_one_year": 3950
+      }
     }
   ],
-  "previous_knowledge_date": "2026-11-26",
-  "last_refresh_scope": "Targeted refresh of 2026-12-21. Added the federal decree-laws on financial free zones (announced 29 November 2026) and on applying financial free zone legislation in non-financial free zones (announced 9 December 2026). Zone packages, prices and permits were not rechecked."
+  "previous_knowledge_date": "2026-12-21",
+  "last_refresh_scope": "Reviewed the 12 listings, two offshore options, mainland permits and dated developments. Updated Dtec, DHCC, DMCC, DIFC JAFZA and RAK ICC guidance. Identified Federal Decree-Laws 6 and 17 of 2026. Prices without confirmed public terms retain historical labels or require quotes. Unsupported visa ceilings and bank acceptance ratings are excluded from comparisons."
 }

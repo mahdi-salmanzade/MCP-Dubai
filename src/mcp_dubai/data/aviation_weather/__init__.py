@@ -11,7 +11,7 @@ Brief section: 5.6 (utilities, environment, immigration)
 
 UAE ICAOs covered: OMDB (Dubai International), OMDW (Al Maktoum),
 OMSJ (Sharjah), OMAA (Zayed International), OMAL (Al Ain),
-OMRK (Ras Al Khaimah).
+OMRK (Ras Al Khaimah), OMFJ (Fujairah).
 """
 
 from __future__ import annotations

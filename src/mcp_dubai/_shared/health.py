@@ -239,14 +239,16 @@ def _bootstrap_known_upstreams(registry: UpstreamRegistry) -> None:
             "name": "al_adhan",
             "endpoint": "api.aladhan.com",
             "requires_auth": False,
-            "initial_status": "unknown",
+            "initial_status": "working",
+            "initial_reason": "Prayer calendar and both conversion directions verified on 2026-12-29.",
             "features": ["al_adhan"],
         },
         {
             "name": "quran_cloud",
             "endpoint": "api.alquran.cloud",
             "requires_auth": False,
-            "initial_status": "unknown",
+            "initial_status": "working",
+            "initial_reason": "Surah lookup verified on 2026-12-29.",
             "features": ["quran_cloud"],
         },
         {
@@ -254,7 +256,7 @@ def _bootstrap_known_upstreams(registry: UpstreamRegistry) -> None:
             "endpoint": "www.centralbank.ae/umbraco/Surface/Exchange",
             "requires_auth": False,
             "initial_status": "working",
-            "initial_reason": "Returned 77 currencies on 2026-12-21.",
+            "initial_reason": "Returned 77 currencies on 2026-12-29.",
             "features": ["cbuae"],
         },
         {
@@ -262,7 +264,7 @@ def _bootstrap_known_upstreams(registry: UpstreamRegistry) -> None:
             "endpoint": "www.centralbank.ae/umbraco/Surface/InterestRate",
             "requires_auth": False,
             "initial_status": "working",
-            "initial_reason": "Base rate retrieved on 2026-12-12 and 2026-12-21.",
+            "initial_reason": "Base rate retrieved on 2026-12-12 and 2026-12-29.",
             "features": ["cbuae"],
         },
         {
@@ -271,8 +273,8 @@ def _bootstrap_known_upstreams(registry: UpstreamRegistry) -> None:
             "requires_auth": False,
             "initial_status": "blocked",
             "initial_reason": (
-                "Cloudflare bot protection rechecked 2026-12-21 (HTTP 403). "
-                "The same FCSC datasets are browsable on bayanat.ae."
+                "Connection timeouts and HTTP 403 on 2026-12-29. "
+                "Check the federal catalogue at https://bayanat.ae/en/Datasets."
             ),
             "features": ["fcsc_ckan"],
         },
@@ -280,21 +282,24 @@ def _bootstrap_known_upstreams(registry: UpstreamRegistry) -> None:
             "name": "aviation_weather",
             "endpoint": "aviationweather.gov",
             "requires_auth": False,
-            "initial_status": "unknown",
+            "initial_status": "working",
+            "initial_reason": "METAR for seven airports and OMDB TAF verified on 2026-12-29.",
             "features": ["aviation_weather"],
         },
         {
             "name": "currency",
             "endpoint": "open.er-api.com",
             "requires_auth": False,
-            "initial_status": "unknown",
+            "initial_status": "working",
+            "initial_reason": "AED conversion verified on 2026-12-29.",
             "features": ["currency"],
         },
         {
             "name": "open_meteo",
             "endpoint": "api.open-meteo.com",
             "requires_auth": False,
-            "initial_status": "unknown",
+            "initial_status": "working",
+            "initial_reason": "Current and forecast weather verified on 2026-12-29.",
             "features": ["open_meteo"],
         },
         {
@@ -302,7 +307,7 @@ def _bootstrap_known_upstreams(registry: UpstreamRegistry) -> None:
             "endpoint": "overpass-api.de",
             "requires_auth": False,
             "initial_status": "degraded",
-            "initial_reason": "At capacity (HTTP 502) on 2026-12-21. Intermittent on 2026-12-12.",
+            "initial_reason": "POI search worked on 2026-12-29 after HTTP 502 on 2026-12-21.",
             "features": ["osm_overpass"],
         },
         {
@@ -355,7 +360,7 @@ def _bootstrap_known_upstreams(registry: UpstreamRegistry) -> None:
             "initial_status": "degraded",
             "initial_reason": (
                 "The anonymous download redirected to www and returned HTTP 500 "
-                "on 2026-12-12 and 2026-12-21. The URL helper does not test the archive."
+                "on 2026-12-12 and 2026-12-29. The URL helper does not test the archive."
             ),
             "features": ["rta"],
         },
@@ -364,7 +369,7 @@ def _bootstrap_known_upstreams(registry: UpstreamRegistry) -> None:
             "endpoint": "api2.dfm.ae",
             "requires_auth": False,
             "initial_status": "working",
-            "initial_reason": "Index, securities and quotes retrieved on 2026-12-21.",
+            "initial_reason": "Index, securities and quotes retrieved on 2026-12-29.",
             "features": ["dfm"],
         },
         {
@@ -372,7 +377,7 @@ def _bootstrap_known_upstreams(registry: UpstreamRegistry) -> None:
             "endpoint": "www.makani.ae/MakaniPublicDataService",
             "requires_auth": False,
             "initial_status": "working",
-            "initial_reason": "Dubai Municipality public SOAP service verified on 2026-12-21.",
+            "initial_reason": "Dubai Municipality public SOAP service verified on 2026-12-29.",
             "features": ["makani"],
         },
         {
@@ -380,7 +385,7 @@ def _bootstrap_known_upstreams(registry: UpstreamRegistry) -> None:
             "endpoint": "dubaicityofgold.com",
             "requires_auth": False,
             "initial_status": "working",
-            "initial_reason": "Parsed five retail rates from the DJG rate card on 2026-12-21.",
+            "initial_reason": "Parsed five retail rates from the DJG rate card on 2026-12-29.",
             "features": ["gold_rate"],
         },
         {
@@ -390,7 +395,7 @@ def _bootstrap_known_upstreams(registry: UpstreamRegistry) -> None:
             "initial_status": "working",
             "initial_reason": (
                 "Credential-free catalog metadata API on the portal that "
-                "replaced Dubai Pulse. Rechecked 2026-12-21."
+                "replaced Dubai Pulse. Rechecked 2026-12-29."
             ),
             "features": ["data_dubai"],
         },

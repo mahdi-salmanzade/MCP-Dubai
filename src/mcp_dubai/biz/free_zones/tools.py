@@ -4,9 +4,11 @@ from __future__ import annotations
 
 from typing import Any
 
+from mcp_dubai._shared.constants import uae_today
 from mcp_dubai._shared.knowledge import register_domain_knowledge
 from mcp_dubai._shared.schemas import KnowledgeMetadata, ToolResponse
 from mcp_dubai.biz._data.loader import extract_knowledge, load_data_file
+from mcp_dubai.biz.free_zones.pricing import initial_aed, package_for_quota
 
 _DATA = load_data_file("free_zones.json")
 KNOWLEDGE: KnowledgeMetadata = extract_knowledge(_DATA)
@@ -21,14 +23,6 @@ def _all_free_zones() -> list[dict[str, Any]]:
 def _all_offshore() -> list[dict[str, Any]]:
     items = _DATA.get("offshore", [])
     return list(items) if isinstance(items, list) else []
-
-
-def _initial_aed(fz: dict[str, Any]) -> int | None:
-    license_block = fz.get("license", {})
-    if not isinstance(license_block, dict):
-        return None
-    val = license_block.get("initial_aed")
-    return int(val) if isinstance(val, (int, float)) and val > 0 else None
 
 
 async def list_free_zones() -> dict[str, object]:
@@ -50,8 +44,9 @@ async def list_free_zones() -> dict[str, object]:
                         "name": fz.get("name"),
                         "sector": fz.get("sector"),
                         "location": fz.get("location"),
-                        "initial_license_aed": _initial_aed(fz),
-                        "license_price_as_of": fz.get("license", {}).get("as_of"),
+                        "initial_license_aed": initial_aed(fz),
+                        "license_price_as_of": fz["license"]["as_of"],
+                        "price_status": fz["license"]["price_status"],
                         "source_urls": fz.get("source_urls", []),
                     }
                     for fz in free_zones
@@ -77,6 +72,22 @@ async def free_zone_details(free_zone_id: str) -> dict[str, object]:
     needle = free_zone_id.strip().lower()
     for fz in _all_free_zones():
         if str(fz.get("id", "")).lower() == needle:
+            # A campaign is separate from the standard fee. Re-evaluate the
+            # deadlines on each call, even in a long-running server.
+            promo = fz["license"].get("promotion")
+            if promo:
+                today = uae_today().isoformat()
+                fz = {
+                    **fz,
+                    "license": {
+                        **fz["license"],
+                        "promotion": {
+                            **promo,
+                            "first_stage_deadline_passed": today > promo["first_stage_deadline"],
+                            "second_stage_deadline_passed": today > promo["second_stage_deadline"],
+                        },
+                    },
+                }
             return ToolResponse[dict[str, object]].ok(fz, knowledge=KNOWLEDGE).model_dump()
 
     valid_ids = sorted(str(fz.get("id", "")) for fz in _all_free_zones())
@@ -98,8 +109,8 @@ async def compare_free_zones(
     """
     Compare Dubai free zones for a specific use case. Filters by budget,
     visa quota, office requirements, and sector. Activity is informational.
-    Unknown prices are excluded when a budget is supplied; known prices
-    are historical licence estimates, excluding visa and premises charges.
+    Budgeted searches require a published price for the selected package.
+    Unquoted fees and visa issuance are additional.
     """
     if visa_count < 0:
         return (
@@ -122,20 +133,11 @@ async def compare_free_zones(
 
     candidates: list[dict[str, Any]] = []
     for fz in _all_free_zones():
-        # Budget filter
-        cost = _initial_aed(fz)
-        if budget_aed is not None and (cost is None or cost > budget_aed):
+        price = package_for_quota(fz, visa_count)
+        if price is None:
             continue
-
-        # Visa quota filter
-        visa_block = fz.get("visas", {})
-        visa_max = 999
-        if isinstance(visa_block, dict):
-            try:
-                visa_max = int(visa_block.get("max", 999))
-            except (TypeError, ValueError):
-                visa_max = 999
-        if visa_count > visa_max:
+        subtotal = price["known_first_year_subtotal_aed"]
+        if budget_aed is not None and (subtotal is None or subtotal > budget_aed):
             continue
 
         # Office filter (needs_physical_office=True excludes virtual-only zones)
@@ -157,34 +159,26 @@ async def compare_free_zones(
             if sector_lower not in sector_str and sector_lower not in tags_str:
                 continue
 
-        # Compute a ranking score: lower cost wins, bank-difficult is
-        # penalised. Zones with cost==0 ("varies, get a quote") get a
-        # placeholder score so they sort BELOW known-cheap zones, not above.
-        banking_block = fz.get("banking", {})
-        bank_acceptance = "moderate"
-        if isinstance(banking_block, dict):
-            bank_acceptance = str(banking_block.get("acceptance", "moderate"))
-        bank_penalty = {"easy": 0, "moderate": 2500, "difficult": 8000}.get(bank_acceptance, 2500)
-        cost_for_ranking = cost if cost is not None else 50000
-        score = cost_for_ranking + bank_penalty
-
         candidates.append(
             {
                 "id": fz.get("id"),
                 "name": fz.get("name"),
                 "sector": fz.get("sector"),
-                "initial_license_aed": cost,
-                "license_price_as_of": fz.get("license", {}).get("as_of"),
-                "price_requires_quote": cost is None,
-                "visa_quota_max": visa_max,
-                "bank_acceptance": bank_acceptance,
+                **price,
+                "restrictions": fz.get("restrictions", []),
+                "source_urls": fz["source_urls"],
+                "bank_acceptance": fz["banking"]["acceptance"],
                 "best_for": fz.get("best_for", []),
-                "_score": score,
             }
         )
 
-    candidates.sort(key=lambda c: c["_score"])
-    top = [{k: v for k, v in c.items() if k != "_score"} for c in candidates[:limit]]
+    candidates.sort(
+        key=lambda c: (
+            c["price_requires_quote"],
+            c["known_first_year_subtotal_aed"] or float("inf"),
+        )
+    )
+    top = candidates[:limit]
 
     return (
         ToolResponse[dict[str, object]]
@@ -200,9 +194,11 @@ async def compare_free_zones(
                 },
                 "free_zones": top,
                 "budget_scope": (
-                    "Historical indicative licence cost only; visa, premises, external "
-                    "approvals and service fees may be additional. Unknown prices are "
-                    "excluded when budget_aed is supplied. Obtain a current quotation."
+                    "Published licence or package, plus known Meydan visa allocations "
+                    "or DIFC Innovation registration and one desk for 12 months. "
+                    "Excludes unquoted fees, VAT, visa issuance and other premises. "
+                    "No conditional discounts applied. Budget filters exclude historical "
+                    "and quote-only prices. A null visa maximum needs authority confirmation."
                 ),
             },
             knowledge=KNOWLEDGE,

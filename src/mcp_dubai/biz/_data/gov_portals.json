@@ -1,11 +1,11 @@
 {
   "domain": "gov_portals",
-  "knowledge_date": "2026-10-20",
-  "full_review_date": "2026-04-13",
+  "knowledge_date": "2026-12-29",
+  "full_review_date": "2026-12-29",
   "volatility": "stable",
   "verify_at": "https://u.ae",
   "source_brief_section": "6.8",
-  "disclaimer": "Government portals are stable but feature sets and login flows change. Always check the portal directly. UAE Pass is required for almost all government e-services.",
+  "disclaimer": "UAE PASS is widely used. Confirm the required identity level and any partner access terms with each service. A developer API flag indicates a published integration route and does not imply anonymous access.",
   "portals": [
     {
       "id": "uae_pass",
@@ -13,8 +13,8 @@
       "url": "https://uaepass.ae",
       "type": "national_digital_identity",
       "operator": "Federal",
-      "what_it_does": "National digital identity for all UAE residents and visitors. Used to log into 15,000+ services from 363 service providers (TDRA DGOV figures, checked 2026-09-28), sign documents digitally, and access UAE Pass-integrated private apps.",
-      "registration": "Download UAE Pass, register your identity details and verify using facial biometrics in the app; a kiosk is an alternative. Visitors can use passport or GCC ID under the applicable onboarding flow.",
+      "what_it_does": "National digital identity for citizens, residents and visitors. Use it to sign in to participating providers and sign or verify documents. TDRA reports over 15,000 services across 363 providers.",
+      "registration": "Use the UAE PASS app with Emirates ID, GCC ID or passport as applicable. Verification methods depend on identity and account type.",
       "verification_levels": [
         "SOP1: Basic, unverified",
         "SOP2: Advanced, verified",
@@ -23,34 +23,35 @@
       "developer_api": true,
       "developer_docs": "https://docs.uaepass.ae",
       "auth_protocol": "OAuth 2.0 / OpenID Connect",
-      "sdks": [
-        "iOS",
-        "Android",
-        "Web (JavaScript)"
-      ],
       "key_features": [
         "Digital signing of government and private documents",
         "Single sign-on across 15,000+ services",
-        "eSeal API for legal entities",
+        "Identity verification for participating service providers",
         "Biometric verification"
       ],
-      "founder_relevance": "Required for almost every government service. Register on day one. Verify to the highest level immediately.",
+      "founder_relevance": "Register early and complete the verification required by each service.",
       "source_urls": [
         "https://dgov.tdra.gov.ae/en/services/uae-pass",
         "https://u.ae/en/about-the-uae/digital-uae/digital-transformation/platforms-and-apps/the-uae-pass-app",
-        "https://docs.uaepass.ae/guidelines/use-case-guidelines/user-account-types",
-        "https://docs.uaepass.ae/faq"
+        "https://docs.uaepass.ae/quick-start-guide-uae-pass-staging-environment/user-account-types",
+        "https://docs.uaepass.ae/faq",
+        "https://docs.uaepass.ae/overview",
+        "https://docs.uaepass.ae/feature-guides/authentication/mobile-application/requirements"
       ],
-      "verified_as_of": "2026-09-28",
+      "verified_as_of": "2026-12-29",
       "usage_stats": {
         "registered_users": "11 million+",
         "services": "15,000+",
         "service_providers": 363,
         "digital_channels": 1028,
         "source": "TDRA Digital Government UAE PASS page (undated figures)",
-        "checked_on": "2026-09-28"
+        "checked_on": "2026-12-29"
       },
-      "stats_note": "The earlier 6,000+ services figure was stale. A September 2026 industry announcement that the Digital Vault blockchain layer is moving to Avalanche was not confirmed on a TDRA or UAE Pass official channel as of 2026-09-28 and is not recorded as fact."
+      "stats_note": "These figures are from the undated TDRA service page. Different publications can reflect different reporting periods.",
+      "integration_channels": [
+        "Web applications",
+        "Mobile applications"
+      ]
     },
     {
       "id": "basher",
@@ -60,30 +61,34 @@
       "operator": "Federal (Ministry of Economy and Tourism, MOET)",
       "what_it_does": "Federal unified business setup platform. MOET advertises starting a business within 15 minutes, without submitting physical documents or visiting government offices, and bundles 14 key services from 18 federal and local entities.",
       "developer_api": false,
-      "developer_api_notes": "No public developer API. Web portal only.",
-      "founder_relevance": "Useful for fast mainland setup in some emirates, but Dubai mainland is better served by Invest in Dubai.",
+      "developer_api_notes": "No public developer interface confirmed for this service.",
+      "founder_relevance": "Check eligibility by emirate and activity. Invest in Dubai is the Dubai business channel.",
       "source_urls": [
         "https://www.moet.gov.ae/en/set-up-companies-via-basher"
       ],
-      "url_note": "The former basher.ae address did not resolve on 2026-09-28; MOET links the platform at basher.gov.ae/invest/.",
-      "verified_as_of": "2026-09-28"
+      "verified_as_of": "2026-12-29"
     },
     {
       "id": "invest_in_dubai",
       "name": "Invest in Dubai",
-      "url": "https://invest.dubai.ae",
-      "app_url": "https://app.invest.dubai.ae",
+      "url": "https://www.investindubai.gov.ae/",
+      "app_url": "https://www.investindubai.gov.ae/en/business-setup/business-setup-services/request-to-book-a-trade-name",
       "type": "dubai_mainland_setup",
       "operator": "DET (Department of Economy and Tourism)",
       "what_it_does": "One-stop business setup portal for Dubai Mainland. Trade name search, activity lookup, license issuance, payment.",
       "developer_api": false,
-      "founder_relevance": "The recommended path for any Dubai mainland setup. Trade name reservation is instant.",
+      "founder_relevance": "Trade name booking has a published processing time of 10 minutes. Check the naming rules and approvals.",
       "key_pages": [
         "Trade name search",
         "Activity lookup",
         "License application"
       ],
-      "url_note": "Returned HTTP 403 to automated checks on 2026-10-20 (bot blocking, not confirmed dead); the address is retained."
+      "url_note": "The older invest.dubai.ae and app.invest.dubai.ae addresses redirect to this site. The service link opens trade name booking.",
+      "source_urls": [
+        "https://www.investindubai.gov.ae/en/business-setup/business-setup-services/request-to-book-a-trade-name",
+        "https://www.digitaldubai.ae/newsroom/digital-dubai-launches-a-unified-visual-identity-for-its-shared-digital-channels-at-gitex-global-2026"
+      ],
+      "verified_as_of": "2026-12-29"
     },
     {
       "id": "det_eservices",
@@ -91,10 +96,10 @@
       "url": "https://eservices.dubaided.gov.ae",
       "type": "dubai_mainland_legacy",
       "operator": "DET",
-      "what_it_does": "Legacy parallel DET portal. Some services not yet on Invest in Dubai still live here.",
+      "what_it_does": "Legacy Dubai licensing services and certificate access. Use the current Invest in Dubai channel to start a new application.",
       "developer_api": false,
       "founder_relevance": "Use Invest in Dubai by default. Fall back to this for specific legacy services.",
-      "url_note": "Returned HTTP 403 to automated checks on 2026-10-20 (bot blocking, not confirmed dead); the address is retained."
+      "verified_as_of": "2026-12-29"
     },
     {
       "id": "emaratax",
@@ -104,7 +109,7 @@
       "operator": "FTA (Federal Tax Authority)",
       "what_it_does": "VAT and Corporate Tax registration, return filing, payments, refunds.",
       "developer_api": false,
-      "founder_relevance": "Mandatory for any VAT-registered or CT-registered business. Use UAE Pass to log in.",
+      "founder_relevance": "Use the FTA's current sign-in instructions for tax registration, returns and payments.",
       "filings_supported": [
         "VAT registration and de-registration",
         "VAT return filing",
@@ -112,12 +117,17 @@
         "Corporate Tax return filing",
         "Excise Tax",
         "Refund applications"
-      ]
+      ],
+      "source_urls": [
+        "https://tax.gov.ae/Datafolder/Files/Guides/service%20card/VAT%20Registration%20User%20Manual.pdf",
+        "https://tax.gov.ae/"
+      ],
+      "verified_as_of": "2026-12-29"
     },
     {
       "id": "mohre",
       "name": "MOHRE eServices",
-      "url": "https://www.mohre.gov.ae",
+      "url": "https://www.mohre.gov.ae/en/home",
       "type": "labour",
       "operator": "Ministry of Human Resources and Emiratisation",
       "what_it_does": "Work permits, labour disputes, employment contracts, WPS (Wages Protection System), Tas'heel work permit processing.",
@@ -129,17 +139,26 @@
         "Employment contract registration",
         "Labour dispute filing",
         "Nafis Emiratisation portal integration"
-      ]
+      ],
+      "source_urls": [
+        "https://www.mohre.gov.ae/en/home",
+        "https://www.mohre.gov.ae/en/services/work-permit-quotas-for-establishments-2022"
+      ],
+      "verified_as_of": "2026-12-29"
     },
     {
       "id": "gdrfa_dubai",
       "name": "GDRFA Smart Services (Dubai)",
-      "url": "https://www.gdrfad.gov.ae",
+      "url": "https://www.gdrfad.gov.ae/en",
       "type": "immigration",
       "operator": "General Directorate of Residency and Foreigners Affairs (Dubai)",
-      "what_it_does": "Visas, residency, entry permits, smart gate, passport renewal, family sponsorship.",
+      "what_it_does": "Dubai entry permits, residency and family sponsorship. Foreign passport renewal is handled by the issuing country.",
       "developer_api": false,
-      "founder_relevance": "Use this for Dubai-issued residency. ICP Smart Services is the federal alternative for other emirates."
+      "founder_relevance": "Use this for Dubai-issued residency. ICP Smart Services is the federal alternative for other emirates.",
+      "source_urls": [
+        "https://gdrfad.gov.ae/en/services/bf409606-56e2-11ea-0320-0050569629e8"
+      ],
+      "verified_as_of": "2026-12-29"
     },
     {
       "id": "icp",
@@ -149,7 +168,9 @@
       "operator": "Federal Authority for Identity, Citizenship, Customs and Port Security",
       "what_it_does": "UAE-wide ID, citizenship, visa, residency services. Federal portal.",
       "developer_api": false,
-      "founder_relevance": "Used for federal Golden Visa applications, Emirates ID, and non-Dubai residencies."
+      "founder_relevance": "Used for federal Golden Visa applications, Emirates ID, and non-Dubai residencies.",
+      "app_url": "https://smartservices.icp.gov.ae/",
+      "verified_as_of": "2026-12-29"
     },
     {
       "id": "u_ae",
@@ -159,42 +180,55 @@
       "operator": "Federal",
       "what_it_does": "Federal government information hub. Service catalogue, federal news, sector-specific guides. Link-out to actual service portals.",
       "developer_api": false,
-      "founder_relevance": "Best starting point for any UAE-wide service question. Authoritative source for visa rules and federal labour law."
+      "founder_relevance": "Start with federal guidance and confirm legal and filing requirements with the issuing authority.",
+      "source_urls": [
+        "https://u.ae/en/Footer/About-this-portal"
+      ],
+      "verified_as_of": "2026-12-29"
     },
     {
       "id": "dubai_now",
-      "name": "Dubai Now",
+      "name": "DubaiNow",
       "url": "https://dubainow.dubai.ae",
       "type": "mobile_aggregator",
       "operator": "Dubai Government / Digital Dubai",
       "what_it_does": "Dubai government services app for bills, transport, residency and other resident services. Its Madinati feature accepts image-based reports of issues in streets and public spaces.",
       "developer_api": false,
-      "founder_relevance": "Useful day-to-day app for residents. Not a B2B integration target.",
+      "founder_relevance": "Resident services. Organisations can ask Digital Dubai about onboarding through its partners portal.",
       "source_urls": [
         "https://www.digitaldubai.ae/newsroom/news/roads-and-transport-authority-and-digital-dubai-enhance-ai-powered-madinati-service-to-empower-community-engagement-and-preserve-dubai-s-urban-aesthetic",
-        "https://dubainow.dubai.ae"
+        "https://dubainow.dubai.ae",
+        "https://www.digitaldubai.ae/newsroom/digital-dubai-launches-a-unified-visual-identity-for-its-shared-digital-channels-at-gitex-global-2026",
+        "https://partnersportal.digitaldubai.ae/Services/Details/545e4063-dc93-4662-ae79-ff2572ab82ac"
       ],
-      "url_note": "The former dubainow.dubai.gov.ae address no longer resolves (DNS NXDOMAIN on 2026-10-20). The live DubaiNow site is dubainow.dubai.ae (Digital Dubai), which describes the app as offering over 280 services from 44 government and private entities."
+      "url_note": "Digital Dubai identifies DubaiNow as the shared channel for individuals. Official pages give different service counts.",
+      "verified_as_of": "2026-12-29"
     },
     {
       "id": "dubai_rest",
       "name": "Dubai REST (DLD)",
-      "url": "https://dubailand.gov.ae",
+      "url": "https://dubailand.gov.ae/en/eservices/dubai-rest/",
       "type": "real_estate_app",
       "operator": "DLD",
-      "what_it_does": "Real estate transactions, broker info, Ejari status check, RERA-approved sales agreements.",
+      "what_it_does": "DLD property services for tenants, owners, brokers and developers, including tenancy and sale services.",
       "developer_api": false,
-      "developer_api_notes": "DLD operates a separate API Gateway. Product prices, access and onboarding require confirmation with DLD; no universal annual product fee is established here."
+      "developer_api_notes": "DLD operates a separate API Gateway. Product prices, access and onboarding require confirmation with DLD; no universal annual product fee is established here.",
+      "verified_as_of": "2026-12-29"
     },
     {
       "id": "developer_dubai",
       "name": "Dubai Developer Portal (iPaaS)",
-      "url": "https://developer.dubai.gov.ae",
+      "url": "https://developer.dubai.gov.ae/portal/",
       "type": "developer_marketplace",
       "operator": "Dubai Digital Authority",
       "what_it_does": "Dubai government developer marketplace. Catalogue of APIs from various Dubai entities.",
-      "developer_api_notes": "Catalog loads via JavaScript so the contents could not be enumerated programmatically. Existence confirmed, contents unverified.",
-      "founder_relevance": "Worth checking for entity-specific APIs not listed elsewhere."
+      "developer_api_notes": "Dubai's iPaaS supports discovery and onboarding. Check service-specific terms and approvals in the catalogue.",
+      "founder_relevance": "Worth checking for entity-specific APIs not listed elsewhere.",
+      "developer_api": true,
+      "source_urls": [
+        "https://www.digitaldubai.ae/newsroom/news/smart-dubai-launches-integration-platform-as-a-service-%28ipaas%29-at-gitex-technology-week-2020"
+      ],
+      "verified_as_of": "2026-12-29"
     },
     {
       "id": "api_government_ae",
@@ -202,7 +236,13 @@
       "url": "https://api.government.ae",
       "type": "federal_api_marketplace",
       "operator": "Federal",
-      "developer_api_notes": "Existence confirmed but catalog loads dynamically. Hosts MOHAP drug registry and other federal APIs."
+      "developer_api_notes": "The private-sector user guide requires a valid UAE trade licence and UAE PASS sign-in. Confirm product availability and approval with the provider.",
+      "developer_api": true,
+      "source_urls": [
+        "https://api.government.ae/abs/static/Government%20API%20Marketplace%20User%20Guide%20En.pdf"
+      ],
+      "what_it_does": "Discover and request government API integrations.",
+      "verified_as_of": "2026-12-29"
     },
     {
       "id": "dubai_pay",
@@ -220,19 +260,19 @@
         "https://www.digitaldubai.ae/en/apps-services/dubaipay",
         "https://www.digitaldubai.ae/newsroom/news/dubai-finance-and-digital-dubai-enable-jaywan-on-dubaipay"
       ],
-      "verified_as_of": "2026-09-05"
+      "verified_as_of": "2026-12-29"
     }
   ],
   "disambiguation": [
     {
       "name": "Sahel app",
-      "issue": "Sahel is a Kuwait government app. The UAE has no production app called 'Sahel' as of April 2026. Do not invent a UAE Sahel."
+      "issue": "Kuwait's Sahel government app is separate from UAE PASS and DubaiNow. Confirm the country and service before directing the user."
     },
     {
       "name": "SmartPass",
       "issue": "SmartPass is the legacy federal predecessor to UAE Pass. It is no longer the active federal authentication product. Steer all developers and founders to UAE Pass instead."
     }
   ],
-  "previous_knowledge_date": "2026-09-28",
-  "last_refresh_scope": "Targeted refresh of 2026-10-20: corrected the DubaiNow URL from dubainow.dubai.gov.ae, which no longer resolves in DNS, to the live Digital Dubai site dubainow.dubai.ae (over 280 services from 44 entities), and labelled invest.dubai.ae and eservices.dubaided.gov.ae, which return HTTP 403 to automated checks, as blocked rather than dead. Checked with no change: UAE Pass, Basher (basher.gov.ae/invest/), EmaraTax, MOHRE, GDRFA Dubai, ICP, u.ae, Dubai REST (dubailand.gov.ae), the Dubai developer portal, api.government.ae and DubaiPay all respond; no portal rename or replacement was announced since 2026-09-28. Portal service counts and API details were not re-verified. Not a full re-verification of every field in this pack; full_review_date is preserved."
+  "previous_knowledge_date": "2026-10-20",
+  "last_refresh_scope": "Reviewed all 14 portals, service descriptions and destinations. Corrected Invest in Dubai, Dubai REST, API marketplace access and UAE PASS integration guidance. Verified public information only. Login, eligibility and restricted API catalogues require provider confirmation."
 }

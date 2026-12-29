@@ -71,9 +71,17 @@ async def list_banks() -> dict[str, object]:
                         "type": b.get("type"),
                         "onboarding_speed_label": b.get("onboarding_speed_label"),
                         "min_balance_aed": b.get("min_balance_aed"),
+                        "relationship_balance_aed": b.get("relationship_balance_aed"),
+                        "monthly_fee_aed": b.get("monthly_fee_aed"),
+                        "monthly_fee_scope": b.get("monthly_fee_scope"),
+                        "pricing_status": b.get("pricing_status"),
+                        "pricing_verified_as_of": b.get("pricing_verified_as_of"),
+                        "source_urls": b.get("source_urls", []),
                     }
                     for b in banks
                 ],
+                "process_summary": _DATA["process_summary"],
+                "payment_gateways": _DATA["payment_gateways"],
                 "open_finance": open_finance if isinstance(open_finance, dict) else {},
                 "recent_entrants_2026": (
                     recent_entrants if isinstance(recent_entrants, dict) else {}
@@ -159,7 +167,10 @@ async def bank_recommendation(
         # A missing balance cannot establish that an account fits the budget.
         if budget_min_balance_aed is not None:
             min_bal = bank.get("min_balance_aed")
-            if not isinstance(min_bal, (int, float)) or min_bal > budget_min_balance_aed:
+            if (
+                not isinstance(min_bal, (int, float))
+                or max(min_bal, bank.get("relationship_balance_aed", 0)) > budget_min_balance_aed
+            ):
                 continue
 
         # Rank recorded estimates without treating unknown balances as free.
@@ -167,7 +178,9 @@ async def bank_recommendation(
         min_bal_val = bank.get("min_balance_aed")
         days_min_val = days_min if isinstance(days_min, (int, float)) else 14
         min_bal_num = min_bal_val if isinstance(min_bal_val, (int, float)) else float("inf")
-        score: float = float(days_min_val) * 1000 + float(min_bal_num)
+        score: float = float(days_min_val) * 1000 + float(
+            max(min_bal_num, bank.get("relationship_balance_aed", 0))
+        )
         if speed_priority:
             score = float(days_min_val) * 5000  # weight speed heavily
 
@@ -183,6 +196,9 @@ async def bank_recommendation(
                 "monthly_fee_aed": bank.get("monthly_fee_aed"),
                 "monthly_fee_scope": bank.get("monthly_fee_scope"),
                 "pricing_status": bank.get("pricing_status"),
+                "pricing_verified_as_of": bank.get("pricing_verified_as_of"),
+                "relationship_balance_aed": bank.get("relationship_balance_aed"),
+                "fall_below_fee_aed": bank.get("fall_below_fee_aed"),
                 "crypto_friendly": bank.get("crypto_friendly"),
                 "crypto_status_note": bank.get("crypto_status_note"),
                 "source_urls": bank.get("source_urls", []),
@@ -254,7 +270,13 @@ async def dul_eligibility(
         # must appear in the query ("mashreq neobiz" matches "Mashreq").
         # Raw substring matching in both directions let fragments such as
         # "bank" or "e" report a bank as integrated.
-        needle_tokens = set(needle.split())
+        aliases = {
+            "first abu dhabi bank": "fab",
+            "commercial bank of dubai": "cbd",
+            "edb": "emirates development bank",
+            "enbd": "emirates nbd",
+        }
+        needle_tokens = set(aliases.get(needle, needle).split())
         if any(set(bank.split()) <= needle_tokens for bank in integrated_banks if bank):
             bank_status = "integrated"
         else:

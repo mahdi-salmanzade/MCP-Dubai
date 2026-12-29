@@ -38,12 +38,19 @@ class TestAddresseeBlock:
     async def test_excellency(self) -> None:
         result = await tools.addressee_block(
             name="Omar Al Olama",
-            honorific="his_excellency",
+            honorific="minister_m",
             title="Minister of State for AI",
         )
         data = result["data"]
         assert isinstance(data, dict)
         assert "His Excellency" in data["english"]
+        assert "معالي" in data["arabic"]
+
+    @pytest.mark.asyncio
+    async def test_ambassador(self) -> None:
+        result = await tools.addressee_block(name="A", honorific="his_excellency")
+        data = result["data"]
+        assert isinstance(data, dict)
         assert "سعادة" in data["arabic"]
 
     @pytest.mark.asyncio
@@ -74,6 +81,15 @@ class TestBusinessLetterTemplate:
         assert "Subject: Partnership Proposal" in en
         assert "الموضوع:" in ar
         assert "تحية طيبة وبعد" in ar
+        assert "[[" not in ar
+
+    @pytest.mark.asyncio
+    async def test_minister(self) -> None:
+        result = await tools.business_letter_template("A", "X", honorific="minister_f")
+        data = result["data"]
+        assert isinstance(data, dict)
+        assert "Her Excellency" in data["english"]
+        assert "معالي" in data["arabic"]
 
     @pytest.mark.asyncio
     async def test_custom_opening_closing(self) -> None:

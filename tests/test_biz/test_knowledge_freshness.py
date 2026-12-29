@@ -110,17 +110,11 @@ def test_freshness_script_covers_all_domains_and_preserves_full_review_age() -> 
     assert {"setup_advisor", "data_analyst", "arabic_writer"}.issubset(domains)
 
     rows = {str(row["pack"]): row for row in audit_rows}
-    funding = rows["funding.json"]
-    assert funding["targeted_refresh"] is False
-    assert funding["full_review_date"] == "2026-11-26"
-    # A scope written by a same-day full review is not reported as targeted.
-    assert funding["full_review_date"] == funding["knowledge_date"]
-    assert funding["last_refresh_scope"]
-    # A later targeted refresh keeps the older full-review date.
-    tax = rows["tax_compliance.json"]
-    assert tax["targeted_refresh"] is True
-    assert tax["full_review_date"] == "2026-10-20"
-    assert tax["previous_knowledge_date"] == "2026-12-12"
+    for name, pack in _PACKS:
+        row = rows[name]
+        for key in (*_REQUIRED_KEYS, "last_refresh_scope", "previous_knowledge_date"):
+            assert row[key] == pack.get(key), (name, key)
+        assert row["targeted_refresh"] is (pack["full_review_date"] != pack["knowledge_date"])
 
     # A targeted update does not mask an old full-pack review.
     targeted = freshness._row(
@@ -136,5 +130,62 @@ def test_freshness_script_covers_all_domains_and_preserves_full_review_age() -> 
         today=date(2026, 8, 14),
     )
     assert targeted["latest_update_age_days"] == 0
+    assert targeted["targeted_refresh"] is True
     assert targeted["full_review_age_days"] == 123
     assert targeted["overdue"] is True
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("previous_knowledge_date", "2026-12-30"),
+        ("last_refresh_scope", " "),
+        ("verify_at", "https://"),
+        ("volatility", None),
+        ("domain", ""),
+    ],
+)
+def test_audit_rejects_misleading_metadata(field: str, value: object) -> None:
+    from scripts import check_knowledge_freshness as freshness
+
+    pack: dict[str, object] = {
+        "domain": "example",
+        "verify_at": "https://example.ae",
+        "volatility": "medium",
+        "knowledge_date": "2026-12-29",
+        "full_review_date": "2026-12-01",
+        "previous_knowledge_date": "2026-12-01",
+        "last_refresh_scope": "Fee change.",
+    }
+    pack[field] = value
+    with pytest.raises(ValueError, match=field):
+        freshness._row(
+            source="example.json",
+            source_kind="json",
+            today=date(2026, 12, 29),
+            **pack,
+        )
+
+
+@pytest.mark.parametrize("name,pack", _PACKS, ids=_IDS)
+def test_record_ids_are_unique_within_each_collection(name: str, pack: dict[str, object]) -> None:
+    def visit(value: object, path: str) -> None:
+        if isinstance(value, dict):
+            for key, child in value.items():
+                visit(child, f"{path}.{key}")
+        elif isinstance(value, list):
+            ids = [item["id"] for item in value if isinstance(item, dict) and "id" in item]
+            if ids:
+                assert len(set(ids)) == len(value), path
+            for i, child in enumerate(value):
+                visit(child, f"{path}[{i}]")
+
+    visit(pack, name)
+
+
+@pytest.mark.parametrize("raw", ['{"fee": {"aed": 100, "aed": 200}}', '{"fee": NaN}', "[]"])
+def test_loader_rejects_corrupt_pack(raw: str) -> None:
+    from mcp_dubai.biz._data.loader import DataLoadError, parse_pack
+
+    with pytest.raises(DataLoadError, match=r"example\.json"):
+        parse_pack(raw, "example.json")

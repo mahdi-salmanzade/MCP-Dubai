@@ -52,6 +52,7 @@ async def dcde_programs(program_id: str | None = None) -> dict[str, object]:
                 "programs": programs,
                 "chamber": _block("chamber"),
                 "impact_2025": _block("impact_2025"),
+                "impact_2026_q4": _block("impact_2026_q4"),
             },
             knowledge=KNOWLEDGE,
         )

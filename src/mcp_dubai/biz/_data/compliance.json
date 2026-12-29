@@ -1,11 +1,11 @@
 {
   "domain": "compliance",
-  "knowledge_date": "2026-12-21",
-  "full_review_date": "2026-07-02",
+  "knowledge_date": "2026-12-29",
+  "full_review_date": "2026-12-29",
   "volatility": "medium",
   "verify_at": "https://uaefiu.gov.ae/en",
   "source_brief_section": "6.6",
-  "disclaimer": "The AML framework was overhauled by Federal Decree-Law 10 of 2025 (in force 14 October 2025) and Emiratisation targets carry monthly charges from 1 July 2026. UBO and PDPL are stable but enforcement guidance changes. Always check the regulator portal before filing.",
+  "disclaimer": "Check the current regulator requirements for your activity and jurisdiction before filing. The 2026 Emiratisation targets in this pack should not be extrapolated to 2027.",
   "esr": {
     "name": "Economic Substance Regulations",
     "status": "DEAD for financial years ending after 2022-12-31",
@@ -24,9 +24,10 @@
       "Distribution and service centre"
     ],
     "source_urls": [
-      "https://mof.gov.ae/en/news/ministry-of-finance-announces-amendment-to-cabinet-decision-on-economic-substance-requirements/"
+      "https://mof.gov.ae/en/news/ministry-of-finance-announces-amendment-to-cabinet-decision-on-economic-substance-requirements/",
+      "https://mof.gov.ae/en/public-finance/international-relations/economic-substance-regulations-esr/"
     ],
-    "historical_obligations": "NOT waived. Cabinet Decision 98 of 2024 cancelled only the requirement to file notifications and reports for financial years ending after 2022-12-31. For in-scope years (2019 to 2022) companies remain liable to file, to answer information and amendment requests from the FTA or the regulatory authority, and to pay any penalties already imposed. Penalties for in-scope years are not refundable."
+    "historical_obligations": "Companies with obligations for in-scope periods must address outstanding filings, information and amendment requests, and penalties. The cancellation does not refund penalties for those periods. Check activity income and exemption conditions for each year."
   },
   "aml_cft": {
     "name": "Anti-Money Laundering, Counter-Financing of Terrorism and Proliferation Financing",
@@ -39,16 +40,16 @@
       "status": "Repealed and replaced by Federal Decree-Law 10 of 2025 with effect from 2025-10-14. Cited only for conduct predating that date."
     },
     "key_changes_2025": [
-      "Fines for legal persons raised to AED 5,000,000 to 100,000,000",
-      "Tax evasion added as a predicate offence",
+      "Article 27(1) provides for AED 5 million to 100 million or the criminal property's value if higher.",
+      "Tax evasion involving direct or indirect taxes is a predicate offence.",
       "Virtual assets and VASPs explicitly covered",
       "Proliferation financing added as a standalone offence category"
     ],
     "dfsa_alignment": "DFSA (DIFC) AML rulebook aligned with Federal Decree-Law 10 of 2025 effective 2026-03-02.",
-    "regulator": "Supervision depends on the activity and jurisdiction. Relevant authorities include MOET, the Ministry of Justice, GCGRA, DFSA and FSRA.",
+    "regulator": "MoET supervises specified activities on the mainland and in commercial free zones. Check the competent authority by activity and jurisdiction. Other supervisors include the Ministry of Justice, GCGRA, DFSA, FSRA, CBUAE and VARA.",
     "portal": "goAML",
     "portal_url": "https://services.uaefiu.gov.ae/goaml/",
-    "applies_to": "DNFBPs (Designated Non-Financial Businesses and Professions)",
+    "applies_to": "This guide covers DNFBPs. Separate requirements apply to financial institutions and virtual asset service providers.",
     "dnfbp_categories": [
       {
         "category": "Real estate brokers",
@@ -60,19 +61,28 @@
           "broker",
           "brokers",
           "real_estate_agent",
-          "real_estate_agents"
+          "real_estate_agents",
+          "real_estate_brokers_and_agents",
+          "real_estate_agents_and_brokers"
         ]
       },
       {
         "category": "Dealers in precious metals and stones",
         "registration_required": true,
         "notes": "Article 3(3) covers single or linked cash transactions totalling AED 55,000 or more. Check FIU rules separately for DPMS reports. Suspicious transactions require reporting regardless of amount.",
-        "source_note": "The FIU DPMS goAML report-submission guide previously cited for the individual and entity transaction split returned HTTP 404 on 2026-10-20 and was removed. MOET's DNFBP Guidelines (March 2026) still require CDD for occasional transactions of AED 55,000 or more and list DPMSRs among goAML reports; the cash and wire split was not re-verified on a current FIU page.",
+        "source_note": "The FIU FAQ calls for a DPMSR for cash transactions of AED 55,000 or more with individuals or companies. For companies, it says to report all international wires and transfers via exchange houses. It excludes local transfers from UAE banks. Confirm the channel and any special cases with the FIU.",
         "aliases": [
           "precious_metals",
           "precious_stones",
           "precious_metals_and_stones",
-          "dpms"
+          "dpms",
+          "dealer_in_precious_metals_and_stones",
+          "precious_metals_dealer",
+          "precious_stones_dealer"
+        ],
+        "source_urls": [
+          "https://uaefiu.gov.ae/en/policies-guidance/frequently-asked-questions/",
+          "https://www.moj.gov.ae/assets/6b3e3bf7/cabinet-resolution-no-134-of-2025-regarding-the-executive-regulations-of-federal-decree-law-no-639053857268671601.aspx"
         ]
       },
       {
@@ -146,22 +156,41 @@
     "fines_aed": {
       "legal_persons_minimum": 5000000,
       "legal_persons_maximum": 100000000,
-      "notes": "Criminal fine range for legal persons under Federal Decree-Law 10 of 2025 (previously AED 500,000 to 50,000,000 under Article 23 of Federal Decree-Law 20 of 2018). Administrative penalties for DNFBP registration or reporting breaches are set separately by the supervisory authorities under Cabinet Decision 16 of 2021."
+      "notes": "Article 27(1) sets a criminal fine of AED 5 million to 100 million or the criminal property's value if higher for money laundering, terrorist financing or proliferation financing by representatives, directors or agents acting on behalf of a legal person. Article 27(2) separately covers offences under Articles 28 to 30 and 32 to 35. Administrative penalties depend on the supervisor. Cabinet Resolution 71 of 2024 replaced Resolution 16 of 2021 for entities supervised by the justice and economy ministries.",
+      "criminal_property_value_if_higher": true,
+      "other_article_27_2_offences_aed": {
+        "min": 200000,
+        "max": 10000000
+      }
     },
-    "vara_separate": "Crypto / virtual asset businesses in Dubai fall under VARA Law 4 of 2022, V2.0 Rulebook effective 19 June 2025. Travel Rule applies. Monero and Zcash are banned. Federal Decree-Law 10 of 2025 now also covers virtual assets at the federal AML level.",
+    "vara_separate": "Dubai Law 4 of 2022 applies in Dubai outside DIFC. Check VARA licensing and Travel Rule obligations. VARA prohibits issuance of and virtual asset activities involving anonymity-enhanced cryptocurrencies, defined by impediments to tracing or ownership identification and the absence of mitigating mechanisms at the provider.",
     "source_urls": [
       "https://www.moj.gov.ae/assets/6b3e3bf7/cabinet-resolution-no-134-of-2025-regarding-the-executive-regulations-of-federal-decree-law-no-639053857268671601.aspx",
       "https://www.moj.gov.ae/assets/2f9be1b3/guideline-for-law-firms-and-legal-consultancy-offices-on-combating-money-laundering-639069438392780227.aspx",
       "https://www.gcgra.gov.ae/en/legislation-compliance/legislation/",
       "https://uaelegislation.gov.ae/en/legislations/3314",
       "https://rulebook.centralbank.ae/en/rulebook/federal-decree-law-no-10-2025-regarding-anti-money-laundering-and-combating-financing",
-      "https://www.whitecase.com/insight-alert/uae-enacts-new-aml-law-what-are-key-changes-and-what-does-mean-your-business",
-      "https://www.hsfkramer.com/notes/middle-east/2026-posts/the-uae-introduces-landmark-new-aml-and-cft-law",
       "https://uaefiu.gov.ae/en/compliance-guidance/how-to-submit-a-report/",
       "https://www.vara.ae",
-      "https://www.moet.gov.ae/documents/20121/465917/DNFBP%2BGuidelines%2B-%2BMarch%2B2026.pdf"
+      "https://www.moet.gov.ae/documents/20121/465917/DNFBP%2BGuidelines%2B-%2BMarch%2B2026.pdf",
+      "https://uaelegislation.gov.ae/en/legislations/3314/download",
+      "https://www.moj.gov.ae/assets/4f7db49/cabinet-resolution-no71-of-2024-regulating-violations-administrative-penalties-imposed-on-638630277533776670.aspx",
+      "https://www.dfsa.ae/news/dfsa-aml-and-glossary-modules-amendments-come-force-faqs-published",
+      "https://rulebooks.vara.ae/entiresection/10",
+      "https://www.moet.gov.ae/en/aml",
+      "https://rulebook.centralbank.ae/en/entiresection/1727",
+      "https://rulebooks.vara.ae/entiresection/124"
     ],
-    "reporting_authority": "UAE Financial Intelligence Unit (FIU), through goAML"
+    "reporting_authority": "UAE Financial Intelligence Unit (FIU), through goAML",
+    "moet_reporting_and_training": {
+      "law": "MoET Circular 3 of 2026",
+      "effective_from": "2026-12-08",
+      "scope": "MoET-supervised estate agents and brokers, precious metal and stone dealers, independent accountants and auditors, and corporate service providers.",
+      "summary": "Escalate warning signs for independent assessment, record decisions and promptly file an STR or SAR via goAML when reasonable grounds exist. Preserve confidentiality. Handle threshold and sanctions reports separately. Maintain risk-based training. The compliance officer and designated staff must attend notified ministry sessions and document how the training is applied.",
+      "source_urls": [
+        "https://www.moet.gov.ae/documents/20121/0/MoET%2BAMLCFT%2BDepartment%2B-%2BMoET%2BAML0032026.pdf"
+      ]
+    }
   },
   "emiratisation": {
     "name": "Emiratisation (Nafis programme targets)",
@@ -182,7 +211,7 @@
       "h2_2026_deadline": "2026-12-31",
       "h2_2026_deadline_status": "The second-half 1% increment is due by 31 December 2026, bringing total growth for the year to 2%.",
       "next_deadline": "2026-12-31",
-      "post_2026_note": "The MoHRE notice of 30 October 2026 confirms the 2026 year-end target only. No general 2027 target was found in the MoHRE news listing or press coverage checked on 21 December 2026. Verify future targets with MoHRE.",
+      "post_2026_note": "As of 29 December 2026, the latest general MoHRE target located was for 31 December 2026. Confirm subsequent targets with MoHRE.",
       "source_urls_h2": [
         "https://mohre.gov.ae/en/media-center/news/30/10/2026/mohre-calls-on-private-sector-to-fast-track-emiratisation-efforts-achieve-targets-before-end-of",
         "https://gulfnews.com/uae/meet-emiratisation-targets-by-december-31-or-face-fines-warns-mohre-1.500322794",
@@ -195,33 +224,38 @@
         "assessment_from": "2027-01",
         "assessment_note": "MoHRE said it would assess compliance from the beginning of 2027 and that non-compliant facilities must pay financial contributions. No separate amount was stated.",
         "source_urls": [
-          "https://www.wam.ae/en/article/c0r62yf-mohre-issues-amendment-requiring-half-healthcare",
-          "https://www.zawya.com/en/business/healthcare/uae-mohre-amends-healthcare-emiratisation-requirements-xzf833b9",
-          "https://www.thenationalnews.com/news/uae/2026/06/18/at-least-50-per-cent-of-emiratis-working-for-private-health-companies-must-be-in-specialised-roles/"
+          "https://www.mohre.gov.ae/en/media-center/news/16/6/2026/mohre-issues-amendment-requiring-half-of-the-healthcare-sectors-annual-emiratisation-target-to-be"
         ]
       }
     },
     "firms_20_to_49": {
-      "scope": "Private-sector companies with 20 to 49 employees in 14 selected economic sectors",
+      "scope": "Establishments with 20 to 49 employees in 14 sectors selected and notified by MoHRE through digital channels.",
       "sectors_note": "Selected sectors include information and communications, financial and insurance, real estate, professional and technical activities, administrative and support services, education, healthcare and social work, construction, wholesale and retail, transport and warehousing, hospitality, arts and entertainment, mining, and manufacturing.",
-      "quota": "At least 1 Emirati by end of 2024 and at least 2 Emiratis by end of 2025.",
+      "quota": "Ministerial Resolution 455 of 2023 required the selected establishments to hire at least one UAE national in 2024 and another in 2025.",
       "non_compliance_charge": {
         "shortfall_2024_aed": 96000,
         "shortfall_2025_aed": 108000,
-        "notes": "One-off yearly contributions: AED 96,000 collected in January 2025 for a 2024 shortfall and AED 108,000 collected in January 2026 for a 2025 shortfall (instalment options available). The regime remains operative for 2026 enforcement; no new quota beyond the 2-Emirati level has been announced as of 2026-07-02."
-      }
+        "notes": "Historical contributions for unfilled positions were AED 96,000 for 2024 and AED 108,000 for 2025. MoHRE's standing guidance requires targeted firms to recruit at least one national and retain existing national employees. Confirm any additional quota or contribution for 2026 directly with MoHRE."
+      },
+      "replacement": "Under Article 2(2), if the national workforce is reduced after the targeted year, appoint a replacement within two months or pay that year's contribution.",
+      "source_urls": [
+        "https://www.mohre.gov.ae/assets/download/5e3f93f6/Ministerial%20Resolution%20No.%20455%20of%202023_638945684757690218.pdf.aspx",
+        "https://mohre.gov.ae/en/media-center/news/11/7/2023/private-establishments-subject-to-emiratisation-targets-to-be-expanded-in-2024-and-2025"
+      ]
     },
-    "enforcement": "MOHRE runs digital field monitoring to detect fake Emiratisation (ghost employees, paper-only contracts). When an Emirati employee leaves, the employer has two months to replace them before the position counts as unachieved.",
+    "enforcement": "MoHRE monitors fictitious hiring digitally and through inspections. Verify actual work, pension and social security registration, and wage payments. Check replacement rules by establishment category.",
     "source_urls": [
       "https://www.mohre.gov.ae/ar/media-center/news/22/6/2026/mohre-30-june-final-deadline-for-achieving-private-sector-emiratisation-targets-for-the-first-half",
       "https://gulfnews.com/uae/uae-urges-private-sector-to-meet-emiratisation-target-before-june-30-1.500529886",
-      "https://www.mohre.gov.ae"
+      "https://www.mohre.gov.ae",
+      "https://www.mohre.gov.ae/assets/download/eed79058/",
+      "https://mohre.gov.ae/en/guidance-and-awareness-portal-new/emiratisation-targets"
     ],
     "labour_law_amendment_2026": {
       "announced_on": "2026-12-17",
-      "law": "Federal Decree-Law amending certain provisions of the labour relations law (number not stated in the announcement)",
+      "law": "Federal Decree-Law 23 of 2026 amending Federal Decree-Law 33 of 2021 (reported)",
       "effective_from": null,
-      "effective_note": "The MoHRE announcement gives no effective date. Check the published decree-law.",
+      "effective_note": "MoHRE announced the changes on 17 December. Al Khaleej reported the decree number and 1 January 2027 commencement on 28 December. Confirm against the Official Gazette before relying on the date.",
       "changes": [
         "Establishing, managing or using a fictitious establishment (licensed but with no actual business activity) to bypass the labour law carries a fine of AED 200,000 to AED 1 million. The establishment faces the same fine.",
         "The Cabinet may set terms for additional maternity leave beyond the current 60 days and designate the government entity that pays the wages.",
@@ -229,29 +263,32 @@
         "Absence caused by proven forced labour or exploitation is not unauthorised absence, and the worker keeps wages and entitlements for that period."
       ],
       "source_urls": [
-        "https://www.mohre.gov.ae/en/media-center/news/17/12/2026/uae-government-issues-federal-decree-law-amending-certain-provisions-of-federal-decree-law"
-      ]
+        "https://www.mohre.gov.ae/en/media-center/news/17/12/2026/uae-government-issues-federal-decree-law-amending-certain-provisions-of-federal-decree-law",
+        "https://www.alkhaleej.ae/2026-12-28/%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D8%AF%D8%A7%D8%B1/10-%D9%82%D9%88%D8%A7%D9%86%D9%8A%D9%86-%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF%D9%8A%D8%A9-%D8%AA%D8%AF%D8%AE%D9%84-%D8%AD%D9%8A%D8%B2-%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0-2027"
+      ],
+      "reported_effective_from": "2027-01-01"
     }
   },
   "ubo": {
     "name": "Ultimate Beneficial Owner",
     "law": "Cabinet Decision 109 of 2023 (Regulation of the Real Beneficiary Procedures)",
     "law_in_force_since": "2023-11-16",
-    "previous_law": "Cabinet Decision 58 of 2020, superseded with effect from 2023-11-16. Cite it only for conduct predating that date.",
-    "applies_to": "All UAE companies (mainland and most free zones)",
+    "previous_law": "Cabinet Decision 58 of 2020 was superseded by Cabinet Decision 109 of 2023.",
+    "applies_to": "Licensed or registered UAE legal persons, including those in commercial free zones, subject to Article 3 exclusions.",
     "threshold_pct": 25,
-    "threshold_notes": "Direct or indirect ownership of 25% or more, or control by other means, triggers UBO disclosure.",
-    "filing_requirement": "Maintain a UBO register internally and file with the licensing authority.",
+    "threshold_notes": "Identify natural persons with at least 25% direct or indirect ownership or voting rights, including through ownership chains or joint control. Consider other effective control such as appointing or removing most directors. If no natural person is identifiable after the required checks, apply the senior management fallback.",
+    "filing_requirement": "Create the beneficial owner register within 60 days of formation. Submit beneficial owner and partner or shareholder register details to the registrar within 60 days of licensing and registration. Respond to additional data requests within 14 days.",
     "update_window_days": 15,
-    "update_window_notes": "Any change in UBO must be reported within 15 days.",
+    "update_window_notes": "Update the internal registers within 15 days of learning of a change. Article 15 requires reporting amendments or changes to the registrar within 15 days of the change itself.",
     "penalties": {
       "instrument": "Cabinet Decision 132 of 2023 (issued 2023-12-15, superseded Cabinet Decision 53 of 2021)",
-      "structure": "Graduated per violation: written warning for a first breach, up to AED 50,000 for a second, up to AED 100,000 for a third, plus possible licence suspension.",
+      "structure": "Graduated per violation: for most violations a written warning for a first breach, up to AED 50,000 for a second and up to AED 100,000 for a third, plus possible licence suspension and closure after a third breach. A liquidator's failure to keep the registers for 5 years is a single AED 100,000 fine.",
       "max_aed": 100000
     },
     "exemptions": [
-      "Companies wholly owned by federal or local UAE government",
-      "Companies in financial free zones (DIFC, ADGM) with separate UBO regimes"
+      "Federal or local government wholly owned companies and their wholly owned companies",
+      "Financial free zones, including DIFC and ADGM, which have separate regimes",
+      "Governmental partners under Article 3"
     ],
     "filing_with": [
       "DET (mainland)",
@@ -261,15 +298,19 @@
     ],
     "source_urls": [
       "https://www.moet.gov.ae/documents/20121/0/Cabinet+Decision+109-2023+English+Version+06062024.pdf",
-      "https://masdarcity.ae/docs/default-source/pdf-to-download/cd-132-2023---final-english-version-06062024-(1).pdf"
-    ]
+      "https://masdarcity.ae/docs/default-source/pdf-to-download/cd-132-2023---final-english-version-06062024-(1).pdf",
+      "https://rulebook.centralbank.ae/en/rulebook/article-5-identifying-beneficial-owner"
+    ],
+    "initial_filing_window_days": 60,
+    "additional_information_window_days": 14,
+    "law_in_force_note": "CBUAE's Rulebook lists 16 November 2023 as the effective date of Cabinet Decision 109 of 2023."
   },
   "pdpl": {
     "uae_federal": {
       "name": "UAE Personal Data Protection Law",
       "law": "Federal Decree-Law 45 of 2021",
       "in_force_since": "2022-01-02",
-      "applies_to": "Most UAE entities processing personal data, with some exemptions",
+      "applies_to": "Article 2 covers UAE-based controllers and processors handling personal data inside or outside the UAE, and foreign controllers or processors handling data of individuals in the UAE, subject to exclusions.",
       "key_principles": [
         "Lawfulness, fairness, transparency",
         "Purpose limitation",
@@ -288,38 +329,62 @@
         "Right to object"
       ],
       "regulator": "UAE Data Office (functions moving to the Artificial Intelligence and Data Authority)",
-      "regulator_note": "On 14 June 2026 the Dubai Media Office announced the approval of the Artificial Intelligence and Data Authority, reporting to the Cabinet and chaired by Omar Sultan Al Olama, which brings together the functions of the UAE Data Office, the Office of Artificial Intelligence, Digital Economy and Remote Work Applications, and TDRA's Digital Government Sector. The announcement does not mention the PDPL or name a website, and u.ae (page updated 4 December 2025) still describes the UAE Data Office as the federal data regulator. Confirm which body handles PDPL matters before filing.",
+      "regulator_note": "Federal Decree-Law 10 of 2026, Articles 11, 13, 15 and 16, transfers the Data Office's functions to the Federal Artificial Intelligence and Data Authority from 1 January 2027. Transitional assignments are possible. Confirm the correct filing channel. This replaces the Data Office establishment law and leaves the federal PDPL as a separate law.",
       "regulator_url": "https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws",
       "regulator_url_note": "The former regulator URL https://www.dataoffice.gov.ae did not resolve (DNS failure) on 2026-10-20, so the official u.ae data protection page is given instead.",
-      "executive_regulations_status": "Not issued as far as primary sources show on 2026-10-20. No Cabinet resolution issuing PDPL executive regulations was found; secondary claims that they were issued in 2026 cite no resolution number.",
-      "exemptions": "Personal data processed by individuals for personal use, security/intelligence agencies, judicial data, certain health data.",
+      "executive_regulations_status": "No issuing Cabinet resolution was located in the official sources reviewed on 29 December 2026. Confirm the status and applicable compliance timetable with the federal authority.",
+      "exemptions": "Article 2 excludes government data, government controllers or processors, data held by security and judicial authorities, personal use of one's own data, health and banking or credit data governed by specific protection and processing legislation, and entities in free zones with special data protection legislation.",
       "source_urls": [
         "https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws",
-        "https://mediaoffice.ae/en/news/2026/june/14-06/mohammed-bin-rashid-approves-establishing-artificial-intelligence-and-data-authority"
-      ]
+        "https://mediaoffice.ae/en/news/2026/june/14-06/mohammed-bin-rashid-approves-establishing-artificial-intelligence-and-data-authority",
+        "https://uaelegislation.gov.ae/en/legislations/1972/download",
+        "https://lexmena.net/law/ar_fed~2026-10-02_00010/"
+      ],
+      "regulator_transition": {
+        "law": "Federal Decree-Law 10 of 2026",
+        "effective_from": "2027-01-01",
+        "predecessor": "UAE Data Office",
+        "successor": "Federal Artificial Intelligence and Data Authority",
+        "source_urls": [
+          "https://lexmena.net/law/ar_fed~2026-10-02_00010/",
+          "https://mediaoffice.ae/en/news/2026/june/14-06/mohammed-bin-rashid-approves-establishing-artificial-intelligence-and-data-authority"
+        ]
+      }
     },
     "difc_dpl": {
       "name": "DIFC Data Protection Law",
-      "law": "DIFC Law 5 of 2020",
+      "law": "DIFC Law 5 of 2020, as amended",
       "in_force_since": "2020-07-01",
-      "applies_to": "Entities established in or operating from DIFC",
+      "applies_to": "Check Article 6, including DIFC incorporation, processing in DIFC, and the extraterritorial scope of the 2025 amendments. Overseas organisations offering goods or services to people in DIFC or monitoring their behaviour in DIFC should assess coverage.",
       "regulator": "DIFC Commissioner of Data Protection",
-      "regulator_url": "https://www.difc.com/business/laws-and-regulations/data-protection",
-      "notes": "DIFC has its own data-protection law and outbound-transfer adequacy decisions. The European Commission does not list the UAE or DIFC as an adequate destination under GDPR Article 45 as of 2026-10-20; EU-to-DIFC transfers need another applicable Chapter V transfer mechanism.",
+      "regulator_url": "https://www.difc.com/business/registrars-and-commissioners/commissioner-of-data-protection",
+      "notes": "DIFC has its own data-protection law and outbound-transfer adequacy decisions. The European Commission does not list the UAE or DIFC as an adequate destination under GDPR Article 45 as of 2026-12-29; EU-to-DIFC transfers need another applicable Chapter V transfer mechanism.",
       "source_urls": [
         "https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en",
-        "https://www.difc.com/business/registrars-and-commissioners/commissioner-of-data-protection/data-export-and-sharing"
-      ]
+        "https://www.difc.com/business/registrars-and-commissioners/commissioner-of-data-protection/data-export-and-sharing",
+        "https://www.difc.com/whats-on/news/difc-announces-enactment-of-amendments-to-select-difc-legislation-through-difc-law-amendment-law",
+        "https://www.difc.com/whats-on/news/updated-data-protection-regulations-2026"
+      ],
+      "regulations_2026": {
+        "enacted_on": "2026-12-22",
+        "certification_compliance_from": "2028-01-01",
+        "summary": "Updated Regulation 10 addresses providers, deployers and operators of systems processing personal data, including those that infer information about people. Review governance, audits and the Autonomous Systems Officer role. Regulation 11 enables recognition of accreditation and certification. The January 2028 date concerns organisations subject to the new certification requirement for inferential processing."
+      }
     },
     "adgm_dpr": {
       "name": "ADGM Data Protection Regulations",
       "year": 2021,
-      "applies_to": "Entities established in or operating from ADGM",
+      "applies_to": "Personal data processed in the context of an ADGM establishment of a controller or processor, including processing outside ADGM.",
       "max_fine_usd": 28000000,
       "regulator": "ADGM Office of Data Protection",
-      "notes": "GDPR-aligned."
+      "notes": "The 2025 Substantial Public Interest Conditions Rules set safeguards for special-category data, including certain insurance purposes and protection of children or individuals at risk.",
+      "source_urls": [
+        "https://assets.adgm.com/download/assets/ADGM%2BPenalties%2Bof%2BNon-compliance%2BInfographic.pdf/07c1a10858a811efb9d15e7c57113ad4",
+        "https://www.adgm.com/documents/office-of-data-protection/resources/adgm-data-protection-regulations-2021-updated.pdf",
+        "https://www.adgm.com/media/announcements/adgm-enacts-new-substantial-public-interest-rules-under-data-protection-regulations-2021"
+      ]
     }
   },
-  "previous_knowledge_date": "2026-12-12",
-  "last_refresh_scope": "Targeted refresh of 2026-12-21. Added the private healthcare Emiratisation split assessed from 2027 and the labour law amendment announced on 17 December 2026, and rechecked for a general 2027 Emiratisation target. Other compliance topics and charges were not reviewed."
+  "previous_knowledge_date": "2026-12-21",
+  "last_refresh_scope": "All sections reviewed, including historical ESR obligations, AML offences, reporting and training, Emiratisation, labour law, beneficial ownership, and federal, DIFC and ADGM data protection. The new labour law number and commencement rely on press reporting. The federal PDPL executive regulations and a general Emiratisation target beyond 2026 remain unconfirmed."
 }

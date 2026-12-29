@@ -1,18 +1,18 @@
 {
   "domain": "tenancy",
-  "knowledge_date": "2026-11-26",
-  "full_review_date": "2026-07-02",
+  "knowledge_date": "2026-12-29",
+  "full_review_date": "2026-12-29",
   "volatility": "medium",
-  "verify_at": "https://dubailand.gov.ae/en/eservices/register-renew-ejari-contract/",
+  "verify_at": "https://dubailand.gov.ae/en/eservices/register-renew-tenancy-contract/",
   "disclaimer": "Verify current Ejari fees, RERA rent-increase slabs, and Rental Disputes Centre filing rules with the Dubai Land Department (DLD) before acting.",
   "currency": "AED",
   "ejari": {
     "name": "Ejari registration",
-    "summary": "Ejari is the mandatory DLD system that registers a Dubai tenancy contract. An active Ejari is a precondition for DEWA activation, mainland visa quotas, and filing at the Rental Disputes Centre.",
+    "summary": "Register the tenancy contract with DLD through Ejari. DEWA uses registered tenancy details to activate services for tenants. The RDC rental filing service requests the latest Ejari contract.",
     "required_documents": [
       "Unified tenancy contract (copy for the app; original at a trustee centre)",
       "Applicant Emirates ID when applying at a trustee centre",
-      "Official power of attorney when applying as a representative, subject to the issuing emirate requirements"
+      "Trustees require the representative's official power of attorney. Provide the number for Dubai-issued documents or attach the document from another emirate."
     ],
     "fees_by_channel_aed": {
       "dubai_rest_app": 177.75,
@@ -32,28 +32,48 @@
       "Real estate service trustee centres",
       "DubaiNow app (enhanced Ejari service, from 2 November 2026)"
     ],
-    "dubainow_note": "On 2 November 2026 DLD launched an enhanced Ejari service in the DubaiNow app: tenancy contracts are created and registered in one process with the Ejari certificate issued straight after approval, landlords and tenants can renew or cancel contracts digitally through UAE PASS, and the DEWA security deposit can be paid in the same journey. The release states no fee for this channel, and the DLD service page (checked 2026-11-26) still lists fees only for Dubai REST and the DLD website (AED 177.75) and trustee centres (AED 220), so confirm the DubaiNow total at checkout.",
+    "dubainow_note": "DLD announced integrated registration, renewal and cancellation through DubaiNow on 2 November 2026. The service uses UAE PASS and supports payment of the DEWA security deposit. Confirm fees for this channel before paying.",
     "common_mistakes": [
-      "Not registering Ejari before applying for a mainland visa quota (Ejari is a precondition)",
-      "Using the wrong DEWA premise number",
-      "Trying to file at the Rental Disputes Centre or activate DEWA without an active Ejari"
+      "Applying via mobile with a corporate party or an outdated owner record",
+      "Using the wrong DEWA premises number",
+      "Leaving contract amendments or annexes unregistered"
     ],
     "source_urls": [
-      "https://dubailand.gov.ae/en/eservices/register-renew-ejari-contract/",
+      "https://dubailand.gov.ae/en/eservices/register-renew-tenancy-contract/",
       "https://dubailand.gov.ae/en/news-media/dubai-land-department-launches-enhanced-ejari-service-through-dubainow-app/"
-    ]
+    ],
+    "channel_conditions": {
+      "mobile": "Both landlord and tenant must be individuals. Check the owner record is up to date.",
+      "trustee": "The tenant or authorised representative can apply if a management company or an owner with Ejari system access does not manage the property. The landlord must be the owner or a legal representative.",
+      "ejari_system": "For licensed managers, owners who manage their own properties and authorised representatives."
+    },
+    "monthly_rent_payment": {
+      "launched": "2026-11-30",
+      "name": "DLD and Emirates NBD Monthly Rent Payment",
+      "eligibility": "For individual residential tenants registering or renewing through Dubai REST. The landlord must opt in. An eligible Emirates NBD credit card and bank approval are required.",
+      "instalments_months": [
+        6,
+        12
+      ],
+      "payment": "The landlord receives the agreed amount upfront. Pay all or part of the rent through Noqodi, in full or in approved instalments. The security deposit is excluded.",
+      "tenant_fees_pct": {
+        "emirates_nbd": 1,
+        "noqodi": 0.95
+      },
+      "fee_note": "Fees are percentages of the covered transaction. Ejari is separate. DLD's payment FAQ says AED 177.50 and the standard registration page says AED 177.75. The payment page example also conflicts with its published Noqodi percentage. Check final charges before confirming.",
+      "source_urls": [
+        "https://dubailand.gov.ae/en/eservices/monthly-rent-payment/",
+        "https://dubailand.gov.ae/en/news-media/dubai-land-department-and-emirates-nbd-launch-monthly-rent-payment-initiative-to-enhance-rental-market-flexibility"
+      ]
+    }
   },
   "flexi_rent": {
     "name": "DLD Flexi Rent initiative",
     "launched": "2026-06-23",
     "summary": "The Dubai Land Department's Flexi Rent initiative lets tenants pay annual rent in monthly, quarterly, or semi-annual instalments through approved partner real estate firms, instead of the traditional 1-4 cheques.",
     "how_it_works": [
-      "Applies to new and renewed contracts with participating landlords",
-      "Rent payable in monthly, quarterly, or semi-annual instalments with no premium over the annual amount",
-      "Card payments supported",
-      "Allows grace periods and waived bounced-cheque fees",
-      "In specific cases the annual rent increase can be waived",
-      "Existing tenants can request conversion via participating property managers"
+      "Ask a participating firm whether the unit is eligible and which instalment plans it offers.",
+      "Check the total rent, payment method, grace period and any discounts or waived fees in the contract. These vary by property and provider."
     ],
     "partners": {
       "count_at_launch": 12,
@@ -69,12 +89,12 @@
         "Modern Real Estate",
         "Harbor Real Estate",
         "Dubai World Real Estate"
-      ]
+      ],
+      "count_note": "The National reported 12 partners at launch. The DLD release names the 11 listed here."
     },
-    "note": "This changes the standard 'rent in 1-4 cheques' guidance: instalment plans are now an official DLD option through approved partners.",
-    "dld_programme_terms": "Per the DLD FlexiRent page (checked 2026-09-28): participation by property management companies is voluntary; payment options (monthly, quarterly or semi-annual), grace periods and any discounts depend on each participating company's offering; eligible units are apartments, villas, offices and retail spaces selected by the company; tenancy must be 12 months or longer; agreed terms are written into the tenancy contract. The page shows 12 partner logos.",
-    "rent_now_pay_later_status": "A separate bank-backed, zero-interest 'Rent Now, Pay Later' service was reported in August 2026 as due in September 2026. As of 2026-11-26 no official DLD launch had been located; treat it as announced, not live.",
-    "source_url_note": "The dedicated DLD FlexiRent page (dubailand.gov.ae/en/flexi-rent-initiative/), last read on 2026-10-20, returned HTTP 404 on 2026-11-26 and no replacement page was found on the DLD site. The first source below is now the DLD launch release of 23 June 2026, which names 11 partner companies; the programme terms recorded above come from the earlier reading of the removed page and could not be rechecked.",
+    "note": "Available for eligible units offered by participating firms. Ask about current terms before signing.",
+    "dld_programme_terms": "At launch DLD described voluntary participation and plans set by each provider for selected units. Verify minimum term, renewal eligibility and concessions directly.",
+    "rent_now_pay_later_status": "DLD and Emirates NBD launched a separate Monthly Rent Payment service on 30 November 2026. Tenant fees and bank approval apply. See the Ejari guide for details.",
     "source_urls": [
       "https://dubailand.gov.ae/en/news-media/dubai-land-department-launches-flexi-rent-initiative-and-strengthens-strategic-partnerships-to-advance-rental-market-accessibility/",
       "https://www.thenationalnews.com/business/property/2026/06/23/dubai-launches-flexi-rent-scheme-to-support-tenants/",
@@ -85,7 +105,7 @@
   "rera_rent_increase": {
     "law": "Dubai Decree No. 43 of 2013",
     "summary": "The maximum allowed rent increase at renewal depends on how far the current rent sits below the area average market rent on the RERA Rent Index.",
-    "index": "RERA Rent Index",
+    "index": "DLD Rental Index (also known as the RERA Rent Index)",
     "slabs": [
       {
         "band": "up to 10% below",
@@ -124,28 +144,30 @@
       }
     ],
     "notice_rule": "At least 90 days notice before expiry to change rent or contract terms, unless the parties agree otherwise.",
-    "rent_cap_status": "DLD guidance checked on 2026-09-05 retains the Decree 43 of 2013 bands. A gap of exactly 10% attracts no increase. Use the official Rental Index for the property and renewal date.",
+    "rent_cap_status": "Decree 43 of 2013 applies at renewal. A gap of exactly 10% attracts no increase. The decree lists whole percentage bands. For fractional gaps and the actual property benchmark use the DLD Rental Index for the renewal date.",
     "source_urls": [
       "https://dubailand.gov.ae/media/wzfpke5h/tenancyguideen.pdf",
       "https://dubailand.gov.ae/en/frequently-asked-questions",
-      "https://dubailand.gov.ae/en/eservices/rental-index/"
+      "https://dubailand.gov.ae/en/eservices/rental-index-overview/rental-index/",
+      "https://dlp.dubai.gov.ae/Legislation%20Reference/2013/Decree%20No.%20%2843%29%20of%202013%20Determining%20Rent%20Increase%20for%20Real%20Property.pdf",
+      "https://dlp.dubai.gov.ae/Legislation%20Reference/2009/Law%20No.%20%2833%29%20of%202008%20Amending%20Law%20No.%20%2826%29%20of%202007.pdf"
     ]
   },
   "rdc": {
-    "name": "Rental Disputes Centre (part of DLD)",
-    "summary": "The Rental Disputes Centre (RDC) handles landlord and tenant disputes in Dubai.",
+    "name": "Rental Disputes Centre (RDC)",
+    "summary": "The RDC handles landlord and tenant disputes within its jurisdiction in Dubai. Fee estimates below cover first-instance rental cases.",
     "filing_fee": "Two tracks. Non-monetary claims (eviction, renewal, rent recovery, termination): 3.5% of the annual rent or lease value, minimum AED 500, maximum AED 20,000. Monetary claims: 3.5% of the amount claimed, minimum AED 500, maximum AED 15,000.",
-    "filing_fee_note": "The AED 20,000 and AED 15,000 figures are ceilings on the FILING FEE, not limits on what a party may claim. There is no cap on the value of a claim the RDC will hear. A monetary claim above about AED 428,571 simply plateaus at the AED 15,000 fee.",
+    "filing_fee_note": "Use annual rent for a one-year tenancy or the actual lease value for other terms. Separate fee limits apply to monetary claims. These limits cap the fee only. Add applicable service and filing charges.",
     "filing_fee_pct": 3.5,
     "filing_fee_min_aed": 500,
     "filing_fee_max_aed": 20000,
-    "prerequisite": "active Ejari registration",
+    "prerequisite": "Copy of the latest lease (Ejari)",
     "channels": [
       "rdc.gov.ae portal",
-      "Dubai REST app",
-      "in person at DLD HQ in Deira"
+      "Real estate service trustee centres"
     ],
     "source_urls": [
+      "https://rdc.gov.ae/en/eservices/register-first-instance-lawsuit-rental/",
       "https://rdc.gov.ae/en/frequently-asked-questions/"
     ],
     "monetary_claim_fee_max_aed": 15000,
@@ -156,6 +178,20 @@
       "knowledge_fee": 10,
       "innovation_fee": 10,
       "service_partner_note": "AED 130 plus VAT if filed through a trustee office."
+    },
+    "documents": "Provide identification or company documents and supporting evidence. Eviction claims require proof of notice and service where applicable. Upload documents in Arabic or with legal Arabic translations.",
+    "rdc_reform": {
+      "law": "Dubai Law No. 25 of 2026",
+      "announced": "2026-12-25",
+      "effective_from": "2027-01-01",
+      "structure": "Under this law the centre joins the Dubai Judicial Council. One judge hears first-instance rental cases up to AED 100,000. Three hear cases above that or with undetermined value.",
+      "scope": "Includes free zones, shared housing management contracts and specified jointly owned property disputes. Excludes matters assigned elsewhere, finance leases, lease-to-own and hotel or similar accommodation.",
+      "mediation": "Cases under the mediation department must first go through settlement efforts. An approved settlement is enforceable and returns half the case registration fee.",
+      "appeals": "The usual appeal threshold is a claim above AED 100,000. Exceptions include eviction, decisions affirming occupancy and grounds for invalidity. The 15 days run from the day after the decision hearing, or from formal notification for a party who neither attended nor filed a written defence. Check deadlines directly with the RDC.",
+      "transition": "Existing implementing rules continue where compatible until replaced. Confirm deadlines and fees before filing.",
+      "source_urls": [
+        "https://www.wam.ae/en/article/c3xhb3c-mohammed-bin-rashid-issues-two-laws-rental"
+      ]
     }
   },
   "shared_housing": {
@@ -163,11 +199,11 @@
     "name": "Shared housing / co-living regulation",
     "announced": "2026-03-11",
     "published": "2026-03-12",
-    "in_force": "In force since 2026-09-08 (Article 40: 180 days after publication in Official Gazette issue 764, dated 2026-03-12). Some press reports give 26 August 2026 by counting from the 27 February issue date; the Gazette-dated text supports 8 September.",
-    "implementing_rules_status": "On 7 October 2026 Dubai Municipality issued the Planning and Building Requirements Guide for Shared Housing and Permitted Areas under Law 4 of 2026. It sets a minimum bedroom area of 5 sqm per person, requires each building to be assigned to one category (individual or family accommodation, with a separate bedroom and en-suite bathroom per family), names more than 44 permitted areas (including Al Souq Al Kabeer, Al Ras, Al Warqa 1, Al Barsha 1, Al Muraqqabat and Al Rigga, with more to follow), and routes permit issuance and renewal through the Build in Dubai platform after Dubai Civil Defence fire-safety and SIRA CCTV checks. Existing buildings have until 8 September 2027 to regularise; this does not cover safety violations or unauthorised changes of use. Collective labour accommodation is excluded. Permit fees were not published in the sources checked on 2026-10-13.",
+    "in_force": "In force since 2026-09-08, confirmed by Dubai Municipality on 7 October 2026.",
+    "implementing_rules_status": "On 7 October 2026 Dubai Municipality issued the Planning and Building Requirements Guide for Shared Housing and Permitted Areas under Law 4 of 2026. It sets a minimum bedroom area of 5 sqm per person, requires each building to be assigned to one category (individual or family accommodation, with a separate bedroom and en-suite bathroom per family), names more than 44 permitted areas (including Al Souq Al Kabeer, Al Ras, Al Warqa 1, Al Barsha 1, Al Muraqqabat and Al Rigga, with more to follow), and routes permit issuance and renewal through the Build in Dubai platform after Dubai Civil Defence fire-safety and SIRA CCTV checks. Existing buildings have until 8 September 2027 to regularise; this does not cover safety violations or unauthorised changes of use. Collective labour accommodation is excluded. Confirm permit fees with the issuing authority.",
     "summary": "Law No. 4 of 2026 regulates the occupancy and management of shared housing (bed space, partitioned, and co-living arrangements) in Dubai: operator permits, an electronic Shared Housing Registry, minimum space per resident, and fines up to AED 1,000,000.",
     "key_rules": [
-      "No unit may be allocated to shared housing without a permit (valid 1 year, renewable)",
+      "A permit is mandatory. The usual term is one year, renewable. The authority may grant two years at the owner's request.",
       "DLD manages an electronic Shared Housing Registry linked to Dubai Municipality",
       "Only property owners, licensed property-management firms, or licensed subleasing entities may operate shared housing; tenants cannot sublease",
       "Dubai Municipality's Planning and Building Requirements Guide (7 October 2026) sets a minimum bedroom area of 5 sqm per person and limits shared housing to more than 44 permitted areas; check the area list before renting or operating."
@@ -183,24 +219,42 @@
       "https://dlp.dubai.gov.ae/Legislation%20Ar%20Reference/2026/قانون%20رقم%20(4)%20لسنة%202026%20بشأن%20تنظيم%20إشغال%20وإدارة%20السكن%20المشترك.html",
       "https://dlp.dubai.gov.ae/Legislation%20Ar%20Reference/2026/قانون%20رقم%20(4)%20لسنة%202026%20بشأن%20تنظيم%20إشغال%20وإدارة%20السكن%20المشترك.pdf",
       "https://www.wam.ae/en/article/c2mg2qe-dubai-municipality-issues-planning-and-building",
-      "https://www.zawya.com/en/press-release/government-news/dubai-municipality-issues-planning-and-building-requirements-guide-for-the-regulation-occupancy-and-management-of-shared-housing-1548142"
+      "https://www.dm.gov.ae/dubai-municipality-issues-shared-housing-guide/"
     ],
     "issued_on": "2026-02-27",
     "official_gazette_issue": 764,
     "effective_from": "2026-09-08"
   },
   "dld_initiatives_2026": {
-    "summary": "One-line status of DLD initiatives relevant to Dubai tenants and buyers, as of 2026-07-02.",
+    "summary": "Dated milestones and current guidance for Dubai tenants and buyers.",
     "first_time_home_buyer": "First-Time Home Buyer programme (launched July 2025) expanded to 22 participating developers as of June 2026.",
     "tokenization": "Real estate tokenization Phase 2 live since 2026-02-20, with a regulated (VARA-supervised) secondary market on PRYPCO Mint.",
-    "smart_rental_index": "Smart Rental Index benchmarks refreshed for 2026; building star ratings and the 90-day notice rule continue to apply.",
+    "smart_rental_index": "For 2026 renewals use DLD's address-specific Rental Index. The Smart Residential Rent Index accounts for the building classification and services.",
     "source_urls": [
       "https://mediaoffice.ae/en/news/2026/june/08-06/dubai-first-time-home-buyer-program",
       "https://dubailand.gov.ae/en/eservices/first-time-home-buyer-overview/",
       "https://dubailand.gov.ae/en/eservices/real-estate-tokenization/",
-      "https://dubailand.gov.ae/en/eservices/rental-index/rental-index/"
+      "https://dubailand.gov.ae/en/eservices/rental-index-overview/rental-index/",
+      "https://www.mediaoffice.ae/en/news/2026/february/09-02/dubai-land-department-launches",
+      "https://dubailand.gov.ae/en/frequently-asked-questions"
     ]
   },
-  "previous_knowledge_date": "2026-10-20",
-  "last_refresh_scope": "Targeted refresh of 2026-11-26: news since 2026-10-20 only. Added the enhanced Ejari service in the DubaiNow app, launched by DLD on 2 November 2026 (register, renew and cancel tenancy contracts through UAE PASS and pay the DEWA security deposit in one journey), from the DLD release; DubaiNow added to the Ejari channels, with no fee published for that channel. Replaced the dead DLD FlexiRent page link (HTTP 404 on 2026-11-26, no replacement page found) with the DLD launch release of 23 June 2026; the programme terms read from the removed page could not be rechecked. Checked with no change: Ejari fees on the DLD service page (AED 177.75 via Dubai REST or the DLD website, AED 220 at trustee centres, 25-minute centre target); no new Smart Rental Index update, RERA rent-increase rule, Ejari fee change, Rental Disputes Centre change or new Dubai tenancy law found since 20 October; still no official 'Rent Now, Pay Later' launch; no further shared-housing Law 4 of 2026 implementing rules or permit fees found. All pack URLs were link-checked: every other link responds (the Ejari and rental index service URLs redirect to renamed DLD pages that load). Not re-verified: RERA rent-increase bands, RDC fees, Flexi Rent partner terms and the press-reported shared-housing rental index. Not a full re-verification of every field in this pack; full_review_date is preserved."
+  "previous_knowledge_date": "2026-11-26",
+  "last_refresh_scope": "Full review on 2026-12-29. Checked DLD registration, payment and index guidance, RDC first-instance fees and procedures, shared housing rules, the December legislation announcement and Dubai Gazette issues through 807. Law 31 publication remains unconfirmed. Launch partner numbers are historical. Flexi Rent availability and discounts require confirmation from the property manager.",
+  "tenancy_amendment": {
+    "law": "Dubai Law No. 31 of 2026 amending Law No. 26 of 2007",
+    "announced": "2026-12-25",
+    "effective_from": null,
+    "commencement": "Takes effect on Official Gazette publication. Publication was not confirmed in the Dubai legislation portal through issue 807 on 29 December 2026. Verify commencement before relying on these changes.",
+    "registration": "The amendment requires registration of leases, annexes and changes with DLD and bars payment or compensation claims under unregistered contracts. The compliance period runs three months from commencement. DLD's Director General can extend it by three months.",
+    "eviction": "The amendment calls for notice of the eviction reasons at least three months before eviction unless the parties agree otherwise. Verify the applicable grounds, service method and interaction with existing 12-month notice provisions with the RDC before acting. An urgent judge may order eviction without prior landlord notice on petition for imminent danger to life or property.",
+    "renewal": "Eviction and amending rent at renewal are separate procedures. The announcement specifies no change to Decree 43 rent bands or the 90-day renewal notice rule.",
+    "authority": "The amendment assigns implementation of the tenancy law to DLD in place of RERA.",
+    "source_urls": [
+      "https://www.wam.ae/en/article/c3xhb3c-mohammed-bin-rashid-issues-two-laws-rental",
+      "https://dlp.dubai.gov.ae/en/Pages/OfficialGazette.aspx",
+      "https://dlp.dubai.gov.ae/Official%20Gazette/OG%20807.pdf",
+      "https://jamesberrylaw.com/news-details/dubai-tenancy-law-no-31-meaning-for-landlords-and-tenants"
+    ]
+  }
 }

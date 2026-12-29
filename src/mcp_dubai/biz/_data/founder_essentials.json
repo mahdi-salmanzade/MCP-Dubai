@@ -1,15 +1,15 @@
 {
   "domain": "founder_essentials",
-  "knowledge_date": "2026-10-13",
-  "full_review_date": "2026-10-13",
+  "knowledge_date": "2026-12-29",
+  "full_review_date": "2026-12-29",
   "volatility": "medium",
   "verify_at": "https://www.mofa.gov.ae/en/services/attestation",
   "source_brief_section": "6.10b",
-  "disclaimer": "Document attestation, PRO, translation, and Chamber fees vary by document and route. Verify the current service quote. The UAE is not listed in the HCCH Apostille Convention status table checked on 13 October 2026; foreign-document requirements must be confirmed with the relevant UAE mission and receiving authority.",
+  "disclaimer": "Document attestation, PRO, translation, and Chamber fees vary by document and route. Verify the current service quote. The UAE is not listed in the HCCH Apostille Convention status table checked on 29 December 2026; foreign-document requirements must be confirmed with the relevant UAE mission and receiving authority.",
   "currency": "AED",
   "attestation": {
     "uae_apostille_member": false,
-    "apostille_correction_note": "The UAE is absent from the official HCCH Apostille Convention status table checked on 13 October 2026. An apostille alone must not be assumed to replace applicable UAE attestation requirements.",
+    "apostille_correction_note": "The UAE is absent from the official HCCH Apostille Convention status table checked on 29 December 2026. An apostille alone must not be assumed to replace applicable UAE attestation requirements.",
     "legalization_chain": [
       {
         "step": 1,
@@ -25,7 +25,7 @@
       },
       {
         "step": 4,
-        "name": "UAE MOFAIC in Dubai or Abu Dhabi"
+        "name": "UAE Ministry of Foreign Affairs (MoFA) attestation, if still required after the mission step"
       },
       {
         "step": 5,
@@ -35,7 +35,7 @@
     "fees": {
       "personal_document_aed": 150,
       "commercial_document_aed": 2000,
-      "scope_note": "MoFA FAQ, checked 13 October 2026: AED 150 service fee for personal status documents and AED 2,000 for commercial documents. Commercial contracts may count as multiple documents, commercial invoices and certificates of origin go through eDAS, and courier or mission charges are extra. The application shows the total before payment."
+      "scope_note": "MoFA lists AED 150 for personal documents and AED 2,000 for commercial documents. Personal powers of attorney fall in the former group, general and commercial powers in the latter. Check the classification and total at application. A contract can count as several documents. Courier and mission charges can be additional. Use eDAS for commercial invoices and certificates of origin."
     },
     "documents_typically_attested": [
       "Degree certificate",
@@ -51,7 +51,7 @@
       "https://www.mofa.gov.ae/en/services/attestation"
     ],
     "source_urls": [
-      "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+      "https://www.hcch.net/en/instruments/status-table?cid=41",
       "https://www.mofa.gov.ae/en/services/attestation",
       "https://www.mofa.gov.ae/en/faqs"
     ],
@@ -61,18 +61,18 @@
       "route_selection": "The MoFA application selects digital or approved-courier processing based on issuing authority and document type.",
       "input_note": "Use the original verifiable digital PDF; a scan or photograph is not an original digital document.",
       "foreign_documents": "Use the UAE Missions Abroad service and check the mission website for electronic availability or in-person requirements.",
-      "verified_as_of": "2026-10-13",
+      "verified_as_of": "2026-12-29",
       "source_urls": [
         "https://www.mofa.gov.ae/en/services/attestation"
       ],
-      "processing_time": "Digital route up to 2 hours during official working hours; courier route 1 to 3 business days inside the UAE."
+      "processing_time": "Within 2 hours during official working hours for eligible UAE digital documents. Courier processing takes 3 to 5 business days inside the UAE."
     },
-    "timeline_note": "The 1 to 4 week range is an end-to-end estimate for a foreign-document chain. MoFA's in-UAE step itself is faster: digital attestation up to 2 hours in official working hours, courier attestation 1 to 3 business days inside the UAE, and up to 7 business days outside the UAE."
+    "timeline_note": "The 1 to 4 weeks is an illustrative budget for the entire foreign-document process. MoFA lists 3 to 7 business days for courier service outside the UAE, with up to about 15 business days in Egypt, Ethiopia and Nepal. Confirm local steps with the UAE mission."
   },
   "pro_services": {
     "what_a_pro_does": [
       "License renewals",
-      "Visa processing (entry permit, status change, stamping)",
+      "Visa processing, including entry permits, status changes and residence issuance",
       "Tas'heel work permits",
       "Immigration paperwork",
       "Emirates ID applications",
@@ -81,15 +81,32 @@
       "Court translation pickups",
       "Tenancy contract registration"
     ],
-    "when_you_need_one": "Mainland licenses with 3+ visas typically have an in-house PRO. Smaller setups outsource to PRO firms.",
-    "per_transaction_aed_min": 200,
-    "per_transaction_aed_max": 4000,
-    "monthly_retainer_aed_min": 1500,
-    "monthly_retainer_aed_max": 8000,
-    "pricing_basis": "Private-provider market estimate only. The ranges are not a government tariff, exclude government and third-party transaction fees, and vary by scope and provider. Obtain an itemised quote before budgeting.",
+    "when_you_need_one": "Compare in-house and outsourced options using the number and complexity of expected transactions.",
+    "pricing_basis": "Private-provider market estimate using two published price cards for small employers. Totals compare each provider separately. Retainers assume monthly billing for 12 months for up to five staff. Annual visa count does not establish headcount. Extra transactions, government fees and third-party charges are excluded. Confirm scope, availability and VAT with each provider.",
     "pro_vs_setup_consultant_vs_csp": "PRO handles operational paperwork after incorporation. Setup consultant handles incorporation itself. Corporate services provider does both plus accounting and compliance.",
     "source_urls": [
-      "https://eservices.mohre.gov.ae/TasheelWeb/"
+      "https://www.mohre.gov.ae/en/services/work-permit-quotas-for-establishments-2022",
+      "https://mirdxbpro.com/fees/",
+      "https://servia.ae/services/pro-services"
+    ],
+    "pricing_as_of": "2026-12-29",
+    "provider_examples": [
+      {
+        "provider": "MIRDXB",
+        "employment_visa_aed": 750,
+        "trade_licence_renewal_aed": 750,
+        "monthly_retainer_aed": 799,
+        "scope": "Starter plan for up to five staff and six monthly transactions. A new visa counts as two transactions. Check whether licence renewal costs extra. The per-transaction renewal price is for DET mainland licences.",
+        "url": "https://mirdxbpro.com/fees/"
+      },
+      {
+        "provider": "Servia",
+        "employment_visa_aed": 1499,
+        "trade_licence_renewal_aed": 699,
+        "monthly_retainer_aed": 999,
+        "scope": "Starting prices for a new employment visa, licence renewal or monthly support for up to five staff. Confirm what is covered.",
+        "url": "https://servia.ae/services/pro-services"
+      }
     ]
   },
   "legal_translation": {
@@ -99,18 +116,23 @@
       "Foreign-language records used in a regulated transaction when the receiving authority specifies legal translation"
     ],
     "approved_translators_only": true,
-    "approved_translators_scope": "Where legal translation is required, use a legal translator registered with the Ministry of Justice and confirm the receiving authority's current document rules.",
+    "approved_translators_scope": "For certified translations, confirm what the receiving authority requires and check the translator’s MOJ registration. A judicial authority may use an unregistered translator under the oath exception in Article 2 of the translation law.",
     "registry": "Ministry of Justice registered legal translators",
     "registry_url": "https://www.moj.gov.ae/en/translators.aspx",
     "price_per_page_aed_min": 50,
     "price_per_page_aed_max": 150,
-    "same_day_uplift_pct_min": 25,
-    "same_day_uplift_pct_max": 50,
-    "pricing_basis": "Private-provider market estimate only. MOJ does not publish the AED 50 to 150 per-page range or the urgency uplift as an official tariff. Obtain a quote and confirm whether the receiving authority requires legal translation.",
+    "same_day_uplift_pct_min": 40,
+    "same_day_uplift_pct_max": 100,
+    "pricing_basis": "Illustrative planning scenarios. MOJ does not publish this tariff. Aburuf quotes starting prices of AED 50 per 200 words for Arabic and English and AED 150 for other languages. Same-day estimates model a 40% to 100% uplift on those starting prices using separate provider examples. Hadayiq advertises AED 35 instead of AED 25 plus VAT for up to 20 pages. Al Hikma describes double rates only for simple documents of 1 to 3 pages. These scenarios do not guarantee rates or availability. Confirm word count, language, VAT and urgency with the translator.",
     "source_urls": [
-      "https://www.moj.gov.ae/en/translators.aspx"
+      "https://www.moj.gov.ae/en/translators.aspx",
+      "https://uaelegislation.gov.ae/en/legislations/1568/download",
+      "https://www.aburuf.ae/pricing/",
+      "https://hadayiq.ae/fast-legal-translation-dubai",
+      "https://alhikmatranslations.com/arabic-legal-translator-deira-dubai/"
     ],
-    "registry_note": "The MOJ translators page is a section landing page linking to the legal-translator registration service; it is not a public searchable directory. Ask the translator for their MOJ registration."
+    "registry_note": "The MOJ translators page is a section landing page. Ask a provider for proof of current MOJ registration.",
+    "pricing_as_of": "2026-12-29"
   },
   "chamber_of_commerce": {
     "name": "Dubai Chamber of Commerce",
@@ -119,7 +141,7 @@
     "free_zone_membership": "A free zone or special development zone establishment is not required to join and may join after approval of its supervising authority.",
     "annual_fee_aed_min": 50,
     "annual_fee_aed_max": 2200,
-    "fee_schedule_as_of": "2026-10-13",
+    "fee_schedule_as_of": "2026-12-29",
     "annual_fee_categories": {
       "national_establishments_specific_activity_aed": 700,
       "general_trading_aed": {
@@ -149,7 +171,12 @@
     "certificate_of_origin": {
       "fee_aed": 100,
       "turnaround": "application reviewed within 2 hours if all requirements are met",
-      "purpose": "Certifies the origin of goods for export or re-export"
+      "purpose": "Certifies the origin of goods for export or re-export",
+      "eligibility": "Dubai Chamber of Commerce members",
+      "commercial_invoice_included_pages": 5,
+      "commercial_invoice_extra_page_aed": 5,
+      "packing_list_per_page_aed": 5,
+      "fee_note": "Add AED 5 for each commercial invoice page after the fifth and AED 5 for every packing list page."
     },
     "three_chambers_post_2021": [
       "Dubai Chamber of Commerce",
@@ -166,7 +193,7 @@
     ]
   },
   "timelines": {
-    "trade_name_reservation": "Online via the Invest in Dubai portal; often same day, but timing is not published as an official service level",
+    "trade_name_reservation": "Use the Invest in Dubai portal for a mainland business. No completion time is guaranteed here.",
     "det_initial_approval_days_min": 1,
     "det_initial_approval_days_max": 3,
     "mainland_setup_weeks_min": 2,
@@ -181,11 +208,12 @@
     "spouse_family_visa_weeks_max": 4,
     "mofa_attestation_weeks_min": 1,
     "mofa_attestation_weeks_max": 4,
-    "basis": "Market estimates for planning, not official service levels. Official single-step durations are shorter: ICP lists 2 days for residence permit issuance and 5 days for a new Emirates ID card; MoFA lists up to 2 hours (digital) or 1 to 3 business days (courier) for in-UAE attestation. Trade name and DET initial approval timing on the Invest in Dubai portal could not be confirmed from a primary source.",
+    "basis": "The ranges are unverified planning estimates for multi-step processes. Individual federal service times are shorter. ICP lists 2 days for residence issuance and 5 days for a new identity card. Dubai immigration routes can differ. MoFA lists up to 2 hours during working hours for eligible digital documents and 3 to 5 business days for local courier attestation.",
     "source_urls": [
       "https://icp.gov.ae/en/services-details/?serviceid=64afe3c1035448005bd52e64",
       "https://icp.gov.ae/en/services-details/?serviceid=64afe3c1035448005bd52e5a",
-      "https://www.mofa.gov.ae/en/services/attestation"
+      "https://www.mofa.gov.ae/en/services/attestation",
+      "https://www.investindubai.gov.ae/business-setup/business-set-up-steps"
     ]
   },
   "common_mistakes": [
@@ -193,7 +221,10 @@
       "id": "wrong_activity_code",
       "title": "Choosing the wrong activity code",
       "impact": "Limits banking, invoicing, and hiring downstream. Adding or removing activities later requires a licence amendment and any activity-specific approvals.",
-      "fix": "Look up DET activity list on app.invest.dubai.ae before applying. If unsure, choose a broader activity that covers your intended business."
+      "fix": "Select the primary and secondary activities you intend to carry out. Confirm each activity and any required approvals with the licensing authority.",
+      "source_urls": [
+        "https://www.investindubai.gov.ae/business-setup/business-set-up-steps"
+      ]
     },
     {
       "id": "cheapest_fz_no_bank_check",
@@ -204,7 +235,7 @@
     {
       "id": "free_zone_mainland_invoice",
       "title": "Assuming a free zone licence automatically covers onshore activity",
-      "impact": "Invoicing a mainland customer is not by itself the legal test. A Dubai free zone establishment that conducts activity outside its free zone must use the applicable DET licence or permit route, and eligibility depends on the activity and required authority approvals.",
+      "impact": "Check where the business actually operates. Covered Dubai free zone establishments conducting activities elsewhere in Dubai need the relevant DET authorisation and separate financial records for those activities. Resolution 11 of 2025 excludes financial establishments licensed to operate in DIFC.",
       "fix": "Compare a mainland DET licence with the branch-licence or temporary-permit route under Dubai Executive Council Resolution 11 of 2025. DET's Free Zone Mainland Operating Permit, launched 8 October 2025, costs AED 5,000 for six months (renewable), is applied for on the Invest in Dubai platform, and initially covers non-regulated activities. Confirm the activity on DET's current eligibility list before trading onshore.",
       "source_urls": [
         "https://dlp.dubai.gov.ae/Legislation%20Reference/2025/Executive%20Council%20Resolution%20No.%20(11)%20of%202025%20Regulating%20the%20Conduct%20of%20Free%20Zone%20Establishments%E2%80%99%20Activities.html",
@@ -213,27 +244,37 @@
     },
     {
       "id": "underbudget_pro_translation",
-      "title": "Underestimating the AED 5,000 to 15,000 in PRO and translation fees",
-      "impact": "These costs are not in the headline license price and often surprise first-time founders.",
-      "fix": "Budget AED 5,000 to 15,000 on top of the license cost for PRO services, MOFA attestation, and legal translation."
+      "title": "Leaving document and service costs out of the budget",
+      "impact": "The headline licence price may exclude third-party services, attestation and courier fees.",
+      "fix": "Get itemised quotes for PRO services and legal translation. Check MoFA fees per document and classification before budgeting.",
+      "source_urls": [
+        "https://www.mofa.gov.ae/en/services/attestation",
+        "https://www.mofa.gov.ae/en/faqs"
+      ]
     },
     {
       "id": "bank_delay_unbudgeted",
-      "title": "Not budgeting for the 1 to 16 week bank account delay",
-      "impact": "Founders cannot operate, pay employees, or process payments without a bank account.",
-      "fix": "Apply to 2 or 3 banks in parallel. Consider Wio for fast onboarding while traditional banks process."
+      "title": "Ignoring bank onboarding delays",
+      "impact": "Approval times vary with documentation and due diligence. Delays can affect payroll and collections.",
+      "fix": "Prepare the ownership and source-of-funds documents early. Confirm onboarding requirements with the chosen bank and allow for further questions."
     },
     {
       "id": "no_ejari_before_visa",
-      "title": "Not getting Ejari before applying for visa quota",
-      "impact": "Mainland visa quota is tied to registered premises, and Ejari is the usual proof of premises for the establishment card and quota. Delays the entire visa pipeline.",
-      "fix": "Sign and register Ejari first, then start the visa application chain."
+      "title": "Assuming the same premises and quota rules apply to every employer",
+      "impact": "MoHRE distinguishes proactive quotas from electronic quota applications. Evidence of workload, a trade licence and a Taqyeem report may be needed for electronic quotas.",
+      "fix": "Check which quota route applies and whether your licensing authority requires Ejari. MoHRE can issue proactive quotas without a separate application or documents.",
+      "source_urls": [
+        "https://www.mohre.gov.ae/en/services/work-permit-quotas-for-establishments-2022"
+      ]
     },
     {
       "id": "high_risk_industry",
-      "title": "Choosing a high-risk industry without preparation",
-      "impact": "Crypto, forex, jewelry, used cars, money service businesses face heavy KYC and frequent rejection.",
-      "fix": "Prepare extensive source-of-funds documentation, choose a free zone aligned with your industry, and consider VARA licensing for crypto."
+      "title": "Starting regulated activity before checking licensing requirements",
+      "impact": "A trade licence alone may not authorise a regulated service. A bank can request evidence of regulatory approval.",
+      "fix": "Confirm the regulator and licensing route for your activity. For virtual asset services in or from Dubai outside DIFC, check VARA requirements before operating.",
+      "source_urls": [
+        "https://www.vara.ae/en/licenses-and-register/licence-applications/"
+      ]
     },
     {
       "id": "license_lapse",
@@ -244,8 +285,8 @@
     {
       "id": "no_uae_pass",
       "title": "Trying to operate without UAE Pass",
-      "impact": "UAE Pass is required for almost every government e-service. Operating without it forces you to use slow physical channels.",
-      "fix": "Register for UAE Pass on day one and upgrade to a verified account, through in-app face verification with your Emirates ID or at a UAE Pass kiosk.",
+      "impact": "Some digital government services require UAE Pass. Delays in verification can hold up applications.",
+      "fix": "Register in advance and follow the identity verification steps in the UAE Pass app, including facial verification where available.",
       "source_urls": [
         "https://u.ae/en/about-the-uae/digital-uae/digital-transformation/platforms-and-apps/the-uae-pass-app"
       ]
@@ -253,10 +294,14 @@
     {
       "id": "wrong_chamber",
       "title": "Mixing up the three Dubai Chambers",
-      "impact": "Joining the wrong chamber wastes the membership fee and provides irrelevant services.",
-      "fix": "Mainland commercial licence holders join Dubai Chamber of Commerce by default. International trade focus engages Dubai International Chamber. Tech and digital startups engage DCDE mainly through programmes such as Business in Dubai; no separate DCDE membership tier was found on 13 October 2026."
+      "impact": "A separate programme application may be needed even if you hold a Chamber of Commerce membership.",
+      "fix": "Check Dubai Chambers membership rules and exemptions. Contact Dubai International Chamber for global expansion and Dubai Chamber of Digital Economy for digital programmes. No separate DCDE membership tier was identified.",
+      "source_urls": [
+        "https://www.dubaichambers.com/en/membership-renewal",
+        "https://www.dubaichamberdigital.com/en/"
+      ]
     }
   ],
-  "previous_knowledge_date": "2026-09-05",
-  "last_refresh_scope": "Full review of 2026-10-13: verified UAE absence from the HCCH Apostille table, MoFA attestation routes, AED 150/2,000 fees (MoFA FAQ) and processing times, Dubai Chambers renewal schedule, AED 100 certificate of origin, Law 1 of 2022 membership rules, Resolution 11 of 2025, and the MOHRE Tasheel portal. Changed: added the AED 5,000 Free Zone Mainland Operating Permit, attestation and ICP processing times, a timelines basis note, UAE Pass verification route; removed the dead mofaic.gov.ae portal and a 404 MOJ registration URL; softened activity-amendment, Ejari and DCDE wording. Unverified: PRO, translation and bank-delay ranges (market estimates), mainland and free zone setup weeks, DET trade name and initial approval timing (invest.dubai.ae blocks automated access), and the DCDE membership model."
+  "previous_knowledge_date": "2026-10-13",
+  "last_refresh_scope": "Full review on 2026-12-29. Reviewed each section against the HCCH status table, MoFA and ICP service pages, Dubai Chambers and Dubai legislation, MoHRE, MOJ, VARA and UAE Pass guidance. Updated courier times, powers of attorney, certificate charges and quota guidance. Provider rates are dated examples. End-to-end timelines and combined translation scenarios are estimates. No country-specific mission checks are implied."
 }

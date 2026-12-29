@@ -2,7 +2,7 @@
 
 The base URL lives in the shared constants module because the Dubai Pulse
 to data.dubai migration is tracked project-wide. Endpoints verified
-2026-12-12:
+2026-12-29:
 
     GET {base}/datasets/?search=<q>&page=<n>&pageSize=<n>
     GET {base}/themes/
@@ -24,8 +24,8 @@ THEMES_ENDPOINT: Final[str] = f"{DATA_DUBAI_CATALOG_BASE}/themes/"
 ISSUING_ENTITIES_ENDPOINT: Final[str] = f"{DATA_DUBAI_CATALOG_BASE}/issuingentities/"
 
 # Snapshot only. Tool responses report actual upstream totals.
-CATALOG_VERIFIED_DATE: Final[str] = "2026-12-12"
-DATASET_COUNT: Final[int] = 646
+CATALOG_VERIFIED_DATE: Final[str] = "2026-12-29"
+DATASET_COUNT: Final[int] = 647
 THEME_COUNT: Final[int] = 11
 ISSUING_ENTITY_COUNT: Final[int] = 75
 

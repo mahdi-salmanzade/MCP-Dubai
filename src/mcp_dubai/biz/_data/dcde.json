@@ -1,7 +1,7 @@
 {
   "domain": "dcde",
-  "knowledge_date": "2026-12-12",
-  "full_review_date": "2026-10-13",
+  "knowledge_date": "2026-12-29",
+  "full_review_date": "2026-12-29",
   "volatility": "medium",
   "verify_at": "https://www.dubaichamberdigital.com",
   "source_brief_section": "6.9",
@@ -12,30 +12,32 @@
     "parent": "Dubai Chambers (one of three: Commerce, International, Digital)",
     "established": "2021 (post-restructuring)",
     "chairman": "H.E. Omar Sultan Al Olama",
-    "executive_vp": "Saeed Al Gergawi",
     "url": "https://www.dubaichamberdigital.com",
     "contact": {
-      "email": "DubaiDigital@dubaichamber.com",
       "whatsapp": "+971 800 242 6237",
       "toll_free": "800 242 6237 (800 CHAMBER)",
-      "international": "+971 4 228 0000"
+      "international": "+971 4 228 0000",
+      "enquiry_url": "https://www.dubaichamberdigital.com/en/"
     },
-    "leadership_note": "Dubai Media Office (7 October 2026) and DCDE (20 September 2026) releases title Omar Sultan Al Olama as Chairman and Saeed Al Gergawi as Vice President of the Dubai Chamber of Digital Economy.",
-    "contact_note": "Phone numbers rechecked on dubaichamberdigital.com on 2026-10-13; the email address is obfuscated on the site and was not re-verified.",
+    "leadership_note": "DCDE identified Omar Sultan Al Olama as chairman on 14 December 2026 and Saeed Al Gergawi as vice president on 22 December.",
+    "contact_note": "Phone numbers checked on 29 December 2026. Use the official enquiry link for email.",
     "source_urls": [
       "https://www.dubaichamberdigital.com/en/",
-      "https://mediaoffice.ae/en/news/2026/october/07-10/hamdan-bin-mohammed-launches-create-ai-agents-championship"
-    ]
+      "https://mediaoffice.ae/en/news/2026/october/07-10/hamdan-bin-mohammed-launches-create-ai-agents-championship",
+      "https://www.dubaichamberdigital.com/en/e/dcde_news_detailed_page/29577/7162934",
+      "https://www.dubaichamberdigital.com/en/e/dcde_news_detailed_page/29577/7205735"
+    ],
+    "vice_president": "Saeed Al Gergawi"
   },
   "membership": {
     "standalone_membership": false,
-    "summary": "DCDE has no standalone membership scheme (rechecked October 2026). Founders engage via specific programmes (Dubai Founders HQ, Antler residency, FRWRDx, Create AI Agents, Business Matching).",
+    "summary": "No separate DCDE membership scheme was identified on the chamber website. Founders can engage through programmes such as Business Matching, FRWRDx and Dubai Founders HQ.",
     "dubai_chamber_of_commerce_separate": {
       "mandatory_for": "DET licensees conducting listed commercial, industrial, agricultural, professional, or service activities, subject to statutory exemptions",
       "free_zone_membership": "A free zone establishment may join after approval of its supervising free zone authority.",
       "annual_fee_aed_min": 50,
       "annual_fee_aed_max": 2200,
-      "fee_note": "The official schedule varies by legal form, owner nationality, and activity; AED 50 (simple handicrafts) and AED 2,200 (e.g. free zone companies, banks, branches of foreign companies) are category endpoints, not universal fees. The renewal page header summarises fees as AED 300 to AED 2,200 while its detailed schedule still lists AED 50; members of the Mohammed Bin Rashid Establishment for SME Development get a 5-year exemption (rechecked 2026-10-13).",
+      "fee_note": "The official schedule varies by legal form, owner nationality, and activity; AED 50 (simple handicrafts) and AED 2,200 (e.g. free zone companies, banks, branches of foreign companies) are category endpoints, not universal fees. The renewal page header summarises fees as AED 300 to AED 2,200 while its detailed schedule still lists AED 50; members of the Mohammed Bin Rashid Establishment for SME Development get a 5-year exemption (rechecked 2026-12-29).",
       "url": "https://www.dubaichambers.com/en/membership-renewal",
       "source_urls": [
         "https://www.dubaichambers.com/en/membership-renewal",
@@ -51,15 +53,16 @@
       "operator": "DCDE + DET joint",
       "launched": "October 2025",
       "type": "phygital_platform",
-      "description": "Phygital (physical + digital) platform connecting Dubai founders to ecosystem resources, mentorship, and government services. Campus at the 25hours Hotel, One Central, Dubai World Trade Centre.",
+      "description": "Dubai Founders HQ connects founders to investors, mentors, corporate partners and public services. The Campus offers workspaces and meeting rooms on the mezzanine of 25hours Hotel.",
       "url": "https://dubaifoundershq.com/en",
       "source_urls": [
         "https://www.mediaoffice.ae/en/news/2025/october/06-10/hamdan-bin-mohammed-launches-dubai-founders-hq",
-        "https://dubaifoundershq.com/en"
+        "https://dubaifoundershq.com/en",
+        "https://www.dubaifoundershq.com/en/the-campus",
+        "https://www.antler.co/press-releases/dubai-founders-hq-and-antler-launch-entrepreneur-academy-to-help-aspiring-entrepreneurs-turn-ideas-into-businesses/"
       ],
       "launched_on": "2025-10-06",
-      "url_note": "dubaifoundershq.com returned HTTP 403 to automated checks on 2026-10-13 (bot blocking, not confirmed dead); launch facts verified from Dubai Media Office.",
-      "verified_as_of": "2026-10-13"
+      "verified_as_of": "2026-12-29"
     },
     {
       "id": "antler_residency",
@@ -67,15 +70,17 @@
       "operator": "DET + DCDE (through Dubai Founders HQ) + Antler",
       "type": "founder_residency",
       "target": "600+ founders",
-      "applications_open": "February 2026",
-      "description": "Multi-year partnership delivering Antler's Residency Program from Dubai Founders HQ, plus Antler's Academy, for early-stage founders. Dubai Media Office says more than 600 founders are expected to be upskilled. Current cohort dates were not published.",
+      "description": "The multi-year partnership aims to train more than 600 founders. Entrepreneur Academy graduates who continue building their ventures can fast-track their residency applications. Antler MENAP lists Dubai in spring and Riyadh in autumn. No exact next Dubai cohort date was verified.",
       "url": "https://www.antler.co",
       "announced_on": "2026-02-10",
-      "apply_url": "https://www.antler.co/apply",
+      "apply_url": "https://www.antler.co/pitch",
       "source_urls": [
-        "https://www.mediaoffice.ae/en/news/2026/february/10-02/dubai-founders-hq-partners-with-antler-to-launch-flagship-programmes"
+        "https://www.mediaoffice.ae/en/news/2026/february/10-02/dubai-founders-hq-partners-with-antler-to-launch-flagship-programmes",
+        "https://www.antler.co/press-releases/dubai-founders-hq-and-antler-launch-entrepreneur-academy-to-help-aspiring-entrepreneurs-turn-ideas-into-businesses/",
+        "https://www.antler.co/cohort-start-dates",
+        "https://menap.antler.co/"
       ],
-      "verified_as_of": "2026-10-13"
+      "verified_as_of": "2026-12-29"
     },
     {
       "id": "frwrdx",
@@ -88,9 +93,9 @@
       "source_urls": [
         "https://www.dubaichamberdigital.com/en/frwrdx"
       ],
-      "current_status": "Register-interest form available. The published cohort schedule remains 15 September to 21 December 2025 (page last updated 13 October 2025); no new dated cohort was verified (rechecked 13 October 2026).",
+      "current_status": "Register-interest form available. The dates shown are 15 September to 21 December 2025. No new cohort date was verified.",
       "cost_note": "Dubai Chambers describes sponsoring committed participants; confirm the offered seat and current terms.",
-      "verified_as_of": "2026-10-13"
+      "verified_as_of": "2026-12-29"
     },
     {
       "id": "unicorn_30",
@@ -102,7 +107,7 @@
       "source_urls": [
         "https://www.mediaoffice.ae/en/news/2025/october/19-10/hamdan-bin-mohammed"
       ],
-      "verified_as_of": "2026-10-13"
+      "verified_as_of": "2026-12-29"
     },
     {
       "id": "create_apps_championship",
@@ -147,7 +152,6 @@
         "Most Impactful App",
         "Longevity App"
       ],
-      "winner_prize_usd_per_category": 150000,
       "key_dates": {
         "registration_closed": "2025-12-28",
         "semi_finals": "2026-04-13",
@@ -170,10 +174,18 @@
       "source_urls": [
         "https://mediaoffice.ae/en/news/2026/october/07-10/hamdan-bin-mohammed-launches-create-ai-agents-championship",
         "https://createapps.ae/en/create-apps-championship",
-        "https://www.mediaoffice.ae/en/news/2025/april/16-04/hamdan-bin-mohammed-honours-winners-of-the-create-apps-championship"
+        "https://www.mediaoffice.ae/en/news/2025/april/16-04/hamdan-bin-mohammed-honours-winners-of-the-create-apps-championship",
+        "https://www.wam.ae/en/article/c2mg2qf-hamdan-bin-mohammed-launches-create-agents",
+        "https://www.dubaichamberdigital.com/en/e/dcde_news_detailed_page/29577/6375737"
       ],
       "prize_note": "The official page states a pool of over USD 720,000. USD 150,000 per category winner is confirmed for the 2025 (second) edition by Dubai Media Office; the official Cycle 3 page does not restate the per-category amount.",
-      "verified_as_of": "2026-10-13"
+      "verified_as_of": "2026-12-29",
+      "previous_cycle_2025": {
+        "winner_prize_usd_per_category": 150000,
+        "source_urls": [
+          "https://www.wam.ae/en/article/bj7h6is-hamdan-bin-mohammed-honours-winners-%E2%80%98create-apps"
+        ]
+      }
     },
     {
       "id": "create_ai_agents_championship",
@@ -192,17 +204,17 @@
       "prize_per_category_usd": 150000,
       "ai_agent_of_the_year_aed": 1000000,
       "prize_pool_note": "The DCDE FAQ lists USD 750,000 in grants, with USD 150,000 for each of four winners and extra funding for the AI Agent of the Year. The launch announcement gave AED 550,000 per winner and AED 1 million for the overall winner. The sources do not clarify whether that AED 1 million includes the category grant. Do not add the USD and AED amounts.",
-      "eligibility_summary": "Free entry worldwide for individuals or teams of up to six. No minimum age or technical background is required. Each team member registers separately. Submit in English. Eligible entries include original ideas, prototypes and early MVPs. Existing businesses can propose a new agent or capability. The agent must not already be fully commercialised.",
-      "registration_status": "open",
+      "eligibility_summary": "Free entry worldwide for individuals or teams of up to six. No minimum age or technical background is required. Each team member registers separately. Submit in English. Eligible entries include original ideas, prototypes and early MVPs. Existing businesses can propose a new agent or capability. The agent must not already be fully commercialised. Protect personal and confidential data. Entrants pay their own development costs.",
+      "registration_status": "closed",
       "registration_opened": "2026-10-07",
-      "registration_close_note": "The DCDE timeline and general FAQ give January 2027, without an exact day. The team FAQ refers to November and December, and the 7 October launch announcement said December 2026. Register early and check the organiser page for the final deadline.",
+      "registration_close_note": "The organiser updated its timeline and registration FAQ on 28 December 2026. The deadline for new registrations was 28 December. The separate submission window is for registered entrants.",
       "indicative_timeline": {
-        "submission": "2027-01",
+        "submission": "2026-12-04 to 2027-01-04",
         "semi_final_pitch_day": "2027-03",
         "finalists_announced": "2027-03",
         "grand_final": "first week of May 2027",
-        "registration_close": "2027-01",
-        "semi_finalists_announced": "2027-01 (24 teams), per both the official timeline and FAQ",
+        "registration_close": "2026-12-28",
+        "semi_finalists_announced": "2027-01 (24 teams)",
         "tech_accelerator_starts": "2027-01"
       },
       "url": "https://www.dubaichamberdigital.com/en/create-ai-agents",
@@ -213,17 +225,21 @@
         "https://www.dubaichamberdigital.com/en/e/dcde_news_detailed_page/29577/6652658",
         "https://www.wam.ae/en/article/c2mg2qf-hamdan-bin-mohammed-launches-create-agents"
       ],
-      "verified_as_of": "2026-12-12",
+      "verified_as_of": "2026-12-29",
       "prize_pool_usd_total": 750000,
-      "registration_close_official_page": "2027-01",
-      "submission_status": "The organiser lists January 2027 for submitting an agent prototype, pitch deck and demo video. Registrants will be notified when submissions open. The FAQ allows multiple applications from one registration.",
+      "registration_close_official_page": "2026-12-28",
+      "submission_status": "The published timeline allows registered entrants to submit an AI agent prototype, pitch deck and demo video from 4 December 2026 through 4 January 2027. One FAQ answer on multiple entries still cites 28 December. Check the participant portal for the exact cutoff.",
       "participant_perks": {
         "lovable_platform_credits": "Under a DCDE MoU signed on 19 October 2026, Lovable will provide platform credits, funded by Dubai Chambers, to Create AI Agents Championship participants. Amounts and how to claim them were not published.",
         "source_urls": [
           "https://www.dubaichamberdigital.com/en/e/dcde_news_detailed_page/29577/6652658"
         ]
       },
-      "grand_final_requirement": "The 12 finalists must demonstrate a fully functional AI agent live on stage."
+      "grand_final_requirement": "The 12 finalists must demonstrate a fully functional AI agent live on stage.",
+      "submission_window": {
+        "start": "2026-12-04",
+        "end": "2027-01-04"
+      }
     },
     {
       "id": "agentic_ai_private_sector_programme",
@@ -253,9 +269,16 @@
         "https://www.dubaichamberdigital.com/en/e/dcde_news_detailed_page/29577/6820490",
         "https://www.dubaichamberdigital.com/en/e/dcde_news_detailed_page/29577/6652658",
         "https://mediaoffice.ae/en/news/2026/september/01-09/dubai-chambers-launches-agentic-ai-training-for-14000-member-companies",
-        "https://www.wam.ae/en/article/c210gjb-dubai-chambers-trains-over-14000-companies"
+        "https://www.wam.ae/en/article/c210gjb-dubai-chambers-trains-over-14000-companies",
+        "https://www.dubaichamberdigital.com/en/e/dcde_news_detailed_page/29577/7128278"
       ],
-      "verified_as_of": "2026-11-26"
+      "verified_as_of": "2026-12-29",
+      "partners_2026_12_11": [
+        {
+          "name": "Databricks",
+          "scope": "The agreement covers Academy training for executives, business users and technical specialists. The partners are exploring access to Genie, Lakebase and Agent Bricks for SMEs through Chamber AI Hub. Availability is unconfirmed."
+        }
+      ]
     },
     {
       "id": "chamber_ai_hub",
@@ -271,7 +294,7 @@
         "https://www.dubaichambers.com/en/w/dubai-chambers-launches-world-s-first-chamber-led-agentic-ai-marketplace-1",
         "https://www.dubaichambers.com/en/chamber-ai-hub"
       ],
-      "verified_as_of": "2026-11-26"
+      "verified_as_of": "2026-12-29"
     },
     {
       "id": "canva_partnership",
@@ -286,11 +309,12 @@
         "No more than 500 employees",
         "No current or previous paid Canva subscription"
       ],
-      "eligibility_note": "DCDE says companies holding Dubai-issued trade licences will become eligible soon; the offer is accessed through the Business in Dubai platform.",
+      "eligibility_note": "The September announcement said wider access for holders of Dubai trade licences was planned. Confirm current eligibility through the offer link on DCDE’s home page.",
       "source_urls": [
-        "https://www.dubaichamberdigital.com/en/e/dcde_news_detailed_page/29577/6062306"
+        "https://www.dubaichamberdigital.com/en/e/dcde_news_detailed_page/29577/6062306",
+        "https://www.dubaichamberdigital.com/en/"
       ],
-      "verified_as_of": "2026-10-13"
+      "verified_as_of": "2026-12-29"
     },
     {
       "id": "oraseya_sandbox_pitching",
@@ -315,7 +339,7 @@
       "source_urls": [
         "https://www.dubaichamberdigital.com/en/e/dcde_news_detailed_page/29577/6180217"
       ],
-      "verified_as_of": "2026-10-13"
+      "verified_as_of": "2026-12-29"
     },
     {
       "id": "business_matching",
@@ -327,12 +351,39 @@
       "source_urls": [
         "https://www.dubaichamberdigital.com/en/business-matching-"
       ],
-      "verified_as_of": "2026-10-13"
+      "verified_as_of": "2026-12-29"
+    },
+    {
+      "id": "datadog_startup_program",
+      "name": "Datadog Startup Program",
+      "operator": "DCDE and Datadog",
+      "type": "startup_software_support",
+      "announced_on": "2026-12-22",
+      "description": "Dubai Chambers facilitates enrolment. Eligible startups receive one year of Datadog Pro with credits for services including AI agent monitoring, logs and product analytics.",
+      "eligibility": [
+        "Early funding stage up to and including Series A",
+        "No prior use of Datadog solutions"
+      ],
+      "application_status": "Confirm eligibility and enrolment with Dubai Chambers. The announcement did not specify a deadline or credit value.",
+      "source_urls": [
+        "https://www.dubaichamberdigital.com/en/e/dcde_news_detailed_page/29577/7205735"
+      ],
+      "verified_as_of": "2026-12-29"
     }
   ],
   "knowledge_hub": {
     "url": "https://www.dubaichamberdigital.com/en/knowledge-hub/",
     "confirmed_pdfs": [
+      {
+        "title": "Dubai Startup Guide 2026",
+        "year": 2026,
+        "type": "PDF guide",
+        "launched": "2026-12-14",
+        "source_urls": [
+          "https://www.dubaichamberdigital.com/en/e/dcde_news_detailed_page/29577/7162934",
+          "https://www.dubaichamberdigital.com/documents/20119/953914/Dubai+Startup+Guide+2026+REFRESH.pdf/312d0c28-636f-6392-f144-7d6b7141cdbf?t=1797239487182"
+        ]
+      },
       {
         "title": "Dubai Startup Guide 2025",
         "type": "PDF guide",
@@ -350,17 +401,16 @@
       {
         "title": "The Entrepreneur's AI Playbook",
         "type": "PDF guide",
-        "pages_approx": 52,
         "launched": "July 2025",
         "source_urls": [
-          "https://mediaoffice.ae/en/news/2025/july/29-07/dubai-chamber-of-digital-economy-launches-the-entrepreneur-ai-playbook"
+          "https://mediaoffice.ae/en/news/2025/july/29-07/dubai-chamber-of-digital-economy-launches-the-entrepreneur-ai-playbook",
+          "https://createapps.ae/en/learning-lab"
         ]
       }
     ],
-    "claimed_total_reports": 25,
-    "verified_count": 4,
-    "url_pattern": "/documents/<groupId>/0/<name>.pdf/<UUID>",
-    "total_note": "The Knowledge Hub listing showed 'Showing 1 to 10 of 25' on 2026-10-13; four titles are tracked here. The AI Playbook launch (29 July 2025) is confirmed by Dubai Media Office; its 52-page length comes from a single secondary source and was not re-verified."
+    "claimed_total_reports": 26,
+    "verified_count": 5,
+    "total_note": "The Knowledge Hub listed 26 reports on 29 December 2026. Four of the five resources tracked here appear on the first page. The AI Playbook is available through the Create Apps Learning Lab."
   },
   "impact_2025": {
     "digital_startups_supported": 1690,
@@ -370,11 +420,22 @@
     "fintech_pct": 12,
     "events_count": 36,
     "international_roadshows": 17,
-    "source": "DCDE January 2026 press release (Dubai Media Office, 22 January 2026; figures rechecked 2026-10-13)",
+    "source": "Dubai Media Office, 22 January 2026. The figures cover 2025.",
     "source_urls": [
       "https://mediaoffice.ae/en/news/2026/january/22-01/dubai-chamber-of-digital-economy-digital-startups"
     ]
   },
-  "previous_knowledge_date": "2026-11-26",
-  "last_refresh_scope": "Targeted refresh of 2026-12-12 covering the Create AI Agents Championship. Rechecked team registration, January submission timing, grant wording and the live demonstration requirement against the organiser page. The exact closing date and grant total remain unresolved. Other programmes and membership fees retain their earlier review dates."
+  "previous_knowledge_date": "2026-12-12",
+  "last_refresh_scope": "Full review on 2026-12-29. Checked all programme records, leadership, contacts, membership rules, fee schedule, hub listing and impact summaries. Added the Datadog and Databricks agreements, Dubai Startup Guide 2026 and updated competition dates. Exact Antler and FRWRDx intakes, the additional AI grant and entry cutoff time remain unconfirmed.",
+  "impact_2026_q4": {
+    "reported_on": "2026-12-14",
+    "scope": "Cumulative figures in the Dubai Startup Guide 2026 for companies that reached unicorn status in Dubai. Values are last known valuations and approximate disclosed funding.",
+    "unicorns_to_date": 16,
+    "unicorns_since_d33": 6,
+    "combined_last_known_valuation_aed_billion": 244.4,
+    "disclosed_funding_aed_billion": 58.7,
+    "source_urls": [
+      "https://www.dubaichamberdigital.com/en/e/dcde_news_detailed_page/29577/7162934"
+    ]
+  }
 }

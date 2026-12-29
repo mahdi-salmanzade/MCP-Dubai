@@ -61,8 +61,7 @@ async def rta_salik_tariff() -> dict[str, object]:
     (AED 4 becomes AED 4.20, peak AED 6 becomes AED 6.30); the response
     includes the VAT-inclusive amounts.
 
-    Only the tariff is public. Account balances, trips, and violations
-    are NOT exposed via any public API.
+    Rows cover reporting months. This tool cannot retrieve account information.
     """
     return await tools.rta_salik_tariff()
 
@@ -73,9 +72,9 @@ async def rta_gtfs_static_url() -> dict[str, object]:
     Return download details for the RTA GTFS static feed.
 
     The recorded anonymous 7z archive failed its last download check.
-    Review availability and build date before using it. The separate
-    query API requires OAuth. The old Transitland mirror is outdated.
-    No GTFS-RT (real-time) feed exists for Dubai RTA.
+    Review availability and build date before using it. No GTFS query
+    endpoint was listed. The old Transitland mirror is outdated.
+    RTA uses GTFS-RT for Google Maps. Direct public feed access is unconfirmed.
     """
     return await tools.rta_gtfs_static_url()
 

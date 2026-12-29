@@ -8,6 +8,7 @@ no MCP concerns. Easy to unit test against respx mocks.
 
 from __future__ import annotations
 
+from calendar import monthrange
 from datetime import date
 from typing import Any, TypeVar
 
@@ -54,7 +55,7 @@ class AlAdhanClient:
 
     Args:
         method: Calculation method ID. Defaults to 8 (Gulf Region). 16 is
-            "Dubai (experimental)" and matches what Dubai mosques announce.
+            "Dubai (experimental)". Local announcements may differ.
         school: Asr school. 0 = Shafi (default for UAE), 1 = Hanafi.
     """
 
@@ -133,7 +134,15 @@ class AlAdhanClient:
             raise HttpClientError(
                 f"Invalid JSON shape from {constants.CALENDAR_BY_CITY}: data is not a list"
             )
-        return [_validate(CalendarDay, day, constants.CALENDAR_BY_CITY) for day in data]
+        days = [_validate(CalendarDay, day, constants.CALENDAR_BY_CITY) for day in data]
+        expected = [
+            f"{day:02d}-{month:02d}-{year:04d}" for day in range(1, monthrange(year, month)[1] + 1)
+        ]
+        if [d.date.gregorian.date for d in days] != expected:
+            raise HttpClientError(
+                f"Incomplete or mismatched Al-Adhan calendar for {year}-{month:02d}"
+            )
+        return days
 
     async def get_qibla(self, latitude: float, longitude: float) -> QiblaResponse:
         """Compass bearing from a lat/lon to Mecca."""
@@ -142,16 +151,22 @@ class AlAdhanClient:
             response = await client.get(url)
         return _validate(QiblaResponse, _response_data(response, url), url)
 
-    async def hijri_to_gregorian(self, hijri_ddmmyyyy: str) -> DateConversion:
-        """Convert a Hijri date string (DD-MM-YYYY) to a Gregorian date."""
-        url = f"{constants.HIJRI_TO_GREGORIAN}/{hijri_ddmmyyyy}"
+    async def _convert(self, endpoint: str, requested: str, *, from_hijri: bool) -> DateConversion:
+        url = f"{endpoint}/{requested}"
         async with HttpClient() as client:
-            response = await client.get(url)
-        return _validate(DateConversion, _response_data(response, url), url)
+            response = await client.get(url, params={"calendarMethod": "UAQ"})
+        result = _validate(DateConversion, _response_data(response, url), url)
+        source = result.hijri if from_hijri else result.gregorian
+        if source.date != requested:
+            raise HttpClientError(f"Al-Adhan returned a different source date than {requested}")
+        return result
+
+    async def hijri_to_gregorian(self, hijri_ddmmyyyy: str) -> DateConversion:
+        """Convert a Hijri date using the Umm al-Qura calendar."""
+        return await self._convert(constants.HIJRI_TO_GREGORIAN, hijri_ddmmyyyy, from_hijri=True)
 
     async def gregorian_to_hijri(self, gregorian_ddmmyyyy: str) -> DateConversion:
-        """Convert a Gregorian date string (DD-MM-YYYY) to a Hijri date."""
-        url = f"{constants.GREGORIAN_TO_HIJRI}/{gregorian_ddmmyyyy}"
-        async with HttpClient() as client:
-            response = await client.get(url)
-        return _validate(DateConversion, _response_data(response, url), url)
+        """Convert a Gregorian date using the Umm al-Qura calendar."""
+        return await self._convert(
+            constants.GREGORIAN_TO_HIJRI, gregorian_ddmmyyyy, from_hijri=False
+        )

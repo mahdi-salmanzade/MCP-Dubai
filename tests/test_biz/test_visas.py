@@ -25,6 +25,47 @@ class TestListVisaTypes:
 
 class TestVisaDetails:
     @pytest.mark.asyncio
+    async def test_icp_arrival_distinguishes_visas_from_residence_permits(self) -> None:
+        data = (await tools.visa_details("visa_on_arrival"))["data"]
+        assert isinstance(data, dict)
+        assert "valid residence permit" in " ".join(data["eligibility"])
+        assert data["smart_services_fee_aed"] == 100
+        assert "dubai_medical_fitness" not in data
+
+    @pytest.mark.asyncio
+    async def test_medical_fitness_package_and_levies(self) -> None:
+        data = (await tools.visa_details("employment"))["data"]
+        assert isinstance(data, dict)
+        fitness = data["dubai_medical_fitness"]
+        assert fitness["effective_from"] == "2026-11-30"
+        assert fitness["package_aed"]["standard_24_hours"] == 250
+        assert fitness["additional_aed"]["knowledge_and_innovation_total"] == 20
+
+    @pytest.mark.asyncio
+    async def test_green_partner_route_for_five_year_investor(self) -> None:
+        data = (await tools.visa_recommend("investor", duration_years_min=5))["data"]
+        assert isinstance(data, dict)
+        ids = {c["id"] for c in data["candidates"]}
+        assert "green_investor_partner" in ids
+        assert "investor_partner" not in ids
+
+    @pytest.mark.asyncio
+    async def test_retirement_sources_disagree_on_age_and_assets(self) -> None:
+        data = (await tools.visa_details("retirement"))["data"]
+        assert isinstance(data, dict)
+        assert "Article 51" in data["eligibility"][0]
+        assert "Official sources conflict" in data["eligibility_note"]
+
+    @pytest.mark.asyncio
+    async def test_tourist_visa_current_channel_and_fees(self) -> None:
+        data = (await tools.visa_details("tourist_30"))["data"]
+        assert isinstance(data, dict)
+        assert data["issuance_fee_incl_vat_aed"] == 210
+        assert data["cost_aed_max"] == 730
+        assert "forthcoming" in data["channel_note"]
+        assert any("insurance" in doc for doc in data["documents"])
+
+    @pytest.mark.asyncio
     async def test_lookup_green_skilled(self) -> None:
         result = await tools.visa_details("green_skilled_employee")
         data = result["data"]
@@ -55,6 +96,19 @@ class TestVisaDetails:
         assert all("24 months" not in e for e in eligibility)
 
     @pytest.mark.asyncio
+    async def test_entrepreneur_discloses_article_10_and_dubai_evidence(self) -> None:
+        data = (await tools.visa_details("golden_entrepreneur"))["data"]
+        assert isinstance(data, dict)
+        criteria = " ".join(data["eligibility"])
+        assert "one of three alternatives" in criteria
+        assert "accredited business incubator" in criteria
+        assert "Dubai Future Foundation" in criteria
+        assert "health coverage" in criteria
+        assert "Arabic" in data["jurisdiction_note"]
+        assert any("/ar/legislations/1601/download#page=32" in s for s in data["source_urls"])
+        assert any("/en/legislations/1601/download#page=39" in s for s in data["source_urls"])
+
+    @pytest.mark.asyncio
     async def test_property_investor_2yr_july_2026_rules(self) -> None:
         result = await tools.visa_details("property_investor_2yr")
         data = result["data"]
@@ -63,10 +117,9 @@ class TestVisaDetails:
         assert data["duration_years"] == 2
         eligibility = data["eligibility"]
         assert isinstance(eligibility, list)
-        # Sole owners: AED 750,000 minimum removed in April 2026.
-        assert any("750,000" in e and "removed" in e for e in eligibility)
-        # Co-owners: AED 400,000 registered share each.
-        assert any("400,000" in e for e in eligibility)
+        assert any("fully owned" in e for e in eligibility)
+        assert any("10,000" in e and "solvency" in e for e in eligibility)
+        assert "400,000" in data["change_note"]
         # No formal decree: thresholds flagged as subject to confirmation.
         change_note = data["change_note"]
         assert isinstance(change_note, str)
@@ -158,6 +211,9 @@ class TestVisaRecommend:
         assert isinstance(candidates, list)
         ids = {c["id"] for c in candidates}
         assert "investor_partner" in ids
+        why = next(c["why"] for c in candidates if c["id"] == "golden_entrepreneur")
+        assert "approved venture idea or" in why
+        assert "Dubai Future Foundation" in why
 
     @pytest.mark.asyncio
     async def test_high_salary_founder_gets_golden(self) -> None:
@@ -219,14 +275,15 @@ class TestVisaRecommend:
         assert isinstance(low_data, dict)
         low_candidates = low_data["candidates"]
         assert isinstance(low_candidates, list)
-        assert all("requires" in c["why"].lower() for c in low_candidates)
+        assert low_candidates == []
+        assert "below" in low_data["warnings"][0]
 
         high = await tools.visa_recommend(profile="remote_worker", monthly_salary_aed=20000)
         high_data = high["data"]
         assert isinstance(high_data, dict)
         high_candidates = high_data["candidates"]
         assert isinstance(high_candidates, list)
-        assert any("qualifies" in c["why"].lower() for c in high_candidates)
+        assert any("meets" in c["why"].lower() for c in high_candidates)
 
     @pytest.mark.asyncio
     async def test_real_estate_investor(self) -> None:
@@ -296,11 +353,12 @@ class TestGoldenVisaCheck:
 
     @pytest.mark.asyncio
     async def test_project_value_is_no_longer_screened(self) -> None:
-        # ICP replaced the AED 500,000 project-valuation test in September 2026.
+        # Article 10 does not have a project-valuation input.
         result = await tools.golden_visa_check(project_value_aed=750000)
         data = result["data"]
         assert isinstance(data, dict)
         assert data["any_eligible"] is False
+        assert data["thresholds_met"] == {}
         assert data["eligible"] == []
         notes = data["notes"]
         assert isinstance(notes, list)
@@ -325,16 +383,61 @@ class TestGoldenVisaCheck:
         assert isinstance(short, dict)
         assert short["any_eligible"] is False
 
+    @pytest.mark.parametrize(
+        ("revenue", "sales", "revenue_met", "sales_met"),
+        [
+            (1_000_000, 6_999_999, True, False),
+            (999_999, 7_000_000, False, True),
+            (1_000_000, 7_000_000, True, True),
+            (999_999, 6_999_999, False, False),
+        ],
+    )
     @pytest.mark.asyncio
-    async def test_entrepreneur_either_test_suffices(self) -> None:
+    async def test_entrepreneur_federal_alternatives_do_not_screen_dubai(
+        self, revenue: int, sales: int, revenue_met: bool, sales_met: bool
+    ) -> None:
+        data = (
+            await tools.golden_visa_check(annual_revenue_aed=revenue, prior_exit_value_aed=sales)
+        )["data"]
+        assert isinstance(data, dict)
+        assert data["thresholds_met"] == {
+            "annual_revenue_aed": revenue_met,
+            "prior_exit_value_aed": sales_met,
+        }
+        assert data["any_eligible"] is (revenue_met or sales_met)
+        assert data["visa_eligibility_assessed"] is False
+        assert data["requires_authority_approval"] is True
+        assert len(data["eligible"]) + len(data["not_eligible"]) == 1
+        outcome = data["eligible" if revenue_met or sales_met else "not_eligible"][0]
+        assert outcome["jurisdiction"] == "federal"
+        assert "1,000,000" in outcome["criterion"] and "7,000,000" in outcome["criterion"]
+        assert "incubator" not in outcome["criterion"]
+        notes = " ".join(data["notes"])
+        assert "approved venture idea" in notes
+        assert "Dubai eligibility is unassessed" in notes
+
+    @pytest.mark.asyncio
+    async def test_amounts_in_other_categories_do_not_clear_entrepreneur_screen(self) -> None:
         data = (
             await tools.golden_visa_check(
-                annual_revenue_aed=200_000, prior_exit_value_aed=8_000_000
+                monthly_salary_aed=30_000,
+                real_estate_value_aed=2_000_000,
+                prior_exit_value_aed=1_000_000,
             )
         )["data"]
         assert isinstance(data, dict)
-        assert data["any_eligible"] is True
-        assert data["not_eligible"] == []
+        assert data["thresholds_met"] == {
+            "monthly_salary_aed": True,
+            "real_estate_value_aed": True,
+            "prior_exit_value_aed": False,
+        }
+        assert [n["category"] for n in data["not_eligible"]] == ["entrepreneur"]
+        salary, property_value = data["eligible"]
+        assert "MOHRE level 1 or 2" in salary["criterion"]
+        assert "6 months" in salary["criterion"]
+        assert "own share" in property_value["criterion"]
+        assert "off-plan" in property_value["criterion"]
+        assert data["visa_eligibility_assessed"] is False
 
 
 class TestKnowledgeRegistration:
@@ -343,7 +446,7 @@ class TestKnowledgeRegistration:
         result = await tools.list_visa_types()
         knowledge = result["knowledge"]
         assert isinstance(knowledge, dict)
-        assert knowledge["knowledge_date"] == "2026-11-26"
+        assert knowledge["knowledge_date"] == "2026-12-29"
 
     def test_registers_with_knowledge_registry(self) -> None:
         import importlib
@@ -354,7 +457,7 @@ class TestKnowledgeRegistration:
         importlib.reload(visas_tools)
         meta = get_knowledge_registry().get("visas")
         assert meta is not None
-        assert meta.knowledge_date == "2026-11-26"
+        assert meta.knowledge_date == "2026-12-29"
 
 
 class TestCuratedPackSections:

@@ -7,7 +7,7 @@ tool response bilingual so clients can match on the ISO code without
 having to recognise Arabic strings. Unknown names still pass through as
 `currency_ar` so a new entry never silently drops a row.
 
-Verified against all 77 English rows in the live response on 2026-09-05.
+Verified against all 77 English rows in the live response on 2026-12-29.
 The earlier Arabic mappings are retained. Add new entries when
 CBUAE lists additional currencies.
 """

@@ -18,5 +18,5 @@ FEATURE_META: dict[str, object] = {
     ),
     "tier": 2,
     "requires_auth": False,
-    "source_url": "https://dubailand.gov.ae/en/eservices/ejari/",
+    "source_url": "https://dubailand.gov.ae/en/eservices/register-renew-tenancy-contract/",
 }

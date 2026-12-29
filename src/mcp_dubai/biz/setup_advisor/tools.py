@@ -15,32 +15,23 @@ from typing import Any
 
 from mcp_dubai._shared.knowledge import register_domain_knowledge
 from mcp_dubai._shared.schemas import KnowledgeMetadata, ToolResponse
-from mcp_dubai.biz._data.loader import extract_knowledge, load_data_file
+from mcp_dubai.biz._data.loader import load_data_file
+from mcp_dubai.biz.free_zones.pricing import package_for_quota
 
-# ----------------------------------------------------------------------------
-# Per-domain knowledge constant.
-# Sourced from free_zones.json's envelope so a single update flows through.
-# ----------------------------------------------------------------------------
 _FREE_ZONES_DATA = load_data_file("free_zones.json")
-_BASE_KNOWLEDGE: KnowledgeMetadata = extract_knowledge(_FREE_ZONES_DATA)
-# Override with a setup_advisor specific verify_at since this tool spans
-# multiple domains.
+_BANK_DATA = load_data_file("banks.json")
 KNOWLEDGE = KnowledgeMetadata(
-    knowledge_date="2026-11-26",
-    full_review_date="2026-10-13",
-    previous_knowledge_date="2026-10-20",
+    knowledge_date="2026-12-29",
+    full_review_date="2026-12-29",
+    previous_knowledge_date="2026-11-26",
     last_refresh_scope=(
-        "Targeted refresh of 2026-11-26: the SaaS route's upper cost bound moves from "
-        "AED 35,000 to AED 35,500 because DMCC now publishes its cheapest general package "
-        "(Basic Biz) at AED 35,484 on its packages page. Rechecked with no change: the "
-        "DIFC Innovation Licence schedule (USD 1,500 a year for the first 2 years), the "
-        "Meydan AED 12,500 entry price, and the Resolution 11 of 2025 route and fees "
-        "(AED 10,000 branch licence per year, AED 5,000 six-month temporary permit). "
-        "Other free-zone prices, the PRO budget range and timelines remain indicative and "
-        "were not re-quoted. Not a full re-verification; full_review_date is preserved."
+        "Reviewed all decision branches against the zone, bank and tax guidance, "
+        "Resolution 11 of 2025, JAFZA's offshore regulations and VARA guidance. "
+        "DIFC includes registration and a year of desk fees. Costs and timelines "
+        "without a published tariff are planning estimates."
     ),
     volatility="high",
-    verify_at="https://invest.dubai.ae",
+    verify_at="https://www.investindubai.gov.ae/",
     disclaimer=(
         "This is a structured opinion built from the curated free zones, "
         "visas, banks, and tax rules captured in MCP-Dubai. Verify any "
@@ -67,7 +58,7 @@ _CANDIDATE_ZONE_IDS: dict[str, str] = {
     "DIFC Innovation Licence": "difc_innovation",
 }
 
-_VARA_URL = "https://www.vara.ae"
+_VARA_URL = "https://www.vara.ae/en/faq/"
 _VIRTUAL_ASSET_INDUSTRIES = {"crypto", "blockchain"}
 
 _FREE_ZONE_MAINLAND_RESOLUTION_URL = (
@@ -117,6 +108,13 @@ def _decide(
     reasoning: list[str] = []
     warnings: list[str] = []
     candidates: list[str] = []
+    cost_min: int | None = None
+    cost_max: int | None = None
+    zones_by_id = {z["id"]: z for z in free_zones}
+    sources = [
+        KNOWLEDGE.verify_at,
+        *_BANK_DATA["regulators"]["sme_customer_protection"]["source_urls"],
+    ]
     local_trade_route: dict[str, Any] | None = None
 
     # Rule 1: Local trade needs a licensed onshore route, but mainland is not
@@ -162,6 +160,19 @@ def _decide(
             ],
             "source_urls": [_FREE_ZONE_MAINLAND_RESOLUTION_URL],
         }
+        sources.append(_FREE_ZONE_MAINLAND_RESOLUTION_URL)
+        warnings.append(
+            "Resolution 11 excludes DIFC financial establishments. Federal Decree-Law 6 "
+            "of 2026, effective 1 January 2027, has separate regulatory conditions for "
+            "financial free zones. Check the relevant authorities before operating."
+        )
+        sources.extend(
+            next(
+                item["source_urls"]
+                for item in _FREE_ZONES_DATA["developments_2026"]
+                if item["id"] == "financial_free_zones_decree_law"
+            )
+        )
         cost_min = 12000
         cost_max = 30000
         timeline_weeks = "2 to 4"
@@ -169,15 +180,20 @@ def _decide(
     # Rule 2: No visa needed + low budget = offshore
     elif not needs_visa and budget_aed < 15000 and industry != "crypto":
         jurisdiction = "offshore"
+        for registry in _FREE_ZONES_DATA["offshore"]:
+            sources.extend(registry["source_urls"])
         reasoning.append(
-            "Offshore is the cheapest path when no UAE visa is needed. RAK ICC "
-            "(from approximately USD 3,000) fits this budget; JAFZA Offshore "
-            "(approximately AED 17,000 to 30,000) is the Dubai-domiciled option. "
+            "RAK ICC lists AED 3,250 for one year of IBC incorporation and AED 3,950 "
+            "for one year of renewal, before agent services. Historical setup estimates "
+            "include RAK ICC (approximately USD 3,000) and JAFZA Offshore "
+            "(approximately AED 17,000 to 30,000). Confirm a current agent quote. "
             "Useful for asset holding, IP ownership, or international structuring."
         )
         warnings.append(
-            "Offshore companies cannot get UAE visas, cannot trade with UAE "
-            "customers, and cannot lease office space inside the UAE."
+            "Offshore incorporation alone does not authorise local operations or supply visas. "
+            "JAFZA regulations 14 and 31 permit an approved registered-office lease in a "
+            "designated freehold area. A company owning designated freehold property may "
+            "apply for member residency subject to eligibility. Check the chosen registry."
         )
         cost_min = _OFFSHORE_MIN_AED
         cost_max = 30000
@@ -187,18 +203,15 @@ def _decide(
     elif budget_aed < 20000 and industry != "crypto":
         jurisdiction = "free_zone"
         reasoning.append(
-            "A budget under AED 20,000 fits a cheap mainstream free zone like "
-            "Meydan (base licence package AED 12,500, confirmed September 2026) "
+            "Compare current quotes from free zones such as "
+            "Meydan (base licence package AED 12,500 before visa allocations) "
             "or IFZA (historical 2025 snapshot of approximately AED 12,900; IFZA "
-            "now quotes on enquiry). Both offer zero-visa to multi-visa packages."
+            "now quotes on enquiry)."
         )
         warnings.append(
-            "Meydan has documented bank account difficulties (founder reports). "
-            "Confirm current onboarding criteria with intended banks before incorporating."
+            "Meydan's MPlus service assists with onboarding. Final approval rests with the bank."
         )
         candidates = ["IFZA", "Meydan", "Dubai South"]
-        cost_min = 12500
-        cost_max = 20000
         timeline_weeks = "1 to 3"
 
     # Rule 4: Fintech / AI / regulated tech with budget - DIFC Innovation
@@ -219,15 +232,18 @@ def _decide(
             "DIFC physical presence is mandatory."
         )
         candidates = ["DIFC Innovation Licence"]
-        cost_min = 5500
-        cost_max = 50000
+        warnings.append(
+            "DIFC first-year subtotal includes USD 100 registration, USD 1,500 licence "
+            "and a USD 500 monthly desk for 12 months at AED 3.6725 per USD. Add VAT "
+            "where applicable, government fees, data protection charges and visas."
+        )
         timeline_weeks = "2 to 4"
 
     # Rule 5: Crypto specifically → VARA territory
     elif industry == "crypto":
         jurisdiction = "free_zone"
         reasoning.append(
-            "Crypto / virtual asset businesses operating in Dubai's mainland or "
+            "Virtual asset service providers operating in Dubai's mainland or "
             "free zones (other than DIFC) require a VARA (Virtual Assets "
             "Regulatory Authority) licence under Law 4 of 2022, in addition to "
             "the commercial licence. Choose a free zone aligned with VARA "
@@ -247,13 +263,10 @@ def _decide(
     elif industry == "saas":
         jurisdiction = "free_zone"
         reasoning.append(
-            "SaaS works well in any general free zone (IFZA, Meydan, DSO/Dtec, "
-            "TECOM, DMCC). Choose based on budget, visa needs, and whether you "
-            "need premium positioning."
+            "Compare SaaS licensing options at IFZA, Meydan, DSO/Dtec, TECOM and DMCC. "
+            "Confirm the specific activity, required approvals and visa quota with each zone."
         )
-        candidates = ["IFZA", "DSO Dtec", "TECOM (DIC)", "DMCC"]
-        cost_min = 12500
-        cost_max = 35500
+        candidates = ["Meydan", "IFZA", "DSO Dtec", "TECOM (DIC)", "DMCC"]
         timeline_weeks = "1 to 3"
 
     # Default: free zone for most founders
@@ -263,18 +276,18 @@ def _decide(
             "A free zone is the right default for most founders. Best balance "
             "of cost, flexibility, visa quota, and 100% foreign ownership."
         )
-        candidates = ["IFZA", "DAFZA", "DMCC", "DSO Dtec", "TECOM"]
-        cost_min = 12500
-        cost_max = 50000
+        candidates = ["Meydan", "IFZA", "DAFZA", "DMCC", "TECOM"]
+        if industry in {"tech", "ai", "fintech", "blockchain"}:
+            candidates.append("DSO Dtec")
         timeline_weeks = "1 to 3"
 
-    if industry in _VIRTUAL_ASSET_INDUSTRIES and not any("VARA" in r for r in reasoning):
+    if industry in _VIRTUAL_ASSET_INDUSTRIES:
+        sources.append(_VARA_URL)
         warnings.append(
-            "Any virtual-asset activity (exchange, custody, broker-dealer, transfer, "
-            "issuance and similar) in Dubai's mainland or free zones other than DIFC "
-            "needs a VARA licence on top of the commercial licence; inside DIFC the "
-            f"DFSA regulates it. Confirm the activity's status at {_VARA_URL} before "
-            "relying on this route or its cost estimate."
+            "VARA supervises virtual assets in Dubai outside DIFC. Depending on the "
+            "activity, a licence, registration or no-objection certificate may be required. "
+            "Check DFSA requirements inside DIFC. A blockchain technology business "
+            "should confirm the classification of its actual activities."
         )
 
     if industry == "saas":
@@ -289,21 +302,54 @@ def _decide(
             "bands and available reliefs."
         )
 
-    zones_by_id = {z.get("id"): z for z in free_zones if isinstance(z, dict)}
-    if needs_visa:
+    package_options: list[dict[str, Any]] = []
+    quota = visa_count if needs_visa else 0
+    if candidates and industry != "crypto":
         for label in candidates:
-            zone = zones_by_id.get(_CANDIDATE_ZONE_IDS.get(label, ""))
-            if zone is None:
-                continue
-            visas = zone.get("visas") or {}
-            max_visas = visas.get("max") if isinstance(visas, dict) else None
-            if isinstance(max_visas, int) and visa_count > max_visas:
+            zone = zones_by_id[_CANDIDATE_ZONE_IDS[label]]
+            sources.extend(zone["source_urls"])
+            if zone["id"] == "dso_dtec":
+                warnings.append(" ".join(zone["restrictions"]))
+            price = package_for_quota(zone, quota)
+            if price is None:
                 warnings.append(
-                    f"{label} packages recorded here allow up to {max_visas} visas; "
-                    f"{visa_count} requested needs a larger office or another zone."
+                    f"{label} packages recorded here allow up to {zone['visas']['max']} visas. "
+                    f"Confirm larger premises for {quota} visas or choose another zone."
                 )
+                continue
+            subtotal = price["known_first_year_subtotal_aed"]
+            package_options.append(
+                {
+                    "zone": label,
+                    **price,
+                    "within_budget_before_extras": subtotal <= budget_aed
+                    if subtotal is not None
+                    else None,
+                }
+            )
+            if price["visa_quota_max"] is None and quota:
+                warnings.append(
+                    f"{label} requires confirmation for {quota} visa(s). {price['visa_quota_note']}"
+                )
+        candidates = [p["zone"] for p in package_options]
+        subtotals = [
+            p["known_first_year_subtotal_aed"]
+            for p in package_options
+            if not p["price_requires_quote"]
+        ]
+        if subtotals:
+            cost_min, cost_max = min(subtotals), max(subtotals)
+            warnings.append(
+                "Range covers published first-year subtotals for the requested quota only. "
+                "Confirm any VAT, visa issuance, additional premises and activity charges. "
+                "Quote-only candidates are excluded from the calculation."
+            )
+        else:
+            warnings.append(
+                "No published package here establishes a cost for this quota. Get a quote."
+            )
 
-    if budget_aed < cost_min:
+    if cost_min is not None and budget_aed < cost_min:
         warnings.append(
             f"The supplied budget of AED {budget_aed:,} is below this route's "
             f"indicative minimum of AED {cost_min:,}; no affordable setup is confirmed."
@@ -312,11 +358,11 @@ def _decide(
     # Cross-cutting warnings that always apply
     warnings.extend(
         [
-            "Bank account opening takes 1 to 16 weeks. Apply to 2 or 3 banks "
-            "in parallel. Wio Business advertises processing in about 3 working days "
-            "for complete, clean applications.",
-            "Budget AED 5,000 to 15,000 on top of the license for PRO services, "
-            "MOFA attestation, and legal translation.",
+            "Historical end-to-end banking estimates span 1 to 16 weeks. The CBUAE rule "
+            "for eligible low-risk SME accounts is 3 business days from a complete file, "
+            "subject to compliance exceptions and documented delays.",
+            "Allow for PRO services, MOFA attestation and legal translation if needed. "
+            "AED 5,000 to 15,000 is a planning estimate. Obtain itemised quotes.",
         ]
     )
 
@@ -324,28 +370,32 @@ def _decide(
         next_steps = [
             "Appoint a registered agent approved by the offshore registry (RAK ICC or JAFZA)",
             "Prepare passport copies, address proof, and a one-page business plan",
-            "Confirm the offshore company will not trade with UAE customers or need visas",
+            "Check local business permissions and residency eligibility with the registry",
             "Apply to 2 or 3 banks in parallel to hedge onboarding risk",
             "Register for UAE Pass on day one",
         ]
     else:
         next_steps = [
-            "Reserve a trade name via app.invest.dubai.ae or your chosen free zone portal",
+            "Reserve a trade name via Invest in Dubai or your chosen free zone portal",
             "Prepare passport copies, address proof, and a one-page business plan",
-            "Get Ejari (mainland) or flexi-desk (free zone) before applying for visa quota",
+            "Confirm premises and any visa quota route with MOHRE or your zone. Proactive quotas may apply.",
             "Apply to 2 or 3 banks in parallel to hedge onboarding risk",
             "Register for UAE Pass on day one",
         ]
 
     result: dict[str, Any] = {
         "jurisdiction": jurisdiction,
+        "source_urls": list(dict.fromkeys(sources)),
         "candidate_free_zones": candidates,
+        "package_options": package_options,
         "reasoning": reasoning,
         "warnings": warnings,
         "estimated_setup_cost_aed": {"min": cost_min, "max": cost_max},
         "budget_assessment": {
-            "below_indicative_minimum": budget_aed < cost_min,
-            "indicative_shortfall_aed": max(0, cost_min - budget_aed),
+            "below_indicative_minimum": budget_aed < cost_min if cost_min is not None else None,
+            "indicative_shortfall_aed": max(0, cost_min - budget_aed)
+            if cost_min is not None
+            else None,
             "current_quote_required": True,
         },
         "estimated_timeline_weeks": timeline_weeks,

@@ -29,7 +29,7 @@ class TestOverview:
         assert isinstance(data, dict)
         rents = data["rents"]
         assert isinstance(rents, dict)
-        assert rents["citywide_1br_average_aed"] == 97000
+        assert rents["citywide_1br_average_aed"] == 63300
 
 
 class TestRentEstimate:
@@ -40,7 +40,7 @@ class TestRentEstimate:
         data = result["data"]
         assert isinstance(data, dict)
         assert data["area"] == "Dubai Marina"
-        assert data["annual_rent_aed"] == [75000, 115000]
+        assert data["annual_rent_aed"] == [82064, 88551]
 
     @pytest.mark.asyncio
     async def test_case_insensitive_area(self) -> None:
@@ -49,7 +49,7 @@ class TestRentEstimate:
         data = result["data"]
         assert isinstance(data, dict)
         assert data["area"] == "Dubai Marina"
-        assert data["annual_rent_aed"] == [110000, 170000]
+        assert data["annual_rent_aed"] == [124739, 138563]
 
     @pytest.mark.asyncio
     async def test_unknown_area_fails(self) -> None:
@@ -64,10 +64,19 @@ class TestRentEstimate:
         assert result["success"] is False
 
     @pytest.mark.asyncio
-    async def test_bedroom_not_available_in_area_fails(self) -> None:
-        # Downtown Dubai has no studio entry in the curated data.
-        result = await tools.rent_estimate(area="Downtown Dubai", bedrooms="studio")
-        assert result["success"] is False
+    async def test_all_area_and_unit_pairs_have_sourced_lease_medians(self) -> None:
+        for area in tools._DATA["rents"]["areas"]:
+            for bedrooms in tools.VALID_BEDROOMS:
+                data = (await tools.rent_estimate(area, bedrooms))["data"]
+                assert isinstance(data, dict)
+                assert data["median_month"] == "2026-11"
+                assert data["annual_rent_aed"] == sorted(
+                    [data["new_contract_median_aed"], data["renewal_median_aed"]]
+                )
+                assert data["source_urls"][0].startswith("https://www.propertyfinder.ae/")
+        studio = (await tools.rent_estimate("Downtown Dubai", "studio"))["data"]
+        assert isinstance(studio, dict)
+        assert studio["new_contract_median_aed"] == 65999
 
 
 class TestDewaBillEstimate:
@@ -78,7 +87,7 @@ class TestDewaBillEstimate:
         data = result["data"]
         assert isinstance(data, dict)
         assert data["typical_monthly_bill_aed"] == [400, 700]
-        assert "2.5x" in data["season_note"]
+        assert "Summer" in data["season_note"]
         slabs = data["electricity_slabs_fils_per_kwh"]
         assert isinstance(slabs, list)
         assert len(slabs) == 4
@@ -98,7 +107,7 @@ class TestDewaBillEstimate:
             "electricity_aed_per_kwh": 0.06,
             "water_aed_per_m3": 1.1,
         }
-        assert data["tariffs_verified_as_of"] > data["verified_unchanged_as_of"]
+        assert data["tariffs_verified_as_of"] >= data["verified_unchanged_as_of"]
         assert "UAE nationals" in data["sewerage_rule"]
 
     @pytest.mark.asyncio
@@ -216,18 +225,18 @@ class TestGroceryEstimate:
         assert result["success"] is True
         data = result["data"]
         assert isinstance(data, dict)
-        assert data["monthly_aed"] == [2000, 3000]
+        assert data["monthly_aed"] == [2817, 5200]
         assert data["weekly_aed"] == [650, 1200]
         staples = data["staples_aed"]
         assert isinstance(staples, dict)
-        assert staples["milk_1l"] == [6, 8]
+        assert staples["milk_1l"] == [4.5, 4.75]
 
     @pytest.mark.asyncio
-    async def test_single_includes_branded_tier(self) -> None:
+    async def test_single_does_not_quote_an_unsupported_import_premium(self) -> None:
         result = await tools.grocery_estimate(household_size="single")
         data = result["data"]
         assert isinstance(data, dict)
-        assert data["branded_imported_monthly_aed"] == [1000, 2500]
+        assert data["branded_imported_monthly_aed"] is None
 
     @pytest.mark.asyncio
     async def test_invalid_household_fails(self) -> None:
@@ -242,14 +251,14 @@ class TestSchoolFeeEstimate:
         assert result["success"] is True
         data = result["data"]
         assert isinstance(data, dict)
-        assert data["annual_fee_aed"] == [7000, 40000]
+        assert data["annual_fee_aed"] == [14276, 87030]
 
     @pytest.mark.asyncio
     async def test_secondary(self) -> None:
         result = await tools.school_fee_estimate(stage="secondary")
         data = result["data"]
         assert isinstance(data, dict)
-        assert data["annual_fee_aed"] == [20000, 120000]
+        assert data["annual_fee_aed"] == [19763, 110305]
         assert "KHDA" in data["fee_increase_cap_rule"]
 
     @pytest.mark.asyncio
@@ -334,9 +343,9 @@ class TestKnowledge:
         result = await tools.cost_of_living_overview()
         knowledge = result["knowledge"]
         assert isinstance(knowledge, dict)
-        assert knowledge["knowledge_date"] == "2026-12-12"
-        assert knowledge["previous_knowledge_date"] == "2026-11-26"
-        assert knowledge["full_review_date"] == "2026-10-13"
+        assert knowledge["knowledge_date"] == "2026-12-29"
+        assert knowledge["previous_knowledge_date"] == "2026-12-12"
+        assert knowledge["full_review_date"] == "2026-12-29"
         assert knowledge["volatility"] == "high"
 
     def test_registers_with_knowledge_registry(self) -> None:
@@ -379,3 +388,55 @@ class TestDiscovery:
         recs = get_tool_discovery().recommend("cost of living rent dubai")
         names = {t.name for t in recs}
         assert "cost_of_living_overview" in names or "rent_estimate" in names
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("time", "day", "rate"),
+    [
+        ("01:59", "Monday", 4.2),
+        ("02:00", "Sunday", 0.0),
+        ("06:59", "Monday", 0.0),
+        ("07:00", "Monday", 4.2),
+        ("09:00", "Monday", 6.3),
+        ("09:00", "Sunday", 4.2),
+        ("17:00", "Monday", 4.2),
+    ],
+)
+async def test_ramadan_pricing(time: str, day: str, rate: float) -> None:
+    data = (await tools.salik_toll_estimate(time, day, ramadan=True))["data"]
+    assert isinstance(data, dict)
+    assert data["toll_aed"] == rate
+    assert data["free_window"] == "02:00-07:00"
+
+
+@pytest.mark.asyncio
+async def test_monthly_snapshots_do_not_claim_january_prices(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from datetime import date
+
+    monkeypatch.setattr(tools, "uae_today", lambda: date(2027, 1, 1))
+    fuel = (await tools.fuel_price_guide())["data"]
+    dewa = (await tools.dewa_bill_estimate())["data"]
+    assert isinstance(fuel, dict) and not fuel["is_current_month"]
+    assert isinstance(dewa, dict) and not dewa["fuel_surcharge_is_current_month"]
+
+
+@pytest.mark.asyncio
+async def test_budget_uses_current_samples_and_housing_fee() -> None:
+    data = (await tools.cost_of_living_overview())["data"]
+    assert isinstance(data, dict)
+    assert data["inflation_context"]["dubai_cpi_yoy_pct"]["2026-11"] == 5.47
+    assert data["health_insurance"]["essential_benefits_plan"]["index_rate_range_aed"] == [643, 826]
+    example = data["sample_monthly_budget_aed"]["couple"]
+    assert example["rent_aed"][0] == round(82064 / 12)
+    assert example["housing_fee_aed"][0] == round(82064 * 0.05 / 12)
+    for i in (0, 1):
+        assert example["total_monthly_aed"][i] == (
+            sum(
+                example[k][i]
+                for k in ("rent_aed", "utilities_aed", "housing_fee_aed", "groceries_aed")
+            )
+            + example["transport_aed"]
+        )

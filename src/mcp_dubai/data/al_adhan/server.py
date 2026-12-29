@@ -46,7 +46,7 @@ async def prayer_times_for(
         longitude: Longitude in decimal degrees, -180 to 180.
         date_str: ISO date YYYY-MM-DD. Defaults to today.
         method: Calculation method ID. 8 = Gulf Region (default for UAE),
-            16 = Dubai experimental (matches Dubai mosque announcements),
+            16 = Dubai experimental (local announcements may differ),
             4 = Umm Al-Qura Makkah, 3 = Muslim World League.
         school: Asr school. 0 = Shafi (default for UAE), 1 = Hanafi.
 
@@ -125,7 +125,7 @@ async def hijri_to_gregorian(day: int, month: int, year: int) -> dict[str, objec
         year: Hijri year (e.g., 1447).
 
     Returns:
-        Dict with `hijri` and `gregorian` blocks.
+        Umm al-Qura calculation. UAE moon-sighting announcements may differ.
     """
     return await tools.hijri_to_gregorian(day=day, month=month, year=year)
 
@@ -141,7 +141,7 @@ async def gregorian_to_hijri(day: int, month: int, year: int) -> dict[str, objec
         year: Gregorian year (e.g., 2026).
 
     Returns:
-        Dict with `hijri` and `gregorian` blocks.
+        Umm al-Qura calculation. UAE moon-sighting announcements may differ.
     """
     return await tools.gregorian_to_hijri(day=day, month=month, year=year)
 

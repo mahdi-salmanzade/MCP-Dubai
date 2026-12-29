@@ -1,11 +1,9 @@
 """
 FCSC Open Data: UAE federal open data portal (CKAN).
 
-The Federal Competitiveness and Statistics Centre runs a standard CKAN 2.9
-deployment at opendata.fcsc.gov.ae. Anonymous read access works for the
-standard `/api/3/action/*` endpoints. This is the lowest-friction federal
-data path and is the recommended channel for FCA (Federal Customs Authority)
-trade statistics.
+The federal catalogue uses CKAN action endpoints. Access checks have
+returned HTTP 403 and connection timeouts. Confirm availability before
+relying on federal customs statistics.
 
 Tier: 0 (no auth)
 Source: https://opendata.fcsc.gov.ae
@@ -18,7 +16,7 @@ FEATURE_META: dict[str, object] = {
     "name": "fcsc_ckan",
     "description": (
         "UAE federal open data via the FCSC CKAN portal. Anonymous, no auth. "
-        "Best path for federal customs trade statistics (FCA)."
+        "Access has been unreliable. Confirm federal data at the source."
     ),
     "tier": 0,
     "requires_auth": False,

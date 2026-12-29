@@ -30,7 +30,7 @@ async def visa_details(visa_id: str) -> dict[str, object]:
             "property_investor_2yr", "employment",
             "golden_specialized_talent", "golden_investor_real_estate",
             "golden_entrepreneur", "green_skilled_employee",
-            "green_freelancer", "freelance_permit", "virtual_working",
+            "green_freelancer", "green_investor_partner", "freelance_permit", "virtual_working",
             "retirement", "family_dependent", "tourist_30", "tourist_60",
             "visa_on_arrival".
     """
@@ -86,25 +86,29 @@ async def golden_visa_check(
     prior_exit_value_aed: int | None = None,
 ) -> dict[str, object]:
     """
-    Screen financial thresholds for Golden Visa routes; this is not final eligibility.
+    Compare amounts with Golden Visa thresholds. The eligibility keys refer
+    only to financial tests. The thresholds_met map reports each supplied test.
+
+    Federal Article 10 provides alternative entrepreneur routes. The approved
+    venture idea route and GDRFA Dubai's nomination and project conditions
+    are outside this screen. Confirm the applicable evidence with the issuer.
 
     Args:
         monthly_salary_aed: Monthly salary for skilled-professional screening.
-            AED 30,000 is the published threshold; qualification, employment
+            AED 30,000 is the published threshold. Qualification, employment
             and evidence requirements must also be met.
-        real_estate_value_aed: UAE property value for the investor category.
-            Must be at least AED 2,000,000; approved-bank mortgages and
-            approved-developer off-plan property can count.
-        project_value_aed: Deprecated. ICP dropped the AED 500,000
-            project-valuation test; a value here is not screened and only
-            returns a note. Use annual_revenue_aed or prior_exit_value_aed.
-        annual_revenue_aed: Annual revenue of the founder's UAE SME. ICP's
-            entrepreneur route needs at least AED 1,000,000, plus approval
-            of the venture by an accredited incubator or authority.
-        prior_exit_value_aed: Total sale value of ventures the founder
-            previously built and sold. ICP's alternative entrepreneur test
-            needs at least AED 7,000,000. Dubai's GDRFA route uses a Dubai
-            Future Foundation nomination with different criteria.
+        real_estate_value_aed: UAE property value. For Dubai joint ownership
+            enter only the applicant's share. The threshold is AED 2,000,000.
+            Federal rules allow approved local bank financing or qualifying
+            off-plan purchases from an approved local developer.
+        project_value_aed: Deprecated and ignored. Use annual_revenue_aed
+            or prior_exit_value_aed for the federal financial alternatives.
+        annual_revenue_aed: Annual revenue of a UAE-registered SME in an
+            approved field owned or co-owned by the applicant. The minimum
+            for this alternative is AED 1,000,000.
+        prior_exit_value_aed: Total sale value of previous ventures founded
+            or co-founded by the applicant. This alternative requires at
+            least AED 7,000,000 and competent authority approval.
     """
     return await tools.golden_visa_check(
         monthly_salary_aed=monthly_salary_aed,
@@ -118,7 +122,7 @@ async def golden_visa_check(
 _TOOLS: list[ToolMeta] = [
     ToolMeta(
         name="list_visa_types",
-        description="List every UAE visa type with id, name, and duration.",
+        description="List curated UAE visas, durations, official warnings and proposed schemes.",
         feature="visas",
         tier=TIER_BIZ,
         tags=["visa", "list", "types", "uae", "residence", "all"],
@@ -159,8 +163,8 @@ _TOOLS: list[ToolMeta] = [
     ToolMeta(
         name="golden_visa_check",
         description=(
-            "Check eligibility for the Golden Visa specialized talent, real "
-            "estate investor, and entrepreneur categories."
+            "Screen Golden Visa financial thresholds for skilled professionals, "
+            "property investors and the federal entrepreneur alternatives."
         ),
         feature="visas",
         tier=TIER_BIZ,

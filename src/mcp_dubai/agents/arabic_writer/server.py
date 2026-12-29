@@ -20,7 +20,8 @@ async def list_honorifics() -> dict[str, object]:
     List bilingual UAE honorifics for use in formal correspondence.
 
     Includes His Highness, His/Her Excellency, Mr./Ms., Dr., Engineer
-    with Arabic equivalents and use case notes.
+    with Arabic equivalents and use case notes. Use minister_m or minister_f
+    for ministers styled معالي and his_excellency or her_excellency for سعادة.
     """
     return await tools.list_honorifics()
 

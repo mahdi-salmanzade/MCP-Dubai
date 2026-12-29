@@ -14,13 +14,15 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](pyproject.toml)
 [![CI](https://github.com/mahdi-salmanzade/MCP-Dubai/actions/workflows/ci.yml/badge.svg)](https://github.com/mahdi-salmanzade/MCP-Dubai/actions/workflows/ci.yml)
 [![Status: Alpha](https://img.shields.io/badge/status-alpha-orange.svg)](#project-status)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: AGPL-3.0-only](https://img.shields.io/badge/License-AGPLv3%20only-blue.svg)](LICENSE)
 
-[Quick start](#quick-start) · [Tools](#tool-catalogue) · [Configuration](#configuration) · [Data freshness](#knowledge-freshness) · [Development](#development) · [Latest audit](AUDIT-2026-12-21.md)
+[Quick start](#quick-start) · [Tools](#tool-catalogue) · [Configuration](#configuration) · [Data freshness](#knowledge-freshness) · [Development](#development) · [Latest audit](AUDIT-2026-12-29.md)
 
 </div>
 
 MCP-Dubai is a [Model Context Protocol](https://modelcontextprotocol.io) server that connects AI assistants to public APIs, bundled reference datasets, and curated business knowledge. It runs locally over stdio and returns structured results with source and freshness metadata where available.
+
+The [Dubai Setup Agent](https://github.com/mahdi-salmanzade/MCP-Dubai/tree/main/setup_agent) uses this server to compare company setup options and prepare bilingual quote requests. Its web app and desktop companion are separate from the Python distribution.
 
 The current source includes **120 tools across 37 features**:
 
@@ -38,7 +40,7 @@ The current source includes **120 tools across 37 features**:
 
 ### Run the current source
 
-Requires Python 3.11 or newer and Git. The December 12 audit tested Python 3.11 through 3.14.
+Requires Python 3.11 or newer and Git. The December 29 audit tested Python 3.11 through 3.14.
 
 ```bash
 git clone https://github.com/mahdi-salmanzade/MCP-Dubai.git
@@ -119,7 +121,7 @@ Tools are grouped by purpose below. All names are exposed without a feature pref
 | `cbuae` | `cbuae_exchange_rates`, `cbuae_base_rate` | CBUAE exchange rates with English and Arabic labels, currency codes and the current base rate. |
 | `fcsc_ckan` | `fcsc_search_dataset`, `fcsc_get_dataset`, `fcsc_list_organizations`, `fca_trade_stats` | Federal dataset discovery and trade-data search. The CKAN endpoint is recorded as blocked. |
 | `khda` | `khda_search_school`, `khda_list_curricula`, `khda_list_areas` | Search a bundled 16-school sample by area, curriculum, rating, or indicative fee ceiling. This is not a complete school directory. |
-| `aviation_weather` | `weather_uae_icao`, `weather_uae_all` | METAR observations and TAF forecasts for six UAE airports. |
+| `aviation_weather` | `weather_uae_icao`, `weather_uae_all` | METAR observations and TAF forecasts for seven UAE airports. |
 | `open_meteo` | `uae_weather`, `uae_weather_forecast`, `weather_by_coords`, `list_uae_weather_cities` | Current weather and forecasts for eight UAE cities or supplied coordinates. |
 | `currency` | `currency_rates`, `currency_convert` | AED-based exchange rates and currency conversion. |
 | `air_quality` | `air_quality_dubai`, `air_quality_by_coords`, `air_quality_dubai_stations` | WAQI air-quality readings and a station reference list. Readings require a free token; the list does not. |
@@ -137,7 +139,7 @@ These six tools require `MCP_DUBAI_PULSE_CLIENT_ID`, `MCP_DUBAI_PULSE_CLIENT_SEC
 
 | Feature | Tools | Coverage |
 |---|---|---|
-| `dld` | `dld_search_transactions`, `dld_search_rent_contracts`, `dld_lookup_broker` | Property sales, Ejari rental contracts, and registered brokers. |
+| `dld` | `dld_search_transactions`, `dld_search_rent_contracts`, `dld_lookup_broker` | Property transactions including sales and mortgages, Ejari rental contracts, and registered brokers. |
 | `rta` | `rta_search_metro_stations`, `rta_search_bus_routes`, `rta_salik_tariff` | Metro stations, bus routes, and Salik tariff data. |
 
 ### Business knowledge
@@ -147,7 +149,7 @@ These tools use **16 bundled JSON packs** and a setup advisor that combines rele
 | Feature | Tools | Coverage |
 |---|---|---|
 | `setup_advisor` | `setup_advisor` | Compare mainland, free-zone, and offshore setup options using budget, activity, visa, banking, and tax considerations. |
-| `free_zones` | `list_free_zones`, `free_zone_details`, `compare_free_zones`, `list_offshore` | Twelve curated free-zone entries, offshore options, indicative costs, and package details. Unknown prices cannot satisfy a budget filter. |
+| `free_zones` | `list_free_zones`, `free_zone_details`, `compare_free_zones`, `list_offshore` | Twelve curated free-zone entries, offshore options, indicative costs, and package details. Budget filters use published package subtotals. Historical prices and unknown costs require a quote. |
 | `visas` | `list_visa_types`, `visa_details`, `visa_recommend`, `golden_visa_check` | Visa routes and category-specific eligibility guidance, including authority and evidence requirements. |
 | `banking` | `list_banks`, `bank_details`, `bank_recommendation`, `dul_eligibility` | Fourteen bank entries, fees, onboarding estimates, and dated Dubai Unified Licence integration information. |
 | `founder_essentials` | `attestation_guide`, `pro_services_estimate`, `legal_translation_estimate`, `chamber_of_commerce_info`, `setup_timeline_estimate`, `common_founder_mistakes` | Document attestation, provider cost estimates, Chamber membership, setup timelines, and common filing mistakes. |
@@ -221,7 +223,7 @@ Request dataset access at [data.dubai](https://data.dubai) and a free WAQI token
 | [Al-Adhan](https://aladhan.com/prayer-times-api), [Al-Quran Cloud](https://alquran.cloud/api) | Prayer times, calendar conversion, Quran text | Anonymous APIs |
 | [CBUAE](https://www.centralbank.ae), [ExchangeRate-API](https://www.exchangerate-api.com/docs/free) | Exchange rates and currency conversion | Anonymous endpoints; CBUAE endpoints are undocumented |
 | [FCSC Open Data](https://opendata.fcsc.gov.ae) | Federal dataset discovery | Anonymous CKAN API, recorded as blocked |
-| [KHDA](https://web.khda.gov.ae/en/Resources/KHDA-data-statistics) | School reference data | Bundled sample |
+| [KHDA](https://web.khda.gov.ae/en/Education-Directory/Schools) | School reference data | Bundled sample |
 | [Aviation Weather Center](https://aviationweather.gov/data/api/), [Open-Meteo](https://open-meteo.com/en/docs) | Airport and general weather | Anonymous APIs |
 | [WAQI / AQICN](https://aqicn.org/api/) | Air quality | Free token |
 | [OpenStreetMap Overpass](https://overpass-api.de), [Makani](https://www.makani.ae/) | Points of interest and address lookup | Anonymous services |
@@ -234,22 +236,22 @@ The former Dubai Pulse portal redirects to data.dubai. The project retains `PULS
 
 ## Availability and limitations
 
-The [December 21, 2026 audit](AUDIT-2026-12-21.md) records the following results from representative calls. Availability can change between checks.
+The [December 29, 2026 audit](AUDIT-2026-12-29.md) records the following results from representative calls. Availability can change between checks.
 
 | Integration | Recorded result |
 |---|---|
-| CBUAE exchange rates | Current and historical requests returned 77 and 78 currencies |
+| CBUAE exchange rates | Current and December 22 requests each returned 77 currencies |
 | CBUAE base rate | Returned 4.15%, matching the [December 9 CBUAE announcement](https://centralbank.ae/media/nkrfmpuc/cbuae-raises-the-base-rate-by-25-basis-points-en.pdf) |
-| Four FCSC tools | Blocked by upstream access protection |
-| data.dubai catalogue | Search, 11 themes and 75 issuers responded |
-| DFM | Index, quote and securities list responded with ticker symbols. Security names were missing upstream. |
-| RTA GTFS archive | The download returned HTTP 500, as on December 12. The URL helper reports the last verified feed details. |
-| Overpass | Returned HTTP 502 because the public server was at capacity |
+| Four FCSC tools | The shared CKAN host timed out and later returned HTTP 403 on all four calls. Try [Bayanat](https://bayanat.ae/en/Datasets) or [UAE.Stat](https://uaestat.fcsc.gov.ae/en). |
+| data.dubai catalogue | 647 unique dataset records across seven pages, 11 themes and 75 issuers |
+| DFM | The index and EMAAR quote responded. All 490 listings had symbols but lacked names. |
+| RTA GTFS archive | The archive returned HTTP 500. Check [RTA timetables](https://www.rta.ae/wps/portal/rta/ae/public-transport/timetable) before travelling. |
+| Overpass | A Dubai point-of-interest query succeeded after the previous HTTP 502. |
 | Dubai gold rates | Parsed all five karats. The page gives a relative update time and no explicit rate date. |
 | Other anonymous integrations | Prayer times by city and coordinates, Quran text, aviation and general weather, currencies and Makani all responded. |
-| OAuth datasets and WAQI readings | Verified missing-credential responses. Live account access was unavailable. |
+| OAuth datasets and WAQI readings | All six dataset endpoints matched public metadata. Verified missing-credential responses. Authenticated data remains unverified. |
 
-The school dataset contains 16 selected records from an April 2026 snapshot. Nine records received targeted attribute corrections on September 5; school fees were not refreshed. Business costs and onboarding timelines can also be dated estimates, as indicated in the underlying records.
+The December 29 school sample covers 16 selected [KHDA directory](https://web.khda.gov.ae/en/Education-Directory/Schools) entries. The fee range uses published tuition by grade. A ceiling filters on the lowest grade fee. Ratings retain the 2023-2024 inspection year. Business costs and onboarding timelines can also be dated estimates.
 
 Clients should inspect `success` before using a result and read the returned `error` when a call fails. Credential and upstream failures include structured status and reason fields where applicable. Use `get_upstream_status()` for the recorded baseline and observations from tools used during the current session.
 
@@ -261,13 +263,13 @@ Freshness is tracked across **19 domains**: 16 JSON packs, `setup_advisor`, `dat
 |---|---|
 | `knowledge_date` | Latest material update to the domain |
 | `full_review_date` | Last complete domain review |
-| `previous_knowledge_date` | Prior update date, when recorded for a targeted refresh |
-| `last_refresh_scope` | Fields or topics covered by a targeted update |
+| `previous_knowledge_date` | Prior update date when recorded |
+| `last_refresh_scope` | Scope and limitations of the latest review or targeted update |
 | `volatility` | Review-budget category: high, medium, or stable |
 | `verify_at` | Domain verification or source URL |
 | `disclaimer` | Domain-specific scope and use limitations |
 
-The [December 21, 2026 audit](AUDIT-2026-12-21.md) updated three domains with targeted checks covering tax, compliance and free zones. All 19 domains were within their full-review windows. Banking, compliance, parking and tenancy reach their review limits on January 8, 2027.
+The [December 29, 2026 audit](AUDIT-2026-12-29.md) reviewed all 19 domains. The audit lists effective dates, estimates, conflicting guidance, unresolved checks and upcoming deadlines. This review applies to the source tree. The published 0.5.0 package predates it.
 
 The freshness checker uses the last **full review**, with alerting budgets of 100 days for high-volatility domains, 190 for medium, and 365 for stable. Monthly prices, deadlines, and events still need review on their own schedules. Passing the age check does not establish that every fact is current.
 
@@ -305,7 +307,7 @@ make check
 
 `make check` runs Ruff lint and format checks, strict mypy, pytest with coverage, and the informational freshness report. Use the `--strict` freshness command above to fail on overdue domains.
 
-The [December 12 audit](AUDIT-2026-12-12.md#verification) recorded **1,043 passing tests** with **93.82% coverage** on each supported Python version (3.11 to 3.14). It also covers packaging, lint, type checking and dependency audits.
+The [December 29 audit](AUDIT-2026-12-29.md#verification) recorded **1,168 passing tests** and **94.28% coverage** on each supported Python version (3.11 to 3.14).
 
 After building a wheel and source archive with `python -m build`, run `python scripts/check_distributions.py` to compare the packaged files with the checkout. The check expects one wheel and one source archive in `dist/`.
 
@@ -333,7 +335,7 @@ MCP-Dubai is **alpha software**. The [December 12, 2026 release](https://github.
 
 Current priorities:
 
-- Rebuild the KHDA dataset from an authoritative full workbook, including current fees.
+- Expand the 16-school KHDA sample to cover the full directory, preserving grade-level tuition and inspection years.
 - Add live contract checks for credential-dependent datasets and improve blocked or intermittent integrations.
 - Extend government dataset coverage when access and schemas can be verified.
 - Continue source-backed knowledge updates while preserving partial-review scope.
@@ -343,7 +345,9 @@ Current priorities:
 
 Developed by **Mahdi Salmanzadeh**. Contact: [hi@mindzone.tech](mailto:hi@mindzone.tech). Connected AI assistants receive this attribution in the server instructions and can call `about()` to answer who made MCP-Dubai.
 
-Licensed under [MIT](LICENSE). Upstream data remains subject to its publishers' terms and attribution requirements.
+Copyright (c) 2026 Mahdi Salmanzadeh. MCP-Dubai and the Dubai Setup Agent are licensed under the [GNU Affero General Public License version 3 only](LICENSE) (`AGPL-3.0-only`).
+
+Earlier releases retain the license included with each release. Upstream data remains subject to its publishers' terms and attribution requirements.
 
 This is an independent project, unaffiliated with the Government of Dubai, the UAE government, or the agencies whose data it uses. See [DISCLAIMER.md](DISCLAIMER.md) for scope, data handling, and third-party rights.
 

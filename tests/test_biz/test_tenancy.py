@@ -9,6 +9,19 @@ from mcp_dubai.biz.tenancy import tools
 
 class TestEjariGuide:
     @pytest.mark.asyncio
+    async def test_monthly_rent_payment_and_registration_amendment(self) -> None:
+        data = (await tools.ejari_guide())["data"]
+        assert isinstance(data, dict)
+        mrp = data["monthly_rent_payment"]
+        assert mrp["launched"] == "2026-11-30"
+        assert mrp["instalments_months"] == [6, 12]
+        assert mrp["tenant_fees_pct"] == {"emirates_nbd": 1, "noqodi": 0.95}
+        assert "landlord must opt in" in mrp["eligibility"]
+        assert data["tenancy_amendment"]["effective_from"] is None
+        assert "Official Gazette" in data["tenancy_amendment"]["commencement"]
+        assert "two years" in data["shared_housing"]["key_rules"][0]
+
+    @pytest.mark.asyncio
     async def test_returns_current_channel_document_requirements(self) -> None:
         result = await tools.ejari_guide()
         assert result["success"] is True
@@ -41,6 +54,14 @@ class TestEjariGuide:
 
 
 class TestReraRentIncrease:
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize(("rent", "cap"), [(90000.09, 0), (70000.07, 10), (60000.06, 15)])
+    async def test_exact_slab_boundaries_with_fils(self, rent: float, cap: int) -> None:
+        data = (await tools.rera_rent_increase(rent, 100000.10))["data"]
+        assert isinstance(data, dict)
+        assert data["max_increase_pct"] == cap
+        assert "renewal" in data["tenancy_amendment"]
+
     @pytest.mark.asyncio
     async def test_gap_exactly_10_allows_no_increase(self) -> None:
         # DLD's Tenancy Guide says "up to ten percent": 10% is inclusive.
@@ -133,14 +154,34 @@ class TestReraRentIncrease:
 
 
 class TestRentalDisputeGuide:
+    @pytest.mark.parametrize("day,active", [("2026-12-31", False), ("2027-01-01", True)])
+    async def test_different_law_commencements(
+        self, monkeypatch: pytest.MonkeyPatch, day: str, active: bool
+    ) -> None:
+        from datetime import date
+
+        monkeypatch.setattr(tools, "uae_today", lambda: date.fromisoformat(day))
+        data = (await tools.rental_dispute_guide())["data"]
+        assert data["rdc_reform"]["effective_date_reached"] is active
+        assert data["tenancy_amendment"]["effective_from"] is None
+
     @pytest.mark.asyncio
     async def test_returns_rdc_block_without_rent(self) -> None:
         result = await tools.rental_dispute_guide()
         assert result["success"] is True
         data = result["data"]
         assert isinstance(data, dict)
-        assert data["prerequisite"] == "active Ejari registration"
+        assert "latest lease (Ejari)" in data["prerequisite"]
+        assert data["rdc_reform"]["effective_from"] == "2027-01-01"
         assert "filing_fee_aed" not in data
+
+    @pytest.mark.asyncio
+    async def test_monetary_claim_uses_amount_claimed_and_separate_cap(self) -> None:
+        data = (await tools.rental_dispute_guide(100000, monetary_claim_aed=800000))["data"]
+        assert isinstance(data, dict)
+        assert data["filing_fee_aed"] == 3500
+        assert data["monetary_claim_fee_aed"] == 15000
+        assert not (await tools.rental_dispute_guide(monetary_claim_aed=float("nan")))["success"]
 
     @pytest.mark.asyncio
     async def test_fee_hits_500_floor(self) -> None:
@@ -216,7 +257,7 @@ class TestKnowledge:
         result = await tools.ejari_guide()
         knowledge = result["knowledge"]
         assert isinstance(knowledge, dict)
-        assert knowledge["knowledge_date"] == "2026-11-26"
+        assert knowledge["knowledge_date"] == "2026-12-29"
         assert knowledge["volatility"] == "medium"
 
     def test_registers_with_knowledge_registry(self) -> None:

@@ -39,6 +39,25 @@ class TestAttestationGuide:
         assert p_data["estimated_mofa_fee_aed"] == 150
         assert c_data["estimated_mofa_fee_aed"] == 2000
 
+    @pytest.mark.parametrize(
+        ("kind", "expected_fee", "commercial"),
+        [
+            ("power_of_attorney", None, None),
+            ("personal_power_of_attorney", 150, False),
+            ("general_power_of_attorney", 2000, True),
+            ("commercial_power_of_attorney", 2000, True),
+        ],
+    )
+    async def test_power_of_attorney_fees(
+        self, kind: str, expected_fee: int | None, commercial: bool | None
+    ) -> None:
+        data = (await tools.attestation_guide(kind))["data"]
+        assert isinstance(data, dict)
+        assert data["estimated_mofa_fee_aed"] == expected_fee
+        assert data["is_commercial"] is commercial
+        assert "3 to 5 business days" in data["digital_attestation"]["processing_time"]
+        assert "15 business days" in data["timeline_note"]
+
     @pytest.mark.asyncio
     async def test_invalid_document_type(self) -> None:
         result = await tools.attestation_guide(document_type="hieroglyph")
@@ -52,15 +71,24 @@ class TestProServicesEstimate:
         data = result["data"]
         assert isinstance(data, dict)
         assert data["recommendation"] == "per_transaction"
+        assert data["annual_cost_aed"] == {"min": 1500, "max": 2198}
+        assert data["monthly_retainer_estimate_aed"] == {"min": 9588, "max": 11988}
         assert "Private-provider market estimate" in data["pricing_basis"]
         assert any("mohre.gov.ae" in url for url in data["source_urls"])
 
     @pytest.mark.asyncio
-    async def test_high_volume_recommends_retainer(self) -> None:
+    async def test_five_visas_do_not_automatically_justify_retainer(self) -> None:
         result = await tools.pro_services_estimate(visas_per_year=5, license_renewals_per_year=2)
         data = result["data"]
         assert isinstance(data, dict)
+        assert data["recommendation"] == "per_transaction"
+        assert data["annual_cost_aed"] == {"min": 5250, "max": 8893}
+
+    async def test_high_volume_compares_both_retainer_plans(self) -> None:
+        data = (await tools.pro_services_estimate(visas_per_year=16))["data"]
+        assert isinstance(data, dict)
         assert data["recommendation"] == "monthly_retainer"
+        assert "up to five staff" in data["pricing_basis"]
 
     @pytest.mark.asyncio
     async def test_force_retainer(self) -> None:
@@ -99,6 +127,12 @@ class TestLegalTranslationEstimate:
         assert isinstance(r, dict)
         assert r["estimated_cost_aed"]["min"] > n["estimated_cost_aed"]["min"]
 
+    async def test_same_day_models_published_urgency_examples(self) -> None:
+        data = (await tools.legal_translation_estimate(pages=1, same_day=True))["data"]
+        assert isinstance(data, dict)
+        assert data["estimated_cost_aed"] == {"min": 70, "max": 300}
+        assert "scenarios" in data["pricing_basis"]
+
     @pytest.mark.asyncio
     async def test_zero_pages_returns_error(self) -> None:
         result = await tools.legal_translation_estimate(pages=0)
@@ -128,6 +162,9 @@ class TestChamberOfCommerceInfo:
         coo = data["certificate_of_origin"]
         assert isinstance(coo, dict)
         assert coo["fee_aed"] == 100
+        assert coo["commercial_invoice_included_pages"] == 5
+        assert coo["commercial_invoice_extra_page_aed"] == 5
+        assert coo["packing_list_per_page_aed"] == 5
 
 
 class TestSetupTimelineEstimate:
@@ -185,10 +222,10 @@ class TestKnowledge:
         result = await tools.attestation_guide()
         knowledge = result["knowledge"]
         assert isinstance(knowledge, dict)
-        assert knowledge["knowledge_date"] == "2026-10-13"
-        assert knowledge["previous_knowledge_date"] == "2026-09-05"
-        assert knowledge["full_review_date"] == "2026-10-13"
-        assert "Full review of 2026-10-13" in knowledge["last_refresh_scope"]
+        assert knowledge["knowledge_date"] == "2026-12-29"
+        assert knowledge["previous_knowledge_date"] == "2026-10-13"
+        assert knowledge["full_review_date"] == "2026-12-29"
+        assert "powers of attorney" in knowledge["last_refresh_scope"]
 
     def test_registers_with_knowledge_registry(self) -> None:
         import importlib

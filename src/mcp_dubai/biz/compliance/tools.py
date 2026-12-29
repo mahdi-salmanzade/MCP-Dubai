@@ -57,6 +57,7 @@ async def aml_requirements(
                     "is_dnfbp indicates a category match only. Check the activities and "
                     "thresholds in the notes before determining your obligations."
                 ),
+                "applies_to": aml.get("applies_to"),
                 "matching_categories": matching,
                 "all_dnfbp_categories": dnfbp_list,
                 "source_urls": aml.get("source_urls", []),
@@ -68,6 +69,7 @@ async def aml_requirements(
                 "dfsa_alignment": aml.get("dfsa_alignment"),
                 "regulator": aml.get("regulator"),
                 "portal_url": aml.get("portal_url"),
+                "moet_reporting_and_training": aml["moet_reporting_and_training"],
                 "fines_aed": aml.get("fines_aed"),
                 "vara_separate_note": aml.get("vara_separate"),
                 "next_steps": (
@@ -76,7 +78,7 @@ async def aml_requirements(
                         "If covered, register on goAML at https://services.uaefiu.gov.ae/goaml/",
                         "Appoint a Money Laundering Reporting Officer (MLRO)",
                         "Implement KYC and Customer Due Diligence procedures",
-                        "File Suspicious Transaction Reports (STRs) when triggered",
+                        "File an STR or SAR without delay when reasonable grounds exist.",
                     ]
                     if matching
                     else [
@@ -110,37 +112,42 @@ async def emiratisation_requirements(
             .model_dump()
         )
 
-    emiratisation = _block("emiratisation")
+    emiratisation = _block("emiratisation").copy()
+    large = emiratisation["firms_50_plus"].copy()
+    emiratisation["firms_50_plus"] = large
+    latest_deadline = large["next_deadline"]
+    if latest_deadline < uae_today().isoformat():
+        large["next_deadline"] = None
+        large["h2_2026_deadline_status"] = "Passed. Confirm later targets with MoHRE."
     applicable_band: str | None = None
     band_note: str | None = None
     if employee_count is not None:
         if employee_count >= 50:
             applicable_band = "firms_50_plus"
-            band = emiratisation.get("firms_50_plus", {})
-            band = band if isinstance(band, dict) else {}
-            charge = band.get("non_compliance_charge", {})
+            charge = large.get("non_compliance_charge", {})
             charge = charge if isinstance(charge, dict) else {}
             # Read the deadlines from the pack rather than hardcoding them, so a
             # knowledge refresh moves the tool forward without a code change.
             band_note = (
-                "Semi-annual 1% Emiratisation increase in skilled roles applies. "
-                f"The H1 deadline of {band.get('h1_2026_deadline', 'unknown')} has "
-                f"passed; unachieved positions are charged AED "
+                "The 2026 target was a 1% increase per half year in skilled roles. "
+                f"The H1 deadline of {large.get('h1_2026_deadline', 'unknown')} has "
+                f"passed. Unachieved positions attract AED "
                 f"{charge.get('monthly_charge_aed_per_position', 10000):,} per month "
                 f"from {charge.get('charged_from', 'unknown')}. "
             )
-            next_deadline = str(band.get("next_deadline", "unknown"))
-            # ISO dates sort chronologically. Do not call a past date "next".
-            if next_deadline < uae_today().isoformat():
+            if large["next_deadline"] is None:
                 band_note += (
-                    f"The last recorded deadline, {next_deadline}, has also passed. "
+                    f"The last recorded deadline, {latest_deadline}, has also passed. "
                     "Check MoHRE for current targets."
                 )
             else:
-                band_note += f"The next deadline is {next_deadline}."
+                band_note += f"The next deadline is {latest_deadline}."
         elif employee_count >= 20:
             applicable_band = "firms_20_to_49"
-            band_note = "Annual quota applies only if the company operates in one of the 14 selected sectors."
+            band_note = (
+                "Check MoHRE selection in the 14 sectors and current hiring and retention "
+                "obligations. The recorded charges are for 2024 and 2025."
+            )
         else:
             applicable_band = "none"
             band_note = (
@@ -187,7 +194,13 @@ async def pdpl_compliance(
 
     pdpl = _block("pdpl")
     if jurisdiction == "uae_federal":
-        block = pdpl.get("uae_federal", {})
+        block = pdpl["uae_federal"].copy()
+        transition = block["regulator_transition"]
+        block["regulator"] = transition[
+            "successor"
+            if uae_today().isoformat() >= transition["effective_from"]
+            else "predecessor"
+        ]
     elif jurisdiction == "difc":
         block = pdpl.get("difc_dpl", {})
     else:

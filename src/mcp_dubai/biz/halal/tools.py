@@ -48,6 +48,8 @@ async def halal_certification(
             {
                 "authority": _block("authority"),
                 "standards": _list("standards"),
+                "additional_standards": _list("additional_standards"),
+                "source_urls": _DATA.get("source_urls", []),
                 "governing_law": _DATA.get("governing_law"),
                 "halal_mark": _block("halal_mark"),
                 "products_requiring_certification": products,

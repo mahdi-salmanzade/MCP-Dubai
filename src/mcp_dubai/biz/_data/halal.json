@@ -1,7 +1,7 @@
 {
   "domain": "halal",
-  "knowledge_date": "2026-09-05",
-  "full_review_date": "2026-04-13",
+  "knowledge_date": "2026-12-29",
+  "full_review_date": "2026-12-29",
   "volatility": "stable",
   "verify_at": "https://moiat.gov.ae/en/programs/halal",
   "source_brief_section": "6.10e",
@@ -13,7 +13,10 @@
     "absorbed": "ESMA (Emirates Authority for Standardization and Metrology) was absorbed into MOIAT in 2020. The halal scheme moved with it.",
     "url": "https://moiat.gov.ae",
     "open_data_url": "https://moiat.gov.ae/en/programs/halal",
-    "warning": "ESMA is no longer an active authority. Do not refer founders to ESMA for halal certification."
+    "warning": "ESMA is no longer an active authority. Do not refer founders to ESMA for halal certification.",
+    "source_urls": [
+      "https://www.moiat.gov.ae/en/about-us/about-the-ministry"
+    ]
   },
   "standards": [
     {
@@ -41,7 +44,7 @@
   "halal_mark": {
     "name": "UAE Halal Mark",
     "type": "single_unified",
-    "notes": "The Halal National Mark is optional. Product halal certification and permission to use the national mark are separate requirements; consult MOIAT and a registered certification body for the applicable product scope.",
+    "notes": "The optional Halal National Mark can cover a product, service or production system. For products within the control scheme, obtain halal certificates covering the final products and their raw materials from a body registered with MOIAT. Check the separate conditions for displaying the mark.",
     "optional": true,
     "source_urls": [
       "https://moiat.gov.ae/en/programs/halal"
@@ -57,28 +60,46 @@
     "type": "html_only",
     "directories_published": [
       "Registered Halal Certification Bodies (HCBs)",
-      "Approved Accreditation Bodies",
-      "Approved slaughterhouses"
+      "Approved Halal Slaughter Houses"
     ],
-    "api_status": "MOIAT publishes an online directory of registered bodies and their status and scope. No documented public product-verification API was identified in this review."
+    "api_status": "Use the ministry directory to check the body, accreditation scope and validity. This tool does not check individual products."
   },
   "hcb_registration": {
     "fee_per_domain_aed": 1000,
     "certificate_fee_aed": 1000,
     "total_aed": 2000,
     "timeline_working_days": 10,
-    "notes": "AED 2,000 covers one registration domain plus one certificate. Each additional domain costs AED 1,000; accreditation and assessor expenses can be additional. These are certification-body registration fees, not a product certification quote.",
+    "notes": "The AED 2,000 total covers one domain and one registration certificate. Add AED 1,000 per additional domain. Accreditation changes, travel and assessor expenses can cost extra. Obtain a separate quotation for certifying a product.",
     "source_urls": [
       "https://www.moiat.gov.ae/en/services/registration-of-halal-certification-bodies"
+    ],
+    "documents": [
+      "Valid trade licence or equivalent",
+      "Current accreditation certificate and its scope from an accreditation body accepted by MOIAT"
     ]
   },
-  "recommended_approach": "Curated reference data plus a scheduled scrape of the HCB directory. No real-time API exists. Do not promise product-level certification lookup.",
+  "recommended_approach": "Confirm the product category and ingredients with MOIAT, then verify the certification body in the official directory and check that its scope covers the product.",
   "certification_scope_note": "These are scheme categories, not a statement that every food, cosmetic, medicine, or textile must carry halal certification or the optional National Mark. Confirm the product, ingredients, claims, and import requirements with MOIAT.",
   "source_urls": [
     "https://moiat.gov.ae/en/programs/halal",
     "https://moiat.gov.ae/en/programs/halal/registered-halal-certification-bodies",
-    "https://www.moiat.gov.ae/en/services/registration-of-halal-certification-bodies"
+    "https://www.moiat.gov.ae/en/services/registration-of-halal-certification-bodies",
+    "https://www.moiat.gov.ae/en/about-us/about-the-ministry"
   ],
-  "previous_knowledge_date": "2026-04-13",
-  "last_refresh_scope": "Targeted correctness audit of 2026-09-05: corrected the 2055-2 and 2055-4 standard scopes, distinguished optional National Mark use from product certification, refreshed MOIAT directory links, and clarified per-domain HCB fees against MOIAT sources. Not a full re-verification of every field in this pack."
+  "previous_knowledge_date": "2026-09-05",
+  "last_refresh_scope": "Reviewed the entire pack against MOIAT's ministry profile, halal programme, certification body directory and registration service. Individual bodies' accreditation and product status require a live lookup.",
+  "additional_standards": [
+    {
+      "code": "UAE.S GSO 713",
+      "scope": "Hygiene in poultry processing abattoirs and for their personnel"
+    },
+    {
+      "code": "UAE.S GSO 21",
+      "scope": "Hygiene in food plants and for their personnel"
+    },
+    {
+      "code": "UAE.S GSO 9",
+      "scope": "Prepackaged food labelling"
+    }
+  ]
 }

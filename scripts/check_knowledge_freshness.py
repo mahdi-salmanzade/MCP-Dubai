@@ -24,8 +24,10 @@ import json
 import sys
 from datetime import date
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from mcp_dubai._shared.schemas import KnowledgeMetadata
+from mcp_dubai.biz._data.loader import parse_pack
 
 _REPO_ROOT = Path(__file__).resolve().parents[1]
 _DATA_DIR = _REPO_ROOT / "src" / "mcp_dubai" / "biz" / "_data"
@@ -36,8 +38,6 @@ MAX_AGE_DAYS: dict[str, int] = {
     "medium": 190,
     "stable": 365,
 }
-
-DEFAULT_VOLATILITY = "high"
 
 
 def _today() -> date:
@@ -74,7 +74,12 @@ def _row(
     today: date,
 ) -> dict[str, object]:
     """Build and validate one freshness row."""
-    domain_name = str(domain)
+    if not isinstance(domain, str) or not domain.strip():
+        raise ValueError(f"{source}: missing domain")
+    domain_name = domain.strip()
+    url = urlsplit(str(verify_at))
+    if url.scheme != "https" or not url.hostname:
+        raise ValueError(f"{source}: verify_at must be an HTTPS URL")
     latest_stamp = date.fromisoformat(str(knowledge_date))
     full_stamp = date.fromisoformat(str(full_review_date))
     volatility_name = str(volatility)
@@ -91,6 +96,15 @@ def _row(
         raise ValueError(
             f"{source}: full_review_date {full_stamp} is after knowledge_date {latest_stamp}"
         )
+    if (
+        previous_knowledge_date is not None
+        and date.fromisoformat(str(previous_knowledge_date)) > latest_stamp
+    ):
+        raise ValueError(f"{source}: previous_knowledge_date is after knowledge_date")
+    if full_stamp < latest_stamp and (
+        not isinstance(last_refresh_scope, str) or not last_refresh_scope.strip()
+    ):
+        raise ValueError(f"{source}: targeted update needs a last_refresh_scope")
 
     budget = MAX_AGE_DAYS[volatility_name]
     full_review_age = (today - full_stamp).days
@@ -126,7 +140,7 @@ def audit() -> list[dict[str, object]]:
     rows: list[dict[str, object]] = []
     today = _today()
     for path in sorted(_DATA_DIR.glob("*.json")):
-        pack = json.loads(path.read_text())
+        pack = parse_pack(path.read_text(encoding="utf-8"), path.name)
         rows.append(
             _row(
                 source=path.name,
@@ -136,7 +150,7 @@ def audit() -> list[dict[str, object]]:
                 full_review_date=pack["full_review_date"],
                 previous_knowledge_date=pack.get("previous_knowledge_date"),
                 last_refresh_scope=pack.get("last_refresh_scope"),
-                volatility=pack.get("volatility", DEFAULT_VOLATILITY),
+                volatility=pack.get("volatility"),
                 verify_at=pack.get("verify_at"),
                 today=today,
             )
@@ -161,6 +175,8 @@ def audit() -> list[dict[str, object]]:
             )
         )
 
+    if len({row["domain"] for row in rows}) != len(rows):
+        raise ValueError("Multiple knowledge sources declare the same domain")
     rows.sort(key=lambda r: (not r["overdue"], -int(r["age_days"])))
     return rows
 
@@ -200,7 +216,7 @@ def main() -> int:
             for r in overdue:
                 print(f"  - {r['domain']}: re-verify against {r['verify_at']}")
         else:
-            print("All 19 full-review dates are within their alerting budgets.")
+            print(f"All {len(rows)} full-review dates are within their alerting budgets.")
         print(
             "Targeted updates advance only knowledge_date. They do not reset "
             "the full_review_date used by this gate."

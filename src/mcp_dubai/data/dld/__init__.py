@@ -1,10 +1,8 @@
 """
 DLD: Dubai Land Department real estate data via Dubai Pulse.
 
-The DLD API Gateway is paywalled at ~AED 31,500/year per product. The
-realistic open path is the former Dubai Pulse gateway, which exposes the
-same datasets as `dld_*-open-api` over the standard OAuth2
-client_credentials flow.
+The data.dubai catalogue lists the three DLD query endpoints used here.
+Reading the records requires OAuth credentials and dataset access.
 
 Tier: 1 (Dubai Pulse OAuth required)
 Source: https://apis.data.dubai
@@ -22,9 +20,8 @@ from __future__ import annotations
 FEATURE_META: dict[str, object] = {
     "name": "dld",
     "description": (
-        "Dubai Land Department real estate data via Dubai Pulse: sale "
-        "transactions, rent contracts (Ejari data), brokers, developers, "
-        "projects."
+        "Dubai Land Department real estate transactions, rent contracts "
+        "(Ejari data) and registered brokers via data.dubai."
     ),
     "tier": 1,
     "requires_auth": True,

@@ -34,8 +34,7 @@ async def gitex_info() -> dict[str, object]:
 async def ens_calendar() -> dict[str, object]:
     """
     Return the Expand North Star 2026 calendar and Supernova 0X details,
-    including the application window, competition stages and advertised
-    cash and in-kind prizes.
+    including the application window, competition stages, winners and awards.
     """
     return await tools.ens_calendar()
 

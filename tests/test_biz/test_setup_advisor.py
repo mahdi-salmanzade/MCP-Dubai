@@ -146,10 +146,10 @@ class TestSetupAdvisorEnvelope:
         knowledge = result["knowledge"]
         assert isinstance(knowledge, dict)
         assert knowledge["volatility"] == "high"
-        assert knowledge["verify_at"] == "https://invest.dubai.ae"
-        assert knowledge["knowledge_date"] == "2026-11-26"
-        assert knowledge["full_review_date"] == "2026-10-13"
-        assert knowledge["previous_knowledge_date"] == "2026-10-20"
+        assert knowledge["verify_at"] == "https://www.investindubai.gov.ae/"
+        assert knowledge["knowledge_date"] == "2026-12-29"
+        assert knowledge["full_review_date"] == "2026-12-29"
+        assert knowledge["previous_knowledge_date"] == "2026-11-26"
         assert "Resolution 11 of 2025" in knowledge["last_refresh_scope"]
         assert "disclaimer" in knowledge
 
@@ -228,9 +228,9 @@ class TestSetupAdvisorDiscovery:
         registry = get_knowledge_registry()
         meta = registry.get("setup_advisor")
         assert meta is not None
-        assert meta.knowledge_date == "2026-11-26"
-        assert meta.full_review_date == "2026-10-13"
-        assert meta.previous_knowledge_date == "2026-10-20"
+        assert meta.knowledge_date == "2026-12-29"
+        assert meta.full_review_date == "2026-12-29"
+        assert meta.previous_knowledge_date == "2026-11-26"
         assert meta.last_refresh_scope is not None
         assert meta.volatility == "high"
 
@@ -293,6 +293,7 @@ class TestOctoberFullReviewRegressions:
         )
         data = result["data"]
         assert data["jurisdiction"] == "offshore"
+        assert any("member residency" in w for w in data["warnings"])
         assert abs(data["estimated_setup_cost_aed"]["min"] - rak["setup_cost_usd"] * 3.6725) < 500
         assert data["budget_assessment"]["below_indicative_minimum"] is True
         assert not any("Ejari" in step or "visa quota" in step for step in data["next_steps"])
@@ -304,7 +305,7 @@ class TestOctoberFullReviewRegressions:
         )
         warnings = result["data"]["warnings"]
         assert any(w.startswith("Meydan") and "up to 6 visas" in w for w in warnings)
-        assert any(w.startswith("IFZA packages") and "up to 6 visas" in w for w in warnings)
+        assert any(w.startswith("IFZA requires confirmation") for w in warnings)
 
     @pytest.mark.asyncio
     async def test_saas_warning_mentions_de_minimis_and_sbr(self) -> None:
@@ -312,3 +313,59 @@ class TestOctoberFullReviewRegressions:
         warning = next(w for w in result["data"]["warnings"] if "QFZP" in w)
         assert "de minimis" in warning
         assert "Small Business Relief" in warning
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("industry", ["general", "retail", "fb", "trading", "consulting"])
+async def test_dtec_not_shortlisted_without_a_tech_industry(industry: str) -> None:
+    data = (await tools.setup_advisor("Local business", 22000, industry=industry))["data"]
+    assert "DSO Dtec" not in data["candidate_free_zones"]
+    assert all(option["zone"] != "DSO Dtec" for option in data["package_options"])
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("industry", ["tech", "saas", "ai", "fintech", "blockchain"])
+async def test_dtec_price_requires_activity_approval_and_desk_use(industry: str) -> None:
+    data = (await tools.setup_advisor("Technology startup", 22000, industry=industry))["data"]
+    assert "DSO Dtec" in data["candidate_free_zones"]
+    assert "https://dtec.ae/faqs/" in data["source_urls"]
+    warning = next(w for w in data["warnings"] if "Dtec" in w)
+    assert "accepts your activity" in warning
+    assert "36 hours per month" in warning
+
+
+@pytest.mark.asyncio
+async def test_difc_budget_counts_required_desk_and_registration() -> None:
+    data = (await tools.setup_advisor(activity="AI tools", budget_aed=25000, industry="ai"))["data"]
+    assert data["estimated_setup_cost_aed"]["min"] == 27911
+    assert data["budget_assessment"]["indicative_shortfall_aed"] == 2911
+    assert any("difc.com" in url for url in data["source_urls"])
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("budget", "industry", "quota", "minimum"),
+    [
+        (13000, "consulting", 6, 23600),
+        (20000, "saas", 3, 18050),
+        (30000, "ai", 5, None),
+    ],
+)
+async def test_quota_cost_consistent_with_free_zone_comparison(
+    budget: int, industry: str, quota: int, minimum: int | None
+) -> None:
+    from mcp_dubai.biz.free_zones.tools import compare_free_zones
+
+    data = (await tools.setup_advisor("Software", budget, industry=industry, visa_count=quota))[
+        "data"
+    ]
+    assert data["estimated_setup_cost_aed"]["min"] == minimum
+    if minimum is None:
+        assert data["budget_assessment"]["indicative_shortfall_aed"] is None
+        assert "DIFC Innovation Licence" not in data["candidate_free_zones"]
+    else:
+        assert data["budget_assessment"]["indicative_shortfall_aed"] == max(0, minimum - budget)
+        zones = (await compare_free_zones(visa_count=quota, budget_aed=minimum))["data"][
+            "free_zones"
+        ]
+        assert any(z["known_first_year_subtotal_aed"] == minimum for z in zones)
