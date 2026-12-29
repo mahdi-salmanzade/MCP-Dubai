@@ -1,0 +1,11 @@
+{
+  "sourceCommit": "7e56bfecf65358b7ceefd6f32b55952d2d29429d",
+  "version": "0.6.0",
+  "domains": {
+    "free_zones": "cce40980323234f574cef79ec2ee2845b191a1fd698ee6df1ab1cd34dfdebe5c",
+    "banks": "bde3cdc6047c28a4cfba50d474dcc441f37fc87483441b4ce1238a8a21902bec",
+    "visas": "56fa052149269cb20380e42d9b4b5fe79d94f30d33261c89c441498376f836f8",
+    "cost_of_living": "da725700210b13368ecbb520d2a14a006b39e2a3ba79d5e5d0c510982abe5c8b",
+    "founder_essentials": "bf4531c281306b10f2a910da5c7b0d262ea1e5e39c856345f1006bcd1e5d9298"
+  }
+}
