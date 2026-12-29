@@ -1,11 +1,11 @@
 {
   "domain": "tax_compliance",
-  "knowledge_date": "2026-12-21",
-  "full_review_date": "2026-10-20",
+  "knowledge_date": "2026-12-29",
+  "full_review_date": "2026-12-29",
   "volatility": "high",
   "verify_at": "https://tax.gov.ae",
   "source_brief_section": "6.4",
-  "disclaimer": "UAE tax rules changed materially through 2025/2026. From 1 January 2026 the VAT Law amendments (FDL 16/2025), the Tax Procedures Law amendments (FDL 17/2025), and the sweetened drinks tiered excise (Cabinet Decision 197 of 2025) all apply, and a new AML law (FDL 10/2025) has been in force since 14 October 2025. Small Business Relief now covers eligible tax periods ending through 31 December 2029 under Ministerial Decision 131 of 2026. The unified late-payment penalty (Cabinet Decision 129 of 2025) took effect 14 April 2026. Minimum excise prices for specified tobacco and vaping products apply from 1 September 2026 under Cabinet Decision 137 of 2026. From 1 October 2026 the amended VAT Executive Regulation (Cabinet Decision 149 of 2026), FTA Decision 13 of 2026 on supply verification before input tax deduction, FTA Decision 17 of 2026 on input tax for employee expenses, Ministerial Decision 168 of 2026 on ASP accreditation and Ministerial Decision 197 of 2026 amending the e-invoicing rules all apply. The e-invoicing pilot went live on 1 July 2026. The 30 October 2026 deadline for businesses with revenue at or above AED 50M to appoint an Accredited Service Provider (Ministerial Resolution 66 of 2026) has passed without extension, and those businesses go live on 1 January 2027. Cabinet Decision 173 of 2026 (announced 30 October 2026) replaces Cabinet Decision 106 of 2025 on e-invoicing penalties. The 30 November 2026 transitional DMTT registration deadline for fiscal years ending before 30 April 2026 has passed (FTA Decision 12 of 2026). The first Top-up Tax return for a calendar-2025 first Transition Year is due 30 June 2027 under Cabinet Decision 142 of 2024. The 31 October 2026 deadline for retrospective exemption applications by wholly owned government subsidiaries (FTA Decision 15 of 2026) has passed. Still upcoming: 31 December 2026 for refund claims on credit balances older than 5 years (FDL 17/2025 transition). The 30 September 2026 deadline for Corporate Tax returns and payment for calendar-year 2025 periods has passed; any return or payment made after it is late. Always verify against the FTA and MoF portals before quoting figures.",
+  "disclaimer": "Verify filing dates and eligibility with the FTA and MoF. Check the 31 December 2026 transitional deadline for old credit balances. VAT cash limits apply to supplies from 1 January 2027, also the first mandatory e-invoicing date for in-scope businesses at or above AED 50 million in revenue.",
   "currency": "AED",
   "corporate_tax": {
     "law": "Federal Decree-Law 47 of 2022",
@@ -20,12 +20,14 @@
       "summary": "Eligible free zone persons get 0% on Qualifying Income and 9% on the rest. The ordinary AED 375,000 0% band and Small Business Relief do not apply to a QFZP.",
       "current_rules_source": "Ministerial Decision 229 of 2025",
       "replaced": "Ministerial Decision 265 of 2023",
-      "saas_qualifying": false,
+      "saas_qualifying": null,
       "saas_note": "SaaS is not itself a named Qualifying Activity. Qualification depends on the counterparty, excluded activities and any qualifying intellectual-property income; do not assume all SaaS revenue is non-qualifying. QFZPs do not receive the ordinary AED 375,000 band on non-qualifying taxable income.",
-      "de_minimis": "Lower of 5% of revenue or AED 5,000,000",
+      "de_minimis": "Non-qualifying revenue must be at most the lower of 5% of total revenue and AED 5,000,000. Apply Article 4 of Cabinet Decision 100 of 2023 to both figures, including its exclusions for specified property, permanent establishments and IP.",
       "source_urls": [
         "https://mof.gov.ae/wp-content/uploads/2025/09/EN-Ministerial-Decision-No.-229-of-2025-Regarding-Qualifying-Activities-and-Excluded-Activities.pdf",
-        "https://tax.gov.ae/Datafolder/Files/Guides/CT/Free%20Zone%20Persons%20-%2020%2005%202024%20final%20for%20GCD.pdf"
+        "https://tax.gov.ae/Datafolder/Files/Guides/CT/Free%20Zone%20Persons%20-%2020%2005%202024%20final%20for%20GCD.pdf",
+        "https://mof.gov.ae/wp-content/uploads/2023/11/Cabinet-Decision-No.-100-of-2023-on-Determining-Qualifying-Income-for-the-Qualifying-Free-Zone-Person.pdf",
+        "https://tax.gov.ae/datafolder/Files/Legislation/Corporate%20Tax/CT%20law%20final/Federal-Decree-Law-No.47-24-10-2025.pdf"
       ],
       "compliance_procedures_2026": {
         "law": "FTA Decision 6 of 2026",
@@ -37,7 +39,8 @@
           "https://tax.gov.ae/Datafolder/Files/Legislation/2026/FTA%20Decision%20No.%206%20of%202026%20on%20Determining%20the%20Additional%20Procedures%20for%20the%20Compliance%20of%20QFZP%20-%20for%20publishing%20-%2007%202026.pdf",
           "https://tax.gov.ae/en/legislation/corporate.tax.aspx"
         ]
-      }
+      },
+      "eligibility": "Check substance, qualifying income, ordinary tax elections, transfer pricing and documentation, audited financial statements and the revenue test. Failing a condition generally costs QFZP status from the start of that tax period and for the next four tax periods."
     },
     "small_business_relief": {
       "name": "Small Business Relief",
@@ -47,24 +50,32 @@
       "revenue_threshold_aed": 3000000,
       "applies_to_tax_periods_commencing_on_or_after": "2023-06-01",
       "available_through_periods_ending": "2029-12-31",
-      "summary": "Eligible resident persons with revenue at or below AED 3M may elect Small Business Relief for tax periods beginning on or after 1 June 2023 and ending on or before 31 December 2029.",
+      "summary": "An eligible resident may elect relief if revenue is at most AED 3 million in the current and every previous tax period. The period must begin on or after 1 June 2023 and end by 31 December 2029. QFZPs and constituent companies of MNE groups defined by Cabinet Decision 44 of 2020 cannot elect it.",
       "source_urls": [
-        "https://mof.gov.ae/wp-content/uploads/2026/08/Ministerial-Decision-No.-131-of-2026-Amending-Certain-Provisions-of-Ministerial-Decision-No.-73-of-2023-on-Small-Business-Relief-for-the-Purposes-of-Federal-Decree-Law-No.-47-of-2022-EN.pdf"
+        "https://mof.gov.ae/wp-content/uploads/2026/08/Ministerial-Decision-No.-131-of-2026-Amending-Certain-Provisions-of-Ministerial-Decision-No.-73-of-2023-on-Small-Business-Relief-for-the-Purposes-of-Federal-Decree-Law-No.-47-of-2022-EN.pdf",
+        "https://tax.gov.ae/datafolder/Files/Legislation/Corporate%20Tax/Ministerial%20Decision%20No.%2073%20of%202023%20-%20for%20publishing.pdf"
       ]
     },
     "registration": {
       "deadline_law": "FTA Decision 3 of 2024",
       "late_registration_penalty_aed": 10000,
-      "waiver_announcement": "A Cabinet decision in effect from April 2025 (FTA implementation announced 7 May 2025) waives the AED 10,000 late-registration penalty, or credits it back if already paid, where the first Tax Return or annual declaration is filed within 7 months of the end of the first Tax Period or financial year instead of 9. It applies only to the first Tax Period and covers late-registration penalties from 1 June 2023. The FTA reported more than 68,600 beneficiaries by May 2026.",
+      "waiver_announcement": "A Cabinet decision in effect from 14 April 2025 (FTA implementation announced 7 May 2025) waives the AED 10,000 late-registration penalty, or credits it back if already paid, where the first Tax Return or annual declaration is filed within 7 months of the end of the first Tax Period or financial year instead of 9. It applies only to the first Tax Period and covers late-registration penalties from 1 June 2023. The FTA reported more than 68,600 beneficiaries by May 2026.",
       "waiver_source_urls": [
         "https://tax.gov.ae/en/media.centre/news/federal.tax.authority.to.waive.penalty.for.late.corporate.tax.registration.aspx",
-        "https://tax.gov.ae/en/media.centre/news/fta.expects.number.of.beneficiaries.from.corporate.tax.late.registration.penalty.waiver.initiative.to.rise.to.91000.aspx"
+        "https://tax.gov.ae/en/media.centre/news/fta.expects.number.of.beneficiaries.from.corporate.tax.late.registration.penalty.waiver.initiative.to.rise.to.91000.aspx",
+        "https://tax.gov.ae/Datafolder/Files/Pdf/2025/CTP006-Waiver-of-Late-Registration-Administrative-Penalty-02-07-2025.pdf"
+      ],
+      "new_resident_juridical_person": "UAE-incorporated resident juridical persons formed on or after 1 March 2024 generally have three months from incorporation, establishment or recognition. Foreign companies managed and controlled in the UAE, non-residents and earlier incorporations have separate rules.",
+      "resident_natural_person": "From calendar year 2024, residents with turnover from UAE businesses or business activities above AED 1 million must apply by 31 March of the next year.",
+      "source_urls": [
+        "https://tax.gov.ae/en/media.centre/news/federal.tax.authority.issues.public.clarification.on.registration.timelines.for.taxable.persons.for.corporate.tax.aspx",
+        "https://tax.gov.ae/en/media.centre/news/federal.tax.authority.issues.new.decision.on.specified.timeframes.for.corporate.tax.registration.aspx"
       ]
     },
     "filing": {
       "deadline_months_after_period_end": 9,
       "portal": "EmaraTax (https://eservices.tax.gov.ae)",
-      "current_cycle": {
+      "previous_cycle": {
         "tax_period": "Financial year ended 2025-12-31",
         "return_and_payment_due": "2026-09-30",
         "note": "The FTA confirmed that all Taxable Persons with a financial year ended 31 December 2025, including Small Business Relief electors, had to file and pay by 30 September 2026. Other year ends follow the 9-month rule.",
@@ -72,7 +83,15 @@
           "https://tax.gov.ae/en/media.centre/News/federal.tax.authority.calls.on.all.persons.subject.to.corporate.tax.to.file.their.tax.returns.and.pay.the.corporate.tax.due.within.the.specified.timeframes.to.avoid.latepayment.penalties.aspx",
           "https://tax.gov.ae/en/media.centre/News/pr.2809.aspx"
         ],
-        "deadline_status": "PASSED. The 30 September 2026 deadline has expired; returns filed or tax paid after it are late, and unpaid tax attracts the unified late-payment penalty (Cabinet Decision 129 of 2025)."
+        "deadline_status": "PASSED. The 30 September 2026 deadline expired. Unpaid tax attracts the late-payment penalty under Cabinet Decision 75 of 2023."
+      },
+      "current_cycle": {
+        "tax_period": "Financial year ending 2026-12-31",
+        "return_and_payment_due": "2027-09-30",
+        "note": "Projected standard deadline under Articles 48 and 53 of the Corporate Tax Law. Confirm the assigned period and any specific deadlines with the FTA. Check the earlier first-period filing condition separately for the late registration waiver.",
+        "source_urls": [
+          "https://tax.gov.ae/datafolder/Files/Legislation/Corporate%20Tax/CT%20law%20final/Federal-Decree-Law-No.47-24-10-2025.pdf"
+        ]
       }
     },
     "transfer_pricing": {
@@ -83,7 +102,7 @@
       ],
       "local_master_file_threshold_aed": 200000000,
       "mne_group_threshold_aed": 3150000000,
-      "tp_disclosure_note": "Corporate Tax return disclosure form: the Related Parties schedule applies where the aggregate value of Related Party transactions exceeds AED 40 million, and only transaction categories above AED 4 million must be disclosed; the Connected Persons schedule applies where payments or benefits to a Connected Person exceed AED 500,000. Source: FTA Corporate Tax Returns Guide (CTGTXR1, 11 November 2024).",
+      "tp_disclosure_note": "FTA Corporate Tax Returns Guide CTGTXR1, section 16. If all related-party transactions exceed AED 40 million in aggregate, disclose categories exceeding AED 4 million in aggregate. Exclude dividends declared between related parties from both tests. Report payments or benefits over AED 500,000 per connected person, aggregating that person's related parties.",
       "local_master_file_note": "Ministerial Decision 97 of 2023 requires a master file and local file where the taxable person's revenue in the tax period is AED 200 million or more, or where it is a constituent entity of an MNE group with total consolidated group revenue of AED 3.15 billion or more.",
       "source_urls": [
         "https://tax.gov.ae/Datafolder/Files/Guides/CT/CT-Returns-EN-11-11-2024.pdf",
@@ -96,10 +115,10 @@
       "applies_to": "MNE groups with consolidated revenue of EUR 750 million or more in at least two of the four fiscal years immediately preceding the tested fiscal year",
       "effective_from": "2025-01-01",
       "registration_status": {
-        "status": "FTA Decision 12 of 2026 (issued 16 July 2026, published 4 August 2026) generally requires a DMTT registration application within 7 months of the end of the first in-scope fiscal year. For fiscal years ending before 30 April 2026, the application was due by 30 November 2026. A Domestic Designated Filing Entity registers on behalf of the domestic group. Ministerial Decision 133 of 2026 separately identifies Pillar Two Information Return filers. Confirm operational filing requirements with the FTA.",
+        "status": "FTA Decision 12 of 2026 (issued 16 July 2026, published 4 August 2026) generally requires a DMTT registration application within 7 months of the end of the first in-scope fiscal year. For fiscal years ending before 30 April 2026, the application was due by 30 November 2026. If appointed, a Domestic Designated Filing Entity handles the relevant applications and notifications for its group. Ministerial Decision 133 of 2026 separately identifies Pillar Two Information Return filers. Confirm operational filing requirements with the FTA.",
         "first_return_expected_due": "2027-06-30",
-        "first_return_note": "Confirmed by primary law: Article 8.1 of the Annexure to Cabinet Decision 142 of 2024 requires the Top-up Tax Return no later than 15 months after the end of the Reporting Fiscal Year, or 18 months for the first Transition Year of any Constituent Entity of the MNE Group, and Article 11 requires payment by the return due date. For a group whose first Transition Year is calendar 2025, the return and payment are due 30 June 2027; other year ends follow the same rule.",
-        "first_return_basis": "Cabinet Decision 142 of 2024, Annexure Article 8.1 (filing) and Article 11 (payment)",
+        "first_return_note": "Article 8.1.2 as amended requires the Top-up Tax Return within 15 months of fiscal year end, extended to 18 months for the first Transition Year of any constituent entity, joint venture or JV subsidiary of the group. Payment follows the return deadline. For a calendar 2025 first Transition Year, this is 30 June 2027.",
+        "first_return_basis": "Cabinet Decision 142 of 2024, Annexure Articles 8.1 and 11, as amended by Cabinet Decision 194 of 2026.",
         "source_urls": [
           "https://tax.gov.ae/Datafolder/Files/Pdf/2026/legislation/FTA%20Decision%20No.%2012%20of%202026%20on%20Registration%20and%20Deregistration%20Timelines%20-%2008%202026.pdf",
           "https://tax.gov.ae/en/legislation/corporate.tax.aspx",
@@ -107,15 +126,19 @@
           "https://mof.gov.ae/wp-content/uploads/2025/02/English-Cabinet-Decision-142-of-2024-on-Top-up-Tax-on-MNEs-1.pdf",
           "https://tax.gov.ae/en/media.centre/News/federal.tax.authority.issues.new.guide.on.scope.and.registration.for.topup.tax.on.multinational.enterprises.aspx",
           "https://tax.gov.ae/Datafolder/Files/Guides/Top-Up-Taxes/TTGREG1%20-%20Scope%20and%20Registration%20guide%20-%2008%202026.pdf",
-          "https://tax.gov.ae/en/media.centre/news.aspx"
+          "https://tax.gov.ae/en/media.centre/news.aspx",
+          "https://mof.gov.ae/wp-content/uploads/2026/12/Cabinet-Decision-No.-194-of-2026-on-the-Amendment-of-Certain-Provisions-of-Cabinet-Decision-No.-142-of-2024-EN.pdf",
+          "https://tax.gov.ae/en/taxes/corporate.tax/corporate.tax.guides.references.aspx",
+          "https://tax.gov.ae/Datafolder/Files/Guides/Top-Up-Taxes/P2%20-%20Excluded%20Entities%20guide%20-%2025%2008%202026.pdf"
         ],
         "registration_law": "FTA Decision 12 of 2026",
         "registration_deadline_general": "Within 7 months from the end of the first fiscal year in which the entity is in scope",
         "registration_deadline_transitional": "2026-11-30",
         "registration_deadline_transitional_applies_to": "Entities with a fiscal year ending before 2026-04-30 (for example, calendar-year 2025)",
-        "deregistration": "Apply within 6 months of ceasing to exist or of the end of the fiscal year in which the entity leaves the MNE group; entities ceasing before 30 June 2026 must apply by 31 December 2026. Out-of-scope notifications are due within 6 months of the tested fiscal year end.",
+        "deregistration": "Apply within six months from the earlier of ceasing to exist or the end of the year in which the entity leaves the MNE group and is no longer in scope. If the entity ceased to exist before 30 June 2026, apply by 31 December 2026. Settle outstanding tax and penalties and file all due returns.",
         "guide": "FTA Top-up Tax Guide on Scope and Registration (TTGREG1), issue date 26 August 2026 on the FTA guides page and announced by the FTA on 7 October 2026. It restates the 30 November 2026 registration deadline for entities whose first in-scope fiscal year ends before 30 April 2026 and the 7-month rule for all other cases, and covers DDFE registration and the choice of Pillar Two Information Return filer. A companion guide on Excluded Entities and Investment Entities (TTGEIE1) carries the same issue date.",
-        "registration_deadline_transitional_status": "PASSED as of 2026-12-12. Article 2(2) of FTA Decision 12 of 2026 set the deadline at 30 November 2026. No extension was found in FTA news or the Corporate Tax legislation register. Confirm any late registration with the FTA."
+        "registration_deadline_transitional_status": "PASSED. FTA Decision 12 of 2026 Article 2(2) set 30 November 2026. No extension was found in the FTA legislation register or news on 29 December 2026. Confirm late registration directly with the FTA.",
+        "scope_notifications": "If the MNE group leaves scope, notify within six months of the tested year end. The notification covers that year and the next four. If back in scope, notify within seven months of the relevant year end. Otherwise apply to deregister within six months of the fifth consecutive out-of-scope year end."
       },
       "information_return": {
         "law": "Ministerial Decision 133 of 2026",
@@ -125,9 +148,12 @@
         "foreign_filing_relief": "Local filing is relieved where a qualifying return is filed by an ultimate parent or designated filing entity in a jurisdiction with a qualifying competent authority agreement effective for the reporting year; the FTA must still be notified of the filing entity identity and location.",
         "source_urls": [
           "https://mof.gov.ae/wp-content/uploads/2026/08/Ministerial-Decision-No133-of-2026-on-Pillar-Two-Information-Return-EN.pdf",
-          "https://mof.gov.ae/wp-content/uploads/2025/02/English-Cabinet-Decision-142-of-2024-on-Top-up-Tax-on-MNEs-1.pdf"
+          "https://mof.gov.ae/wp-content/uploads/2025/02/English-Cabinet-Decision-142-of-2024-on-Top-up-Tax-on-MNEs-1.pdf",
+          "https://mof.gov.ae/wp-content/uploads/2026/12/Cabinet-Decision-No.-194-of-2026-on-the-Amendment-of-Certain-Provisions-of-Cabinet-Decision-No.-142-of-2024-EN.pdf"
         ],
-        "filing_deadline_note": "Article 15 of the Annexure to Cabinet Decision 142 of 2024 requires the Pillar Two Information Return and related notifications no later than 15 months after the end of the Reporting Fiscal Year. Article 15 as published does not state the 18-month first-year rule that Article 8.1 gives the Top-up Tax Return; confirm the first-year filing date with the FTA."
+        "filing_deadline_note": "Article 15.4 as amended by Cabinet Decision 194 of 2026 applies the same 15-month deadline to the Pillar Two Information Return and notifications, extended to 18 months for the first Transition Year of any constituent entity, joint venture or JV subsidiary of the group.",
+        "deadline_months": 15,
+        "first_transition_year_deadline_months": 18
       },
       "commentary_and_guidance": {
         "law": "Ministerial Decision 96 of 2026",
@@ -138,16 +164,43 @@
         "source_urls": [
           "https://mof.gov.ae/wp-content/uploads/2026/06/Ministerial-Decision-No.-96-of-2026-on-the-Commentary-and-Agreed-Administrative-Guidance-for-the-Purposes-of-Cabinet-Decision-No.-142-of-2024-on-the-Imposition-of-Top-Up-Tax-on-Multinational-Enterprises-en.pdf"
         ]
+      },
+      "amendments_2026": {
+        "law": "Cabinet Decision 194 of 2026",
+        "issued_on": "2026-12-11",
+        "announced_on": "2026-12-23",
+        "applies_to_fiscal_years_starting_on_or_after": "2025-01-01",
+        "commencement": "The day after Official Gazette publication. The publication date is unconfirmed. Individual safe harbours have separate application dates.",
+        "filing": "A domestic designated filing entity can register once for itself and the entities and permanent establishments it covers. A designated local entity handles the information return or notifications. Check the revised Transition Year definition before using the extended deadline.",
+        "transitional_cbcr_safe_harbour": {
+          "start_before": "2028-01-01",
+          "end_before": "2029-07-01",
+          "transition_rate_pct_by_start_year": {
+            "2025": 16,
+            "2026": 17,
+            "2027": 17
+          }
+        },
+        "simplified_etr_election_for_years_starting_from": "2025-12-31",
+        "substance_based_tax_incentive_election_for_years_starting_from": "2026-01-01",
+        "note": "Elections are conditional. Non-refundable corporate tax credits cannot offset top-up tax.",
+        "source_urls": [
+          "https://mof.gov.ae/wp-content/uploads/2026/12/Cabinet-Decision-No.-194-of-2026-on-the-Amendment-of-Certain-Provisions-of-Cabinet-Decision-No.-142-of-2024-EN.pdf",
+          "https://mof.gov.ae/en/news/ministry-of-finance-announces-amendments-to-cabinet-decision-on-top-up-tax-for-multinational-enterprises/",
+          "https://tax.gov.ae/Datafolder/Files/Pdf/2026/Guide/Safe-Harbour-and-Simplification-Measures-Guide-12-2026.pdf"
+        ]
       }
     },
     "sports_entities_exemption": {
       "law": "Cabinet Decision 1 of 2026",
       "decision_date": "2026-01-12",
       "retroactive_from": "2023-06-01",
-      "summary": "Qualifying non-commercial sports entities (international sports entities, sports entities, and supporting ancillary entities) are exempt from corporate tax retroactively from 1 June 2023. Conditions include recognition by the Ministry of Sports or competent authority and exclusive use of income and assets for the entity's objectives; entities must register and apply for the exemption with the FTA and file an annual declaration.",
+      "summary": "Eligible international sports bodies and their wholly owned and controlled sports or ancillary entities may apply. Verify the recognition and ownership tests for each entity type. Restrict activity to the statutory objectives, use income and assets for them or necessary reasonable expenses, and meet the restrictions on private benefit. Register, apply with evidence and submit annual declarations.",
       "source_urls": [
         "https://mof.gov.ae/en/news/ministry-of-finance-announces-the-issuance-of-a-cabinet-decision-exempting-certain-sports-entities-from-corporate-tax-to-support-the-continued-development-of-the-sports-ecosystem/",
-        "https://mof.gov.ae/wp-content/uploads/2026/02/Cabinet-Decision-No.1-of-2026-on-Exempting-Certain-Sports-Entities-from-Corporate-Tax-for-the-Purposes-of-Federal-Decree-Law-en-10.2.26.pdf"
+        "https://mof.gov.ae/wp-content/uploads/2026/02/Cabinet-Decision-No.1-of-2026-on-Exempting-Certain-Sports-Entities-from-Corporate-Tax-for-the-Purposes-of-Federal-Decree-Law-en-10.2.26.pdf",
+        "https://tax.gov.ae/Datafolder/Files/Legislation/2026/FTADecisionNo15Of2026onProvisionsonExemptionFromCorporateTax.pdf",
+        "https://tax.gov.ae/Datafolder/Files/Legislation/Federal-Tax-Authority/FTA%20Decision%20No.%2011%20of%202023%20on%20The%20Requirements%20of%20Submitting%20a%20Declaration%20for%20Exempt%20Persons%20-%20for%20publishing.pdf"
       ]
     },
     "exemption_applications": {
@@ -155,34 +208,181 @@
       "issued_on": "2026-09-08",
       "effective_from": "2026-09-15",
       "repeals": "FTA Decision 7 of 2023",
-      "summary": "Exempt-category persons under Article 4(1)(f) to (i) of the Corporate Tax Law (qualifying public benefit entities, qualifying investment funds, pension and social security funds, qualifying wholly owned subsidiaries and Cabinet-designated persons) must register under the FTA Decision 3 of 2024 timelines and then apply for exemption no later than 90 business days after the end of the tax period in which they met the conditions.",
+      "summary": "Register under the timelines of FTA Decision 3 of 2024 for Article 4(1)(e) to (i). Only categories (f) to (i) use the separate exemption application process after registration approval. These include qualifying investment funds, qualifying pension and social security funds, eligible wholly owned entities and Cabinet-designated persons. Qualifying public benefit entities under (e) follow Article 9 and the Cabinet listing process.",
       "special_deadlines": [
-        "Persons covered by Cabinet Decision 55 of 2025 applying retrospectively: by 2026-12-31.",
+        "Eligible foreign entities under Cabinet Decision 55 of 2025 seeking retrospective exemption must apply by 31 December 2026. Check whole ownership, control and permitted activities.",
         "Persons covered by a Cabinet decision issued on or after 2026-01-01 (for example Cabinet Decision 1 of 2026 on sports entities) applying retrospectively: within 90 business days from the end of the tax period in which the decision was issued.",
-        "Qualifying limited partnership juridical persons under Article 5 of Cabinet Decision 34 of 2025, for 2025 tax periods ending on or before 2026-08-31: by 2026-12-31.",
-        "Wholly owned subsidiaries of government or government-controlled entities for tax periods ending before 2026-01-01: by 2026-10-31 (PASSED as of 2026-11-26; no extension found on the FTA legislation register or in FTA news)."
+        "Eligible juridical persons under Article 5 of Cabinet Decision 34 of 2025 must apply by 31 December 2026 for periods starting in calendar 2025 and ending by 31 August 2026.",
+        "The deadline for eligible entities wholly owned and controlled by government or government-controlled entities for periods ending before 1 January 2026 was 31 October 2026. It has passed."
       ],
       "source_urls": [
-        "https://tax.gov.ae/Datafolder/Files/Legislation/2026/FTADecisionNo15Of2026onProvisionsonExemptionFromCorporateTax.pdf"
-      ]
+        "https://tax.gov.ae/Datafolder/Files/Legislation/2026/FTADecisionNo15Of2026onProvisionsonExemptionFromCorporateTax.pdf",
+        "https://tax.gov.ae/datafolder/Files/Legislation/Corporate%20Tax/CT%20law%20final/Federal-Decree-Law-No.47-24-10-2025.pdf",
+        "https://tax.gov.ae/Datafolder/Files/Pdf/2026/legislation/Cabient-Decision-No-55-of-2025.pdf",
+        "https://tax.gov.ae/datafolder/Files/Legislation/2025/Cabinet-Decision-No-34-of-2025-0On-Qualifying-Investment-Funds-and-Qualifying-Limited-Partnerships.pdf",
+        "https://tax.gov.ae/Datafolder/Files/Legislation/Federal-Tax-Authority/FTA%20Decision%20No.%2011%20of%202023%20on%20The%20Requirements%20of%20Submitting%20a%20Declaration%20for%20Exempt%20Persons%20-%20for%20publishing.pdf"
+      ],
+      "registration_categories": [
+        "e",
+        "f",
+        "g",
+        "h",
+        "i"
+      ],
+      "application_categories": [
+        "f",
+        "g",
+        "h",
+        "i"
+      ],
+      "normal_application_window": "After the period in which the exemption conditions were met ends, apply within 90 federal business days of that period end. Decision 15 covers applications from 15 September 2026 for periods starting on or after 1 June 2023.",
+      "annual_declaration": "Under FTA Decision 11 of 2023, persons exempt under Article 4(1)(e) to (i) file a declaration within nine months of period end confirming ongoing eligibility and valid FTA records."
     },
     "fta_service_fees": {
       "law": "Cabinet Decision 174 of 2025",
       "effective_from": "2026-01-01",
       "note": "Cabinet Decision 174 of 2025 revised FTA service fees from 1 January 2026: new fees for Unilateral Advance Pricing Agreement applications, and the paid paper Tax Registration Certificate and Warehouse Keeper Registration Certificate replaced by free electronic certificates with QR-code verification.",
       "source_urls": [
-        "https://tax.gov.ae/en/media.centre/news/implementation.of.amendments.to.certain.provisions.of.the.federal.tax.authoritys.service.fees.effective.from.1.january.2026.aspx"
-      ]
+        "https://tax.gov.ae/en/media.centre/news/implementation.of.amendments.to.certain.provisions.of.the.federal.tax.authoritys.service.fees.effective.from.1.january.2026.aspx",
+        "https://tax.gov.ae/Datafolder/Files/Legislation/2025/Cabinet%20Decision%20No.%2065%20of%202020%20on%20FTA%20Services%20Fees%20and%20its%20amendments%20-%20for%20publishing%20%2003%2012%202025.docx.pdf"
+      ],
+      "unilateral_advance_pricing_agreement_aed": {
+        "first_application": 30000,
+        "renewal_or_amendment": 15000
+      }
     },
     "guides_2026": {
-      "note": "Confirmed on the FTA guides pages (checked 2026-11-26): Corporate Tax Guide on Taxation of Family Foundations (CTGFF1, 10 June 2026), Basic Tax Information Bulletin on Corporate Tax Losses (25 June 2026), Education Sector VAT Guide (VATGED1, 29 June 2026), Top-up Tax guides TTGREG1 (Scope and Registration) and TTGEIE1 (Excluded Entities and Investment Entities) (both 26 August 2026), VAT Public Clarification VATP046 on the VAT Decree-Law amendments (4 September 2026), and the Free Zones and Designated Zones for Tax Purposes guide (TAXP010, 2 October 2026) covering Corporate Tax, VAT and Excise. Also dated 2 October 2026: VAT Public Clarification VATP047 on the reverse charge mechanism for metal scrap trading among UAE VAT registrants. Published since the 20 October 2026 check: Corporate Tax Guide on Tax Groups (CTGTGR1, 11 November 2026), VAT Public Clarification VATP048 on verification of the validity and integrity of supplies before deduction of input tax (11 November 2026), and a Business Bulletin on the treatment of a Family Foundation (17 November 2026). These three were confirmed from the FTA guides listings only; their texts were not reviewed. The FTA listings checked on 12 December 2026 include two clarifications on ownership and continuity of ownership when transferring tax losses (CTP013 and CTP014, 27 November), a Top-up Tax guide for governmental entities (TTGGLE1, 9 December) and a guide to private clarifications (TPGPC1, 11 December).",
+      "note": "Selected FTA listings checked 29 December 2026. Dates are the issue dates shown on the FTA guides pages. Includes the Taxation of Family Foundations guide and the later family foundation bulletin. Consult the linked texts for detailed scenarios.",
       "source_urls": [
         "https://tax.gov.ae/en/taxes/corporate.tax/corporate.tax.guides.references.aspx",
-        "https://tax.gov.ae/en/taxes/vat/guides.references.aspx",
-        "https://tax.gov.ae/Datafolder/Files/Pdf/2026/Guide/CTP013.pdf",
-        "https://tax.gov.ae/Datafolder/Files/Pdf/2026/Guide/CTP014.pdf",
-        "https://tax.gov.ae/Datafolder/Files/Pdf/2026/Guide/Top-up%20Tax%20-%20Governmental%20Entities%20EN%20-%2012%202026.pdf",
-        "https://tax.gov.ae/Datafolder/Files/Pdf/2026/Guide/Private%20Clarifications%20-%20EN%20-%2009%2012%202026.pdf"
+        "https://tax.gov.ae/en/taxes/vat/guides.references.aspx"
+      ],
+      "items": [
+        {
+          "title": "CTGFF1 · Taxation of Family Foundations",
+          "issue_date": "2026-06-10",
+          "url": "https://tax.gov.ae/Datafolder/Files/Pdf/2026/Guide/Family%20Foundations%20Guide%20-%20EN%20-%2005%2006%202026.pdf"
+        },
+        {
+          "title": "Corporate Tax Losses bulletin",
+          "issue_date": "2026-06-25",
+          "url": "https://tax.gov.ae/Datafolder/Files/Pdf/2026/CT-Tax-Bulletin-Corporate-Tax-Losses-EN.pdf"
+        },
+        {
+          "title": "VATGED1 · Education sector",
+          "issue_date": "2026-06-29",
+          "url": "https://tax.gov.ae/Datafolder/Files/Pdf/2026/Guide/VAT%20Education%20Guide%20-%2029%2006%202026-rep.pdf"
+        },
+        {
+          "title": "TTGREG1 · Top-up tax scope and registration",
+          "issue_date": "2026-08-26",
+          "url": "https://tax.gov.ae/Datafolder/Files/Guides/Top-Up-Taxes/TTGREG1%20-%20Scope%20and%20Registration%20guide%20-%2008%202026.pdf"
+        },
+        {
+          "title": "TTGEIE1 · Excluded entities and investment entities",
+          "issue_date": "2026-08-26",
+          "url": "https://tax.gov.ae/Datafolder/Files/Guides/Top-Up-Taxes/P2%20-%20Excluded%20Entities%20guide%20-%2025%2008%202026.pdf"
+        },
+        {
+          "title": "VATP046 · VAT law amendments",
+          "issue_date": "2026-09-04",
+          "url": "https://tax.gov.ae/Datafolder/Files/Guides/VAT/PublicClarifications/VATP046%20-%20Amendments%20to%20VAT%20Decree-Law%20-%2009%202026.pdf"
+        },
+        {
+          "title": "TAXP010 · Free zones and designated zones",
+          "issue_date": "2026-10-02",
+          "url": "https://tax.gov.ae/Datafolder/Files/Pdf/2026/Guide/TAXP010%20-%20Designated%20Zones%20for%20CT%20VAT%20Excise%20-%2010%202026.pdf"
+        },
+        {
+          "title": "VATP047 · Reverse charge on metal scrap",
+          "issue_date": "2026-10-02",
+          "url": "https://tax.gov.ae/Datafolder/Files/Pdf/2026/Guide/VATP047%20-%20Reverse%20Charge%20Mechanism%20on%20Metal%20Scrap%20-%2010%202026.pdf"
+        },
+        {
+          "title": "CTGTGR1 · Tax groups",
+          "issue_date": "2026-11-11",
+          "url": "https://tax.gov.ae/DataFolder/Files/Guides/CT/Tax%20Group%20Guide%20EN.pdf"
+        },
+        {
+          "title": "VATP048 · Verification of supplies",
+          "issue_date": "2026-11-11",
+          "url": "https://tax.gov.ae/Datafolder/Files/Guides/VAT/PublicClarifications/VATP048%20Verification%20of%20the%20Validity%20and%20Integrity%20of%20Supplies.pdf"
+        },
+        {
+          "title": "Treatment of a Family Foundation bulletin",
+          "issue_date": "2026-11-17",
+          "url": "https://tax.gov.ae/Datafolder/Files/Pdf/2026/CT%20Tax%20Bulletin-Family%20Foundation%20Business%20Bulletin%20-%20English.pdf"
+        },
+        {
+          "title": "CTP013 · Ownership for tax loss transfers",
+          "issue_date": "2026-11-27",
+          "url": "https://tax.gov.ae/Datafolder/Files/Pdf/2026/Guide/CTP013.pdf"
+        },
+        {
+          "title": "CTP014 · Continuity of ownership for tax loss transfers",
+          "issue_date": "2026-11-27",
+          "url": "https://tax.gov.ae/Datafolder/Files/Pdf/2026/Guide/CTP014.pdf"
+        },
+        {
+          "title": "TTGGLE1 · Top-up tax for governmental entities",
+          "issue_date": "2026-12-09",
+          "url": "https://tax.gov.ae/Datafolder/Files/Pdf/2026/Guide/Top-up%20Tax%20-%20Governmental%20Entities%20EN%20-%2012%202026.pdf"
+        },
+        {
+          "title": "TPGPC1 · Private clarifications",
+          "issue_date": "2026-12-11",
+          "url": "https://tax.gov.ae/Datafolder/Files/Pdf/2026/Guide/Private%20Clarifications%20-%20EN%20-%2009%2012%202026.pdf"
+        },
+        {
+          "title": "TTGSHO1 · Transitional CbCR safe harbour and other simplification measures",
+          "issue_date": "2026-12-25",
+          "url": "https://tax.gov.ae/Datafolder/Files/Pdf/2026/Guide/Safe-Harbour-and-Simplification-Measures-Guide-12-2026.pdf"
+        }
+      ]
+    },
+    "related_party_revenue": {
+      "law": "FTA Directive on Tax Transactions 9 of 2026",
+      "issued_on": "2026-12-18",
+      "listed_by_fta_on": "2026-12-23",
+      "applies_to_tax_periods_starting_on_or_after": "2026-01-01",
+      "summary": "Use the applicable accounting standards for revenue and turnover. Transactions and arrangements with related parties must meet the arm’s length standard in Corporate Tax Law Article 34(2) to (5). This directive excludes the top-up tax regime under Cabinet Decision 142 of 2024.",
+      "source_urls": [
+        "https://tax.gov.ae/Datafolder/Files/Legislation/2026/2026-09%20-%20%20CT%20-%20Revenue%20and%20Turnover%20for%20transactions%20with%20Related%20Parties.pdf",
+        "https://tax.gov.ae/en/legislation/corporate.tax.aspx"
+      ]
+    },
+    "application_note": "The date above is the first possible tax period start under Article 69. Article 70 gives the law itself effect 15 days after Gazette publication.",
+    "applies_to_tax_periods_starting_from": "2023-06-01",
+    "source_urls": [
+      "https://tax.gov.ae/datafolder/Files/Legislation/Corporate%20Tax/CT%20law%20final/Federal-Decree-Law-No.47-24-10-2025.pdf",
+      "https://tax.gov.ae/Datafolder/Files/Legislation/Corporate%20Tax/Cabinet%20Decision%20No.%20116%20of%202022%20-%20for%20publishing.pdf"
+    ],
+    "rd_tax_credit": {
+      "law": "Cabinet Decision 215 of 2025 and Ministerial Decision 24 of 2026",
+      "applies_to_periods_starting_from": "2026-01-01",
+      "refundable": false,
+      "summary": "Qualifying UAE R&D requires pre-approval and supporting records including audited financial statements. The rates apply progressively to qualifying expenditure, subject to average qualifying staff thresholds and group rules. If a threshold is missed, use the highest rate for which both tests are met. The estimate excludes this credit. Check Cabinet Decision 194 of 2026 before considering any top-up tax interaction.",
+      "bands": [
+        {
+          "up_to_aed": 1000000,
+          "minimum_average_rd_staff": 2,
+          "rate_pct": 15
+        },
+        {
+          "up_to_aed": 2000000,
+          "minimum_average_rd_staff": 6,
+          "rate_pct": 35
+        },
+        {
+          "up_to_aed": 5000000,
+          "minimum_average_rd_staff": 14,
+          "rate_pct": 50
+        }
+      ],
+      "source_urls": [
+        "https://mof.gov.ae/wp-content/uploads/2026/03/Cabinet-Decision-No.-215-of-2025-on-Research-Development-Tax-Credit-en.pdf",
+        "https://mof.gov.ae/wp-content/uploads/2026/03/Ministerial-Decision-No.-24-of-2026-on-the-Implementation-of-Certain-Provisions-of-Cabinet-Decision-No.-215-of-2025-on-Research-Development-Tax-Credit-en.pdf",
+        "https://mof.gov.ae/wp-content/uploads/2026/12/Cabinet-Decision-No.-194-of-2026-on-the-Amendment-of-Certain-Provisions-of-Cabinet-Decision-No.-142-of-2024-EN.pdf"
       ]
     }
   },
@@ -198,7 +398,9 @@
     "filing_deadline_day_of_month": 28,
     "source_urls": [
       "https://www.tax.gov.ae/en/taxes/Vat/vat.topics/registration.for.vat.aspx",
-      "https://u.ae/en/information-and-services/finance-and-investment/taxation/vat/filing-a-tax-return-for-vat"
+      "https://u.ae/en/information-and-services/finance-and-investment/taxation/vat/filing-a-tax-return-for-vat",
+      "https://tax.gov.ae/datafolder/Files/Legislation/2025/Federal%20Decree-Law%20No.%208%20of%202017%20and%20amendments%20-%20publishing%2028%2011%202025.pdf",
+      "https://tax.gov.ae/Datafolder/Files/Legislation/2026/Law-No-8-of-2017-and-its-amendments--09-2026.pdf"
     ],
     "amendments_2026": {
       "law": "Federal Decree-Law 16 of 2025",
@@ -219,47 +421,57 @@
       "directives": [
         {
           "number": 1,
-          "topic": "Judicial expert services"
+          "topic": "Judicial expert services",
+          "published_on": "2026-07-10",
+          "url": "https://tax.gov.ae/Datafolder/Files/Legislation/2026/2026-01%20-%20VAT%20-%20Judicial%20Expert%20Services%20-%2007%202026.pdf"
         },
         {
           "number": 2,
-          "topic": "VAT adjustments after a registrant exits a tax group"
+          "topic": "VAT adjustments after a registrant exits a tax group",
+          "published_on": "2026-07-10",
+          "url": "https://tax.gov.ae/Datafolder/Files/Legislation/2026/2026-02%20-%20VAT%20-%20Adjustment%20for%20VAT%20Group%20Members%20-%2007%202026.pdf"
         },
         {
           "number": 3,
-          "topic": "Conversion of digital currency values into AED"
+          "topic": "Conversion of digital currency values into AED",
+          "published_on": "2026-07-17",
+          "url": "https://tax.gov.ae/Datafolder/Files/Legislation/2026/2026-03%20-%20VAT%20-%20Method%20of%20Converting%20Consideration%20Received%20in%20Digital%20Currency%20into%20AED%20-%2007%202026.pdf"
         },
         {
           "number": 4,
-          "topic": "Fees and charges in life insurance and life reinsurance contracts"
+          "topic": "Fees and charges in life insurance and life reinsurance contracts",
+          "published_on": "2026-07-17",
+          "url": "https://tax.gov.ae/Datafolder/Files/Legislation/2026/2026-04%20-%20VAT%20-%20Life%20Insurance%20-%2007%202026.pdf"
         },
         {
           "number": 5,
-          "topic": "Valuation of deemed supplies of services"
+          "topic": "Valuation of deemed supplies of services",
+          "published_on": "2026-07-22",
+          "url": "https://tax.gov.ae/Datafolder/Files/Legislation/2026/2026-5%20-%20VAT%20-%20Valuation%20of%20Deemed%20Supplies%20-%2007%202026.pdf"
         },
         {
           "number": 6,
           "topic": "Transfer of an insured asset to the insurer in cases of total loss",
-          "published_on": "2026-11-18"
+          "published_on": "2026-11-18",
+          "url": "https://tax.gov.ae/Datafolder/Files/Legislation/2026/2026-6-VAT-Total-Loss-Salvage-18-11-2026.pdf"
         },
         {
           "number": 7,
           "topic": "Registered Musataha agreements",
-          "published_on": "2026-11-19"
+          "published_on": "2026-11-19",
+          "url": "https://tax.gov.ae/Datafolder/Files/Pdf/2026/legislation/2026-07-VAT-Registered-Musataha-Agreements.pdf"
         },
         {
           "number": 8,
           "topic": "Vending machines",
-          "published_on": "2026-11-19"
+          "published_on": "2026-11-19",
+          "url": "https://tax.gov.ae/Datafolder/Files/Pdf/2026/legislation/2026-08%20-VAT-Vending-Machines.pdf"
         }
       ],
       "note": "The FTA VAT legislation register lists eight directives for 2026: numbers 1 to 5 published in July 2026 and numbers 6 to 8 published on 18 and 19 November 2026. Apply each directive using its original text; this inventory does not reproduce detailed transaction treatments.",
       "source_urls": [
         "https://tax.gov.ae/en/legislation/vat.aspx",
-        "https://tax.gov.ae/Datafolder/Files/Legislation/2025/Federal%20Decree-Law%20No.%2028%20of%202022%20-%20publishing%2003%2012%202025.pdf",
-        "https://tax.gov.ae/Datafolder/Files/Legislation/2026/2026-6-VAT-Total-Loss-Salvage-18-11-2026.pdf",
-        "https://tax.gov.ae/Datafolder/Files/Pdf/2026/legislation/2026-07-VAT-Registered-Musataha-Agreements.pdf",
-        "https://tax.gov.ae/Datafolder/Files/Pdf/2026/legislation/2026-08%20-VAT-Vending-Machines.pdf"
+        "https://tax.gov.ae/Datafolder/Files/Legislation/2025/Federal%20Decree-Law%20No.%2028%20of%202022%20-%20publishing%2003%2012%202025.pdf"
       ]
     },
     "supply_verification_2026": {
@@ -270,7 +482,8 @@
       "source_urls": [
         "https://tax.gov.ae/Datafolder/Files/Legislation/2026/FTA%20Decision%20No.%2013%20of%202026%20on%20Measures%2018%2008%202026.pdf",
         "https://tax.gov.ae/en/legislation/vat.aspx",
-        "https://tax.gov.ae/en/taxes/vat/guides.references.aspx"
+        "https://tax.gov.ae/en/taxes/vat/guides.references.aspx",
+        "https://tax.gov.ae/Datafolder/Files/Guides/VAT/PublicClarifications/VATP048%20Verification%20of%20the%20Validity%20and%20Integrity%20of%20Supplies.pdf"
       ],
       "effective_from": "2026-10-01",
       "key_requirements": [
@@ -280,7 +493,9 @@
         "Where supplies from the supplier exceed or are expected to exceed AED 375,000 over 12 months, obtain a UAE bank confirmation of the supplier's account and review public reviews and media.",
         "Assess commercial rationale, payment method (electronic by default; cash only with a documented reason and within legal thresholds), pricing and the supplier's licensed activity."
       ],
-      "public_clarification": "The FTA guides page lists VAT Public Clarification VATP048, Verification of the Validity and Integrity of the Supplies before Deduction of Input Tax, issued 11 November 2026. Its text was not reviewed for this pack; read it alongside FTA Decision 13 of 2026."
+      "public_clarification": "VATP048 clarifies that Decision 13 applies to the Article 54 bis (2) test where evasion has been established. Keep verification evidence before deducting input tax to demonstrate that the recipient could not reasonably have known.",
+      "procedures": "Verify suppliers at first dealing and again if unchecked in the preceding 12 months. Verify each taxable supply, keep supporting records and document responsibility for the controls.",
+      "exception": "Article 6 allows omission of these checks for a supply below AED 10,000 excluding VAT unless total supplies from that supplier exceeded AED 100,000 over the past 12 months or are expected to exceed AED 100,000 over the next 12 months."
     },
     "executive_regulation_amendments_2026": {
       "law": "Cabinet Decision 149 of 2026",
@@ -296,7 +511,7 @@
         "New provisions on single composite supplies based on economic substance.",
         "Input tax is not recoverable where consideration above a threshold set by a Minister of Finance decision is paid in cash."
       ],
-      "cash_threshold_note": "The cash-payment threshold is to be prescribed by a separate Minister of Finance decision. No such decision appeared on the first pages of the MoF tax legislation list or the FTA VAT legislation register as of 2026-11-26, so no figure is asserted here.",
+      "cash_threshold_note": "Ministerial Decision 256 of 2026 sets the thresholds for supplies dated on or after 1 January 2027. See cash_input_tax_limits.",
       "source_urls": [
         "https://mof.gov.ae/en/news/ministry-of-finance-announces-amendments-to-the-vat-executive-regulation/",
         "https://tax.gov.ae/Datafolder/Files/Legislation/2026/Law-No-8-of-2017-and-its-amendments--09-2026.pdf"
@@ -310,6 +525,33 @@
       "summary": "Sets the cases and conditions for recovering input tax on goods or services provided free to employees under a contractual obligation or documented policy: transport between home and work or for job duties, food in remote locations without facilities, work-required accommodation, temporary accommodation of up to 30 days for new employees, work phones and data under a documented and monitored policy, and business parking fees. In each case the employee must not be able to take a cash alternative where the decision so requires.",
       "source_urls": [
         "https://tax.gov.ae/Datafolder/Files/Pdf/2026/legislation/FTA%20Decision%20No.%2017%20of%202026%20on%20the%20Cases%20and%20Conditions%20for%20the%20Recovery%20of%20Input%20Tax%20Incurred%20on%20Employee%20Expenses%20-%20Publishing.pdf"
+      ],
+      "conditions": "No cash alternative for transport, meals and operational accommodation. Temporary new-hire accommodation must meet basic job and residence needs. Monitor work devices and connections under a documented policy. Business parking needs a documented approval policy and proof of payment."
+    },
+    "filing_deadline_days_after_period_end": 28,
+    "cash_input_tax_limits": {
+      "law": "Ministerial Decision 256 of 2026",
+      "issued_on": "2026-11-25",
+      "applies_to_supplies_from": "2027-01-01",
+      "per_supply_aed": 100000,
+      "aggregate_aed": 1000000,
+      "consecutive_months": 12,
+      "summary": "Input VAT recovery is disallowed above the cash limits. Apply both the per-supply limit and the rolling 12-month total for all supplies paid or intended to be paid in cash. Cash includes transfers unverifiable through a licensed financial institution. Keep payment evidence and do not split supplies, invoices or payments to avoid the limits.",
+      "source_urls": [
+        "https://mof.gov.ae/wp-content/uploads/2026/12/Ministerial-Decision-No.-256-of-2026-On-the-Financial-Threshold-and-Controls-Relating-to-Disallowance-of-Input-Tax-Recovery-Where-the-Consideration-is-Paid-or-Intended-to-be-Paid-in-Cash-en.pdf",
+        "https://tax.gov.ae/Datafolder/Files/Legislation/2026/Law-No-8-of-2017-and-its-amendments--09-2026.pdf"
+      ]
+    },
+    "medical_products_zero_rate": {
+      "law": "Cabinet Decision 195 of 2026",
+      "issued_on": "2026-12-11",
+      "announced_on": "2026-12-25",
+      "effective_from": "2026-10-01",
+      "repeals": "Cabinet Decision 56 of 2017",
+      "summary": "Zero-rating applies to supplies or imports of qualifying medical products with an Emirates Drug Establishment import permit, marketing approval (including conditional or exclusive approval), or emergency use approval. Check Article 2 exclusions for cosmetics, nutritional supplements, other pharmaceutical products without medical effect, and products designated by the Minister.",
+      "source_urls": [
+        "https://mof.gov.ae/wp-content/uploads/2026/12/CD-195-of-2026-on-Medical-Products-Subject-to-Value-Added-Tax-at-Zero-Rate-En.pdf",
+        "https://mof.gov.ae/en/news/uae-updates-scope-of-zero-rated-vat-treatment-for-medical-products/"
       ]
     }
   },
@@ -321,11 +563,12 @@
       "standard_years": 5,
       "extended_years_for_evasion_or_failure_to_register": 15,
       "extra_years_for_audits_notified_before_expiry": 4,
-      "summary": "The standard 5-year audit and assessment window is extendable up to 15 years for tax evasion or failure to register, and the FTA gets 4 extra years to complete an audit notified before the window expires."
+      "summary": "Article 46 generally allows five years from period end. If notified in time, the FTA has four years from notification to finish the audit or issue the assessment. Special windows cover fifth-year voluntary disclosures (one year from submission), certain refund claims (two years from submission), evasion (15 years from period end) and failure to register (15 years from the required registration date)."
     },
     "refunds_and_credit_balances": {
       "claim_window_years": 5,
-      "basis": "Refunds and credit balances are claimable for a maximum of 5 years from the end of the relevant tax period.",
+      "transitional_claim_deadline": "2026-12-31",
+      "basis": "Article 38 generally allows five years from the end of the period of overpayment, relevant filing or assessment, or creation of the balance, as applicable. A balance arising during the final 90 days or later has a separate window from the date it arises. This is one year for an FTA decision and 90 days otherwise.",
       "transition": "Credit balances whose 5-year period expired before 1 January 2026, or expires within one year of that date, can still be claimed until 31 December 2026 under a 1-year transition; a related voluntary disclosure may follow within 2 years of the claim if the FTA has not yet decided it."
     },
     "excise_statute_of_limitations": "Consolidated into the Tax Procedures Law; the Excise Tax Law's standalone limitation article was repealed by FDL 17/2025.",
@@ -339,10 +582,11 @@
     "status": "DEAD for financial years ending after 2022-12-31",
     "repeal_law": "Cabinet Decision 98 of 2024",
     "applies_to_periods": "Financial years commencing on or after 2019-01-01 and ENDING on or before 2022-12-31. Scope is set by the financial year END date, so a year running into 2023 is already out of scope.",
-    "historical_obligations": "NOT waived. Cabinet Decision 98 of 2024 cancelled only the requirement to file notifications and reports for financial years ending after 2022-12-31. For in-scope years (2019 to 2022) companies remain liable to file, to answer information and amendment requests from the FTA or the regulatory authority, and to pay any penalties already imposed. The cancellation does not refund penalties for in-scope years.",
+    "historical_obligations": "Companies with obligations for in-scope periods must address outstanding filings, information and amendment requests, and penalties. The cancellation does not refund penalties for those periods. Check activity income and exemption conditions for each year.",
     "warning": "Do NOT promise ESR filing tools for current periods. The 9 Relevant Activities only matter for historical filings. Do not tell a user that historical ESR penalties are refundable, because the cancellation does not refund them.",
     "source_urls": [
-      "https://mof.gov.ae/en/news/ministry-of-finance-announces-amendment-to-cabinet-decision-on-economic-substance-requirements/"
+      "https://mof.gov.ae/en/news/ministry-of-finance-announces-amendment-to-cabinet-decision-on-economic-substance-requirements/",
+      "https://mof.gov.ae/en/public-finance/international-relations/economic-substance-regulations-esr/"
     ],
     "relevant_activities": [
       "Banking",
@@ -367,34 +611,42 @@
     ],
     "fines_legal_persons_aed": {
       "min": 5000000,
-      "max": 100000000
+      "max": 100000000,
+      "criminal_property_value_if_higher": true
     },
     "historical_note": "FDL 10/2025 replaces the Federal Decree-Law 20 of 2018 regime; FDL 20/2018 remains relevant only as a historical reference for pre-October-2025 matters.",
-    "regulator": "Activity-specific supervisory authority; MOET supervises the listed DNFBP sectors in mainland UAE and commercial free zones.",
+    "regulator": "MoET supervises specified activities on the mainland and in commercial free zones. Check the competent authority by activity and jurisdiction. Other supervisors include the Ministry of Justice, GCGRA, DFSA, FSRA, CBUAE and VARA.",
     "portal": "goAML",
     "dnfbp_categories": [
       "Real estate brokers",
       "Dealers in precious metals and stones",
       "Auditors",
-      "Corporate service providers"
+      "Corporate service providers",
+      "Trust and company service providers",
+      "Lawyers, notaries, and legal professionals",
+      "Independent accountants",
+      "Commercial gaming operators"
     ],
     "source_urls": [
       "https://uaefiu.gov.ae/media/n5mflqwo/federal-decree-10-2025.pdf",
       "https://uaelegislation.gov.ae/en/legislations/3314",
       "https://www.moj.gov.ae/assets/6b3e3bf7/cabinet-resolution-no-134-of-2025-regarding-the-executive-regulations-of-federal-decree-law-no-639053857268671601.aspx",
-      "https://www.moet.gov.ae/documents/20121/465917/DNFBP%2BGuidelines%2B-%2BMarch%2B2026.pdf"
+      "https://www.moet.gov.ae/documents/20121/465917/DNFBP%2BGuidelines%2B-%2BMarch%2B2026.pdf",
+      "https://www.moet.gov.ae/en/aml",
+      "https://www.moet.gov.ae/documents/20121/0/MoET%2BAMLCFT%2BDepartment%2B-%2BMoET%2BAML0032026.pdf"
     ],
     "vara": {
       "name": "Virtual Assets Regulatory Authority of Dubai",
       "law": "Law 4 of 2022",
       "v2_rulebook_effective": "2025-06-19",
-      "monero_zcash_status": "banned",
+      "monero_zcash_status": "Assess against VARA's definition of anonymity-enhanced cryptocurrencies. The cited rule prohibits a defined category and does not list individual coins.",
       "applies_to": "Virtual asset service providers operating in Dubai (excluding DIFC)",
       "issuance_rulebook_2026": {
-        "note": "The current VARA Virtual Asset Issuance Rulebook (effective 19 June 2025) sets Category 1 and Category 2 issuance rules, with Annex 1 for fiat-referenced and Annex 2 for asset-referenced virtual assets, and prohibits issuing anonymity-enhanced cryptocurrencies and all related activity. The Exchange Services Rulebook version effective 31 March 2026 adds Exchange Traded Derivative Services Rules (Part V), creating a formal derivatives regime for licensed exchanges. April 2026 issuance guidance interpreting the Issuance Rulebook is reported by secondary press only.",
+        "note": "The current VARA Virtual Asset Issuance Rulebook (effective 19 June 2025) sets Category 1 and Category 2 issuance rules, with Annex 1 for fiat-referenced and Annex 2 for asset-referenced virtual assets, and prohibits issuing anonymity-enhanced cryptocurrencies and all related activity. The Exchange Services Rulebook version effective 31 March 2026 adds Exchange Traded Derivative Services Rules (Part V), creating a formal derivatives regime for licensed exchanges.",
         "source_urls": [
           "https://rulebooks.vara.ae/rulebook/virtual-asset-issuance-rulebook",
-          "https://rulebooks.vara.ae/rulebook/exchange-services-rulebook"
+          "https://rulebooks.vara.ae/rulebook/exchange-services-rulebook",
+          "https://rulebooks.vara.ae/entiresection/10"
         ]
       }
     },
@@ -404,7 +656,7 @@
     "name": "Ultimate Beneficial Owner",
     "law": "Cabinet Decision 109 of 2023 (Regulation of the Real Beneficiary Procedures)",
     "law_in_force_since": "2023-11-16",
-    "previous_law": "Cabinet Decision 58 of 2020, superseded with effect from 2023-11-16. Cite it only for conduct predating that date.",
+    "previous_law": "Cabinet Decision 58 of 2020 was superseded by Cabinet Decision 109 of 2023.",
     "threshold_pct": 25,
     "update_window_days": 15,
     "penalties": {
@@ -413,10 +665,11 @@
       "max_aed": 100000
     },
     "summary": "In-scope UAE legal persons must maintain and file beneficial-owner information with their registrar. The 25% ownership/voting test is supplemented by control tests; government-owned and financial-free-zone exceptions require separate treatment.",
-    "law_in_force_note": "Cabinet Decision 109 of 2023 was issued on 6 November 2023, published in Official Gazette issue 763 and took effect the day after publication. The gazette publication date was not confirmed from a primary source, so the 16 November 2023 in-force date is unverified.",
+    "law_in_force_note": "CBUAE's Rulebook lists 16 November 2023 as the effective date of Cabinet Decision 109 of 2023.",
     "source_urls": [
       "https://www.moet.gov.ae/documents/20121/0/Cabinet+Decision+109-2023+English+Version+06062024.pdf/f7138fc2-fe12-cef3-077b-b4c49c12eabd?t=1718181974877",
-      "https://www.moet.gov.ae/documents/20121/0/Cabinet+Decree+No.+(132)+of+2023+Concerning+the+Administrative+Penalties+for+Violations+of+the+Provisions+of+Cabinet+Decree+No.+.pdf/11de14ca-69a7-1d68-7b82-fa482023ea48"
+      "https://www.moet.gov.ae/documents/20121/0/Cabinet+Decree+No.+(132)+of+2023+Concerning+the+Administrative+Penalties+for+Violations+of+the+Provisions+of+Cabinet+Decree+No.+.pdf/11de14ca-69a7-1d68-7b82-fa482023ea48",
+      "https://rulebook.centralbank.ae/en/rulebook/article-5-identifying-beneficial-owner"
     ]
   },
   "data_protection": {
@@ -424,21 +677,46 @@
       "name": "UAE Personal Data Protection Law",
       "law": "Federal Decree-Law 45 of 2021",
       "in_force_since": "2022-01-02",
-      "executive_regulations_status": "No PDPL Executive Regulations found as of 2026-11-26: the u.ae data protection page (last updated 4 December 2025) does not mention any, and the UAE Legislation portal blocks automated access so it was not rechecked. Secondary law-firm commentary from 2026 still describes them as not issued, so treat their status as unverified.",
+      "executive_regulations_status": "No issuing Cabinet resolution was located in the official sources reviewed on 29 December 2026. Confirm the status and applicable compliance timetable with the federal authority.",
       "source_urls": [
-        "https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws"
-      ]
+        "https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws",
+        "https://mediaoffice.ae/en/news/2026/june/14-06/mohammed-bin-rashid-approves-establishing-artificial-intelligence-and-data-authority",
+        "https://uaelegislation.gov.ae/en/legislations/1972/download"
+      ],
+      "regulator_transition": {
+        "law": "Federal Decree-Law 10 of 2026",
+        "effective_from": "2027-01-01",
+        "predecessor": "UAE Data Office",
+        "successor": "Federal Artificial Intelligence and Data Authority",
+        "source_urls": [
+          "https://lexmena.net/law/ar_fed~2026-10-02_00010/",
+          "https://mediaoffice.ae/en/news/2026/june/14-06/mohammed-bin-rashid-approves-establishing-artificial-intelligence-and-data-authority"
+        ]
+      }
     },
     "difc_dpl": {
       "name": "DIFC Data Protection Law",
-      "law": "DIFC Law 5 of 2020"
+      "law": "DIFC Law 5 of 2020, as amended",
+      "regulations_2026": {
+        "enacted_on": "2026-12-22",
+        "certification_compliance_from": "2028-01-01",
+        "summary": "Updated Regulation 10 addresses providers, deployers and operators of systems processing personal data, including those that infer information about people. Review governance, audits and the Autonomous Systems Officer role. Regulation 11 enables recognition of accreditation and certification. The January 2028 date concerns organisations subject to the new certification requirement for inferential processing."
+      },
+      "source_urls": [
+        "https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en",
+        "https://www.difc.com/business/registrars-and-commissioners/commissioner-of-data-protection/data-export-and-sharing",
+        "https://www.difc.com/whats-on/news/difc-announces-enactment-of-amendments-to-select-difc-legislation-through-difc-law-amendment-law",
+        "https://www.difc.com/whats-on/news/updated-data-protection-regulations-2026"
+      ]
     },
     "adgm_dpr": {
       "name": "ADGM Data Protection Regulations",
       "year": 2021,
       "max_fine_usd": 28000000,
       "source_urls": [
-        "https://en.adgm.thomsonreuters.com/rulebook/data-protection-regulations-2021"
+        "https://assets.adgm.com/download/assets/ADGM%2BPenalties%2Bof%2BNon-compliance%2BInfographic.pdf/07c1a10858a811efb9d15e7c57113ad4",
+        "https://www.adgm.com/documents/office-of-data-protection/resources/adgm-data-protection-regulations-2021-updated.pdf",
+        "https://www.adgm.com/media/announcements/adgm-enacts-new-substantial-public-interest-rules-under-data-protection-regulations-2021"
       ]
     }
   },
@@ -497,7 +775,7 @@
           "rate_aed_per_litre": 1.09
         }
       ],
-      "exempt": "Drinks under 5g sugar per 100ml, or sweetened only with artificial sweeteners.",
+      "exempt": "AED 0 per litre applies below 5g sugar or other non-artificial sweeteners per 100ml, including drinks sweetened only with artificial sweeteners. Zero-rate products remain distinct from exclusions.",
       "rates_aed_per_litre": [
         0.79,
         1.09
@@ -507,7 +785,8 @@
         "https://mof.gov.ae/en/news/ministry-of-finance-announces-new-amendments-to-the-excise-tax-for-the-tiered-volumetric-model-on-sweetened-beverages/",
         "https://tax.gov.ae/en/media.centre/news/federal.tax.authority.clarifies.new.aspx",
         "https://tax.gov.ae/Datafolder/Files/Legislation/2025/Cabinet-Decision-No-197-of-2025.pdf"
-      ]
+      ],
+      "scope": "For an in-scope drink with added sugar or other sweeteners, include naturally occurring sugar. Measure concentrates as prepared. Article 7 excludes drinks with at least 75% milk or milk substitutes, baby formula or food, specified dietary and medical beverages and qualifying open, unsealed drinks served for immediate consumption. Article 8 excludes alcoholic drinks."
     },
     "tobacco_and_vaping_minimum_excise_prices": {
       "law": "Cabinet Decision 137 of 2026",
@@ -548,10 +827,10 @@
       "Ministerial Decision 269 of 2026",
       "Cabinet Decision 173 of 2026"
     ],
-    "model": "PINT AE on a Decentralized Continuous Transaction Control and Exchange (DCTCE) 5-corner model; e-invoices exchanged via accredited service providers (ASPs) and reported to the FTA through EmaraTax",
+    "model": "Five-corner DCTCE model using PINT AE. Businesses initiate onboarding via EmaraTax. Accredited service providers exchange e-invoices and report the required tax data to the FTA.",
     "penalties_law": "Cabinet Decision 173 of 2026",
     "penalties_law_note": "Cabinet Decision 173 of 2026 on violations and administrative penalties under the e-invoicing legislation was announced by the MoF on 30 October 2026 and its English text is on the MoF eInvoicing and tax legislation pages. Article 4 repeals Cabinet Decision 106 of 2025, and the MoF page now marks that decision Repealed. Article 5 brings it into force the day after publication in the Official Gazette; the published English text leaves the issue date blank and the gazette date was not confirmed, so the exact in-force date is unverified. Penalties: AED 5,000 for a first failure to implement the system (including failure to appoint an Accredited Service Provider) or, for a Recipient, to maintain compliance, plus AED 5,000 for each month or part month the non-compliance continues, capped at AED 50,000 in any 12 consecutive months; AED 100 per e-invoice or e-credit note not issued and transmitted, capped at AED 5,000 per calendar month for each; AED 250 per day or part day for not notifying the ASP of changes to data registered with the FTA, capped at AED 5,000 per calendar month. A person acting as Issuer, Recipient or both receives one penalty per violation, voluntary adopters are excepted (Article 2), and the former penalty for not notifying the FTA of a system failure is removed.",
-    "status": "pilot phase live: the 5-corner model has been operational since July 2026 (pilot launched 2026-07-01 with a selected Taxpayer Working Group; voluntary adoption open to any business). The 30 October 2026 deadline for businesses with revenue at or above AED 50M to appoint an ASP passed without extension: the FTA restated it on 25 October 2026 and the MoF UAE Electronic Invoicing Guidelines V 2.1 (25 November 2026) still show 30 October 2026 and a 1 January 2027 go-live for that band, 31 March 2027 and 1 July 2027 for businesses below AED 50M, and 31 March 2027 and 1 October 2027 for government entities. Cabinet Decision 173 of 2026 (announced 30 October 2026) replaces Cabinet Decision 106 of 2025 on penalties; failure to implement, including failure to appoint an ASP, carries AED 5,000 plus AED 5,000 per month or part month, capped at AED 50,000 in any 12 consecutive months. Ministerial Decision 197 of 2026 (in force 1 October 2026, announced 19 October 2026) excludes transactions within a VAT tax group for 24 months from 1 January 2027, removes the UAE data-storage and System Failure notification rules, and sets 14 Business Days to issue and transmit an e-invoice. Ministerial Decision 269 of 2026 (announced 21 December 2026) also excludes board member duties, transactions of natural persons who are not Taxable Persons, and certain imports of up to AED 1,000 through an import agent. Businesses must select and contract an ASP, integrate, and then complete the EmaraTax procedures.",
+    "status": "The pilot started on 2026-07-01. See the revenue bands and government rollout dates for mandatory implementation. Ministerial Decision 269 of 2026 announced further exclusions. Check its Gazette commencement before relying on them.",
     "amendments_2026": {
       "law": "Ministerial Decision 197 of 2026",
       "amends": "Ministerial Decision 243 of 2025",
@@ -559,10 +838,10 @@
       "announced_on": "2026-10-19",
       "changes": [
         "Transactions between members of the same VAT tax group are Excluded Transactions for 24 months from 1 January 2027.",
-        "E-invoices and e-credit notes must be issued and transmitted within 14 Business Days of the transaction date (previously 14 days).",
+        "Article 6(4) preserves VAT Law deadlines for VAT registrants. Under Article 6(5) other issuers generally have 14 business days from the transaction to issue and transmit e-invoices and credit notes.",
         "E-invoice data must be kept for the Tax Procedures Law retention period and produced to the FTA on request; the requirement to store it inside the UAE is removed.",
         "The System Failure definition and the duty to notify the FTA of a System Failure within 2 Business Days (Article 12) are repealed.",
-        "Other exclusions are restated: sovereign government transactions, international airline passenger services and ancillary services, airline cargo for 24 months from the system's effective date, and VAT-exempt or zero-rated financial services."
+        "Check documentation and conditions for non-competitive sovereign government activities, international airline passenger and ancillary services, and temporary international air cargo exclusions. The financial services exclusion covers Article 42 exempt services, including where zero-rated on export. Exporting a normally standard-rated financial service does not itself qualify."
       ],
       "source_urls": [
         "https://mof.gov.ae/wp-content/uploads/2026/10/Ministerial-Decision-No.-197-of-2026-%E2%80%93-Amending-Certain-Provisions-of-Ministerial-Decision-No.-243-of-2025-on-the-Electronic-Invoicing-System_En.pdf",
@@ -577,13 +856,14 @@
       "effective_note": "Article 4 brings the decision into effect on publication in the Official Gazette. The published English text leaves the issue date blank and the gazette date was not confirmed.",
       "changes": [
         "Duties performed by a board member of a government entity or private sector establishment for that board or any of its sub-committees are Excluded Transactions.",
-        "Business transactions carried out by a natural person who is not a Taxable Person are Excluded Transactions.",
+        "Business transactions of a natural person who is neither VAT-registered nor required to register for VAT are excluded.",
         "Goods imported through an import agent, including the agent's related charges to the importer, are Excluded Transactions if the customs value is at most AED 1,000, the clearing agent is VAT-registered and the goods are customs-cleared by 30 June 2027.",
         "The exclusions already in place are restated, including the 24-month VAT tax group exclusion from 1 January 2027."
       ],
       "source_urls": [
         "https://mof.gov.ae/wp-content/uploads/2026/12/Ministerial-Decision-No.-269-of-2026-amending-MD-No.-243-of-2025-En.pdf",
-        "https://mof.gov.ae/en/news/ministry-of-finance-issues-a-decision-to-introduce-amendments-to-the-electronic-invoicing-system-provisions-to-address-specific-business-scenarios/"
+        "https://mof.gov.ae/en/news/ministry-of-finance-issues-a-decision-to-introduce-amendments-to-the-electronic-invoicing-system-provisions-to-address-specific-business-scenarios/",
+        "https://mof.gov.ae/wp-content/uploads/2026/12/Ministerial-Decision-No.-243-of-2025-and-its-amendments-%E2%80%93-Consolidated-version-En.pdf"
       ]
     },
     "rollout": {
@@ -596,10 +876,10 @@
       "revenue_at_or_above_aed_50m": {
         "appoint_asp_by": "2026-10-30",
         "extended_from": "2026-07-31",
-        "extension_law": "Ministerial Resolution 66 of 2026 (dated 14 May 2026)",
+        "extension_law": "Ministerial Resolution 66 of 2026",
         "go_live": "2027-01-01",
         "note": "The go-live date is unchanged despite the appointment extension.",
-        "deadline_status": "PASSED. The 30 October 2026 deadline expired without extension: the FTA restated it on 25 October 2026, and the MoF Guidelines V 2.1 dated 25 November 2026 still list 30 October 2026 as the last date to appoint an ASP and 1 January 2027 as the last date to implement. A business in this band without an ASP is exposed to the Cabinet Decision 173 of 2026 penalty for failure to implement (AED 5,000, then AED 5,000 per month or part month, capped at AED 50,000 in any 12 consecutive months); the FTA's 25 October 2026 statement says AED 5,000 applies for each month or part month of delay."
+        "deadline_status": "PASSED. The FTA and the November MoF guidelines confirm the 30 October 2026 appointment deadline. Missing it risks a penalty. Confirm commencement and assessment with the FTA, especially if a voluntary phase applied."
       },
       "revenue_below_aed_50m": {
         "appoint_asp_by": "2027-03-31",
@@ -612,10 +892,10 @@
     },
     "asp_register": {
       "pre_approved_provider_count": null,
-      "accredited_provider_count": 92,
-      "under_final_assessment_count": 0,
-      "as_of": "2026-12-21",
-      "status": "On 21 December 2026 the MoF register listed 92 accredited providers, up from 91 on 12 December. It showed no separate pre-approval or final-assessment list. The number of applications in progress is unknown.",
+      "accredited_provider_count": 93,
+      "under_final_assessment_count": null,
+      "as_of": "2026-12-29",
+      "status": "The MoF list contained 93 accredited providers on 29 December 2026. It gives no count of applications under assessment.",
       "register_url": "https://mof.gov.ae/en/about-us/initiatives/einvoicing/einvoicing-accredited-service-providers-asps/",
       "criteria_note": "Ministerial Decision 168 of 2026 (in force 1 October 2026, announced 9 October 2026) repeals Ministerial Decision 64 of 2025 and its amendments, including Ministerial Decision 56 of 2026, and removes the pre-approval stage: providers must complete the accreditation assessment and testing before accreditation. Providers holding preliminary approval under the old framework have up to 30 days from 1 October 2026 to complete the requirements, or the approval is terminated. Providers may still use third-party Peppol Service Provider Products and outsource parts of their service while remaining responsible for compliance. The framework also covers renewal, ongoing evaluation, termination and objections."
     },
@@ -631,7 +911,7 @@
       ],
       "programme_overview": "UAE eInvoicing Programme presentation (MoF, October 2026)"
     },
-    "scope_note": "applies to B2B and B2G transactions; B2C transactions stay outside the system until a Ministerial decision (Ministerial Decision 244 of 2025, Article 5(2)); phased by revenue band",
+    "scope_note": "The phased B2B and B2G rules use gross income in the most recent accounting period, based on compliant financial statements or other evidence acceptable to the FTA. B2C transactions remain outside mandatory implementation pending a ministerial decision under Article 5(2) of Ministerial Decision 244 of 2025.",
     "source_urls": [
       "https://mof.gov.ae/en/about-us/initiatives/einvoicing/",
       "https://mof.gov.ae/en/about-us/initiatives/einvoicing/einvoicing-accredited-service-providers-asps/",
@@ -649,7 +929,9 @@
       "https://mof.gov.ae/wp-content/uploads/2026/10/UAE-Electronic-Invoicing-Guidelines_En.pdf",
       "https://tax.gov.ae/en/media.centre/News/federal.tax.authority.calls.on.persons.subject.to.einvoicing.to.comply.wit.the.prescribed.legal.deadlines.and.avoid.administrative.penalties.aspx",
       "https://mof.gov.ae/wp-content/uploads/2026/12/Ministerial-Decision-No.-269-of-2026-amending-MD-No.-243-of-2025-En.pdf",
-      "https://mof.gov.ae/en/news/ministry-of-finance-issues-a-decision-to-introduce-amendments-to-the-electronic-invoicing-system-provisions-to-address-specific-business-scenarios/"
+      "https://mof.gov.ae/en/news/ministry-of-finance-issues-a-decision-to-introduce-amendments-to-the-electronic-invoicing-system-provisions-to-address-specific-business-scenarios/",
+      "https://mof.gov.ae/wp-content/uploads/2026/12/Ministerial-Decision-No.-243-of-2025-and-its-amendments-%E2%80%93-Consolidated-version-En.pdf",
+      "https://tax.gov.ae/Datafolder/Files/Pdf/2026/legislation/Ministerial%20Decision%20No.%20244%20of%202025%20on%20The%20Implementation%20of%20the%20Electronic%20Invoicing%20System%20-%20publishing%20-%2007%202026.pdf"
     ],
     "penalties": {
       "law": "Cabinet Decision 173 of 2026",
@@ -688,22 +970,42 @@
       "removed": "The Cabinet Decision 106 of 2025 penalty for failing to notify the FTA of a system failure is removed (MoF announcement, 30 October 2026).",
       "source_urls": [
         "https://mof.gov.ae/wp-content/uploads/2026/10/Cabinet-Decision-No.-173-of-2026-On-the-Violations-and-Administrative-Penalties-Resulting-from-Violation-of-the-Legislation-Regulating-the-Electronic-Invoicing-System_En.pdf",
-        "https://mof.gov.ae/en/news/mof-announces-updated-administrative-penalties-related-to-the-uae-einvoicing-system-to-enhance-clarity-and-support-business-compliance/"
+        "https://mof.gov.ae/en/news/mof-announces-updated-administrative-penalties-related-to-the-uae-einvoicing-system-to-enhance-clarity-and-support-business-compliance/",
+        "https://lexmena.net/law/ar_fed~2026-10-06_00173/"
+      ],
+      "issued_on": "2026-10-06",
+      "issue_date_note": "Issue date from the LexMENA reproduction. Gazette publication date is separate."
+    },
+    "new_business_note": "MoF Guidelines V 2.1 section 8.4 directs newly established persons within scope to appoint an ASP and complete onboarding before their first invoice. The business initiates onboarding in EmaraTax.",
+    "operational_deadlines": {
+      "vat_registered": "Issue and transmit under VAT Law deadlines. The normal invoice deadline is 14 calendar days after the date of supply. For excess output tax, issue a credit note within 14 days of the relevant Article 61 event. Check special invoice rules in Article 59 of the VAT Executive Regulation.",
+      "other_issuers": "Generally issue and transmit within 14 business days from the business transaction date.",
+      "asp_notice": "Issuers and recipients must notify their ASP in writing within five business days after the FTA confirms a change to the relevant registered data.",
+      "source_urls": [
+        "https://mof.gov.ae/wp-content/uploads/2026/12/Ministerial-Decision-No.-243-of-2025-and-its-amendments-%E2%80%93-Consolidated-version-En.pdf",
+        "https://tax.gov.ae/datafolder/Files/Legislation/2025/Federal%20Decree-Law%20No.%208%20of%202017%20and%20amendments%20-%20publishing%2028%2011%202025.pdf",
+        "https://tax.gov.ae/Datafolder/Files/Legislation/2026/Law-No-8-of-2017-and-its-amendments--09-2026.pdf"
       ]
     }
   },
   "late_payment_penalty": {
-    "name": "Unified late-payment penalty",
+    "name": "Late payment penalty",
     "law": "Cabinet Decision 129 of 2025",
     "issued_on": "2025-10-09",
     "effective_from": "2026-04-14",
     "annual_rate_pct": 14,
-    "basis": "14% per annum on unpaid tax, charged monthly at 14% divided by 12 for every month or part of a month, unifying the late-payment penalty across VAT, Excise and Corporate Tax (replacing the previous escalating monthly model)",
-    "note": "The calculator rounds any part month up to a whole charged month; confirm the exact calendar-month count with the FTA.",
+    "basis": "14% per annum on unsettled tax, charged monthly from the day after the payment deadline. Cabinet Decision 40 of 2017 as amended by 129 of 2025 covers VAT and excise. Corporate tax has its own schedule under Cabinet Decision 75 of 2023.",
+    "note": "If a monthly charge date does not exist, corporate tax uses the last day of that month. VAT and excise use the first day of the next month. Later charges return to the original day.",
     "source_urls": [
-      "https://tax.gov.ae/Datafolder/Files/Legislation/2025/Cabinet%20Decision%20No.%2040%20of%202017%20and%20its%20amendments%20-%20publishing%2011%202025.pdf"
-    ]
+      "https://tax.gov.ae/Datafolder/Files/Legislation/2025/Cabinet%20Decision%20No.%2040%20of%202017%20and%20its%20amendments%20-%20publishing%2011%202025.pdf",
+      "https://tax.gov.ae/Datafolder/Files/Legislation/Cabinet%20Decision%20No.%2075%20of%202023%20and%20amendments%20-%20For%20Publishing.pdf",
+      "https://tax.gov.ae/Datafolder/Files/Legislation/2025/Federal%20Decree-Law%20No.%2028%20of%202022%20-%20publishing%2003%2012%202025.pdf"
+    ],
+    "corporate_tax_law": "Cabinet Decision 75 of 2023",
+    "corporate_tax_effective_from": "2023-08-01",
+    "cap_pct": 200,
+    "cap_basis": "Federal Decree-Law 28 of 2022, Article 24(4), limits an administrative penalty to twice the tax assessed."
   },
-  "previous_knowledge_date": "2026-12-12",
-  "last_refresh_scope": "Targeted refresh of 2026-12-21. Added the e-invoicing exclusions in Ministerial Decision 269 of 2026, read from the MoF text, and updated the MoF register from 91 to 92 accredited providers. Other sections retain their previous review dates."
+  "previous_knowledge_date": "2026-12-21",
+  "last_refresh_scope": "Reviewed all sections including exemption applications, guide listings, VAT directives, excise, tax procedures, ESR, AML, UBO, data protection, e-invoicing and late payment calculations. Checked Cabinet Decisions 194 and 195, Ministerial Decision 269 of 2026, VAT cash limits and the ASP register. Gazette publication dates for Decisions 173, 194 and 269 remain unconfirmed. Guide and directive indexes cover the listed items and dates, without attempting to restate each document."
 }

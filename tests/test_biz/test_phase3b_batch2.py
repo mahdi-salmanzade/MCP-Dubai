@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from datetime import date
+
 import pytest
 
 from mcp_dubai.biz.createapps import tools as createapps_tools
@@ -21,6 +23,8 @@ class TestDcde:
         assert "antler_residency" in ids
         assert "frwrdx" in ids
         assert "create_apps_championship" in ids
+        assert "datadog_startup_program" in ids
+        assert data["impact_2026_q4"]["unicorns_to_date"] == 16
 
     @pytest.mark.asyncio
     async def test_lookup_specific_program(self) -> None:
@@ -42,7 +46,9 @@ class TestDcde:
         assert cycle["registration_status"] == "closed"
         assert cycle["dubai_app_of_the_year"] == "POP by Kwelio"
         assert dates["finals"] == "2026-10-07"
-        assert dcde_tools.KNOWLEDGE.full_review_date == "2026-10-13"
+        assert dcde_tools.KNOWLEDGE.full_review_date == "2026-12-29"
+        assert data["previous_cycle_2025"]["winner_prize_usd_per_category"] == 150000
+        assert "winner_prize_usd_per_category" not in data
 
     @pytest.mark.asyncio
     async def test_create_ai_agents_successor(self) -> None:
@@ -50,9 +56,10 @@ class TestDcde:
         data = result["data"]
         assert isinstance(data, dict)
         assert data["launched_on"] == "2026-10-07"
-        assert data["registration_status"] == "open"
+        assert data["registration_status"] == "closed"
         assert data["prize_per_category_aed"] == 550000
-        assert data["registration_close_official_page"] == "2027-01"
+        assert data["registration_close_official_page"] == "2026-12-28"
+        assert data["submission_window"] == {"start": "2026-12-04", "end": "2027-01-04"}
 
     async def test_agent_championship_agrees_across_tools(self) -> None:
         program_id = "create_ai_agents_championship"
@@ -73,6 +80,9 @@ class TestDcde:
         data = result["data"]
         assert isinstance(data, dict)
         membership = data["membership"]
+        hub = data["knowledge_hub"]
+        assert hub["verified_count"] == len(hub["confirmed_pdfs"])
+        assert hub["confirmed_pdfs"][0]["title"] == "Dubai Startup Guide 2026"
         assert isinstance(membership, dict)
         assert membership["standalone_membership"] is False
         commerce = membership["dubai_chamber_of_commerce_separate"]
@@ -132,6 +142,8 @@ class TestEvents:
         assert "Expo City" in str(data["venue"])
         assert data["status"] == "held"
         assert data["next_edition_2027"]["dates"] == {"start": "2027-12-06", "end": "2027-12-09"}
+        assert data["next_edition_2027"]["schedule"]["summit"] == "2027-12-06"
+        assert "Expo City" in data["next_edition_2027"]["venue"]
 
     @pytest.mark.asyncio
     async def test_ens_calendar_returns_supernova_0x(self) -> None:
@@ -144,6 +156,12 @@ class TestEvents:
         assert data["status"] == "held"
         assert supernova["timeline"]["semifinalists_announced"] == "2026-12-05"
         assert supernova["prize_pool_usd"] == 115000
+        assert supernova["winners_by_stage"] == {
+            "pre_seed": "Motiqum",
+            "seed": "SECA",
+            "series_a": "CycloTech",
+        }
+        assert sum(supernova["cash_prizes_usd_by_stage"].values()) == supernova["prize_pool_usd"]
         assert "series_a" in supernova["prizes_by_stage"]
         applications = data["applications"]
         assert isinstance(applications, dict)
@@ -170,9 +188,29 @@ class TestEvents:
                 dates = event["dates"]
                 assert dates["start"] <= events_tools.KNOWLEDGE.knowledge_date <= dates["end"]
 
+    async def test_shopping_festival_expires_after_last_day(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        for day, expected in [(17, "in_progress"), (18, "dates_passed"), (17, "in_progress")]:
+            monkeypatch.setattr(events_tools, "uae_today", lambda day=day: date(2027, 1, day))
+            data = (await events_tools.startup_events("shopping festival"))["data"]
+            assert isinstance(data, dict)
+            festival = data["events"][0]
+            assert festival["status"] == expected
+            assert festival["sub_events"]["market_outside_the_box"]["end"] == "2027-01-24"
+
+    async def test_announced_2027_schedules_keep_original_precision(self) -> None:
+        data = (await events_tools.startup_events())["data"]
+        assert isinstance(data, dict)
+        events = {e["id"]: e for e in data["events"]}
+        fintech = events["dubai_fintech_summit_2026"]["next_edition_2027"]
+        assert fintech["month"] == "2027-05"
+        assert "dates" not in fintech
+        assert events["wetex_2026"]["next_edition_2027"]["dates"]["start"] == "2027-10-19"
+
     def test_knowledge_date_refreshed(self) -> None:
-        assert events_tools.KNOWLEDGE.knowledge_date == "2026-12-12"
-        assert events_tools.KNOWLEDGE.previous_knowledge_date == "2026-11-26"
+        assert events_tools.KNOWLEDGE.knowledge_date == "2026-12-29"
+        assert events_tools.KNOWLEDGE.previous_knowledge_date == "2026-12-12"
 
 
 class TestParkin:

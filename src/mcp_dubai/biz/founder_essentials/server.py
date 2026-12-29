@@ -22,14 +22,16 @@ async def attestation_guide(
     """
     Explain UAE document attestation routes and an illustrative foreign-document chain.
 
-    The UAE is not a Hague Apostille member as of September 2026. Steps
+    The UAE is absent from the HCCH Apostille Convention status table. Steps
     depend on the document, issuing country and receiving authority.
     Eligible UAE-issued digital documents may use MoFA's digital route;
     foreign documents follow the relevant UAE mission's requirements.
 
     Args:
         document_type: One of: personal, commercial, degree, marriage,
-            birth, power_of_attorney.
+            birth, personal_power_of_attorney, commercial_power_of_attorney,
+            general_power_of_attorney, or power_of_attorney if the type is
+            unknown. The last option leaves the fee unspecified.
         home_country: Optional source country for context.
     """
     return await tools.attestation_guide(document_type=document_type, home_country=home_country)
@@ -42,10 +44,11 @@ async def pro_services_estimate(
     use_retainer: bool = False,
 ) -> dict[str, object]:
     """
-    Estimate annual PRO service cost.
+    Compare annual service charges using published small-employer examples.
+    Retainer prices assume up to five staff. Check transaction limits and extras.
 
     Args:
-        visas_per_year: How many visa transactions are expected per year.
+        visas_per_year: Number of new employment visas expected per year.
         license_renewals_per_year: How many license renewals per year.
         use_retainer: True to force a monthly retainer estimate.
     """
@@ -69,7 +72,7 @@ async def legal_translation_estimate(
 
     Args:
         pages: Number of pages.
-        same_day: True for same-day turnaround (25 to 50% uplift).
+        same_day: True to model urgency charges. Actual prices require a quote.
     """
     return await tools.legal_translation_estimate(pages=pages, same_day=same_day)
 

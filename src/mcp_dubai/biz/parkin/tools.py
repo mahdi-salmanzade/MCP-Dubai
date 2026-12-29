@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Any
 
+from mcp_dubai._shared.constants import UAE_TIMEZONE
 from mcp_dubai._shared.knowledge import register_domain_knowledge
 from mcp_dubai._shared.schemas import KnowledgeMetadata, ToolResponse
 from mcp_dubai.biz._data.loader import extract_knowledge, load_data_file
@@ -27,11 +29,8 @@ async def parking_zones() -> dict[str, object]:
     """
     Return Dubai parking (Parkin) zone info, tariffs, VAT, and free periods.
 
-    From 2026-06-01, 5% VAT applies on top of the base tariffs and cash
-    payments at parking meters are phased out (Nol cards still accepted).
-
-    CRITICAL: 'Mawaqif' is Abu Dhabi, not Dubai. Dubai paid parking is
-    operated by Parkin Company PJSC.
+    Standard-zone free periods have exceptions. Match the posted code
+    and site to the VAT-inclusive first-hour rates and schedules.
     """
     return (
         ToolResponse[dict[str, object]]
@@ -61,6 +60,7 @@ async def nol_card_guide(card_type: str | None = None) -> dict[str, object]:
         card_type: Optional card type substring filter (Red, Silver, Gold,
             Blue, PoD).
     """
+    now = datetime.now(UAE_TIMEZONE)
     cards = _list("nol_cards")
     if card_type:
         needle = card_type.lower()
@@ -71,6 +71,11 @@ async def nol_card_guide(card_type: str | None = None) -> dict[str, object]:
         .ok(
             {
                 "rta_fares": _block("rta_fares"),
+                "service_notices": [
+                    notice
+                    for notice in _list("service_notices")
+                    if datetime.fromisoformat(notice["expires_at"]) > now
+                ],
                 "cards_count": len(cards),
                 "cards": cards,
                 "nol_api_status": _block("nol_api_status"),

@@ -58,8 +58,8 @@ async def submission_guide() -> dict[str, object]:
     """
     Return submission guidance for Create Apps Championship and other programs.
 
-    Includes evaluation criteria, application URL, and tips for the next
-    cycle window.
+    Includes the successor AI agent programme's registration and submission
+    deadlines, preparation guidance and organiser URL.
     """
     return (
         ToolResponse[dict[str, object]]

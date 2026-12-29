@@ -209,7 +209,7 @@ class TestAirQualityStations:
         stations = data["stations"]
         assert isinstance(stations, list)
         assert {station["waqi_feed_id"] for station in stations} == {"A470305", "A470308"}
-        assert data["verified_at"] == "2026-08-14"
+        assert data["verified_at"] == "2026-12-29"
         assert str(result["retrieved_at"]).endswith("Z")
 
 

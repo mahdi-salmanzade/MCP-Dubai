@@ -17,7 +17,7 @@ FEATURE_META: dict[str, object] = {
     "name": "rta",
     "description": (
         "Dubai Roads and Transport Authority data via Dubai Pulse: metro "
-        "stations, bus routes, tram, taxi, marine transport, Salik tariff."
+        "stations, bus routes and Salik tariff history. Static GTFS download guidance."
     ),
     "tier": 1,
     "requires_auth": True,

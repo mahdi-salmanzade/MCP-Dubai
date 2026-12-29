@@ -33,6 +33,8 @@ class TestMetaTools:
         result = await about()
 
         assert result["package"] == "mcp-dubai"
+        assert result["license"] == "AGPL-3.0-only"
+        assert result["repo"] == "https://github.com/mahdi-salmanzade/MCP-Dubai"
         assert isinstance(result["version"], str)
         assert isinstance(result["total_tools"], int)
         assert result["total_tools"] > 0

@@ -11,7 +11,8 @@ from mcp_dubai._shared.schemas import ToolResponse
 from mcp_dubai.data.fcsc_ckan import constants
 from mcp_dubai.data.fcsc_ckan.client import FcscCkanClient
 
-FCSC_VERIFY_URL = "https://opendata.fcsc.gov.ae"
+# Point callers to the searchable UAE catalogue when the CKAN host is unavailable.
+FCSC_VERIFY_URL = "https://bayanat.ae/en/Datasets"
 _SOURCE = "opendata.fcsc.gov.ae"
 _UPSTREAM = "fcsc_ckan"
 

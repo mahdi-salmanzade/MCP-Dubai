@@ -8,6 +8,7 @@ present directly. Pure Python, no LLM calls inside the tools themselves.
 
 from __future__ import annotations
 
+from copy import deepcopy
 from typing import Any
 
 from mcp_dubai._shared.knowledge import (
@@ -20,15 +21,13 @@ from mcp_dubai.biz.setup_advisor.tools import VALID_INDUSTRIES as SETUP_INDUSTRI
 from mcp_dubai.biz.tax_compliance.tools import VALID_INDUSTRIES as TAX_INDUSTRIES
 
 KNOWLEDGE: KnowledgeMetadata = KnowledgeMetadata(
-    knowledge_date="2026-10-13",
-    full_review_date="2026-10-13",
-    previous_knowledge_date="2026-09-05",
+    knowledge_date="2026-12-29",
+    full_review_date="2026-12-29",
+    previous_knowledge_date="2026-10-13",
     last_refresh_scope=(
-        "Full review of 2026-10-13: verified every planned tool name and argument "
-        "against the live tool schemas (all resolve, no external dataset URLs or "
-        "statistics are embedded). Fixed analyze_setup_decision accepting industries "
-        "setup_advisor rejects, and the report footer labelling full-review scopes as "
-        "targeted. Unverified: none."
+        "Reviewed every plan against registered tool schemas. Aligned founder inputs, "
+        "added Dubai catalogue discovery and flagged federal availability and "
+        "the limits of compliance estimates."
     ),
     volatility="medium",
     verify_at="https://github.com/mahdi-salmanzade/MCP-Dubai",
@@ -54,12 +53,13 @@ PLAN_TEMPLATES: dict[str, list[dict[str, Any]]] = {
             "args_template": {
                 "activity": "<activity>",
                 "budget_aed": "<budget_aed>",
+                "visa_count": "<visa_count>",
                 "industry": "<industry>",
             },
         },
         {
             "tool": "compare_free_zones",
-            "purpose": "Shortlist 3 to 5 free zones matching the budget",
+            "purpose": "Check up to five packages for the same visa count and budget",
             "args_template": {
                 "budget_aed": "<budget_aed>",
                 "visa_count": "<visa_count>",
@@ -85,8 +85,8 @@ PLAN_TEMPLATES: dict[str, list[dict[str, Any]]] = {
         {
             "tool": "corporate_tax_estimate",
             "purpose": (
-                "Estimate corporate tax using taxable income after adjustments, not revenue; "
-                "confirm the entity's jurisdiction and qualifying-income share first"
+                "Estimate corporate tax using adjusted taxable income. Confirm jurisdiction, "
+                "QFZP status and qualifying-income share independently of the industry label."
             ),
             "args_template": {
                 "annual_taxable_income_aed": "<annual_taxable_income_aed>",
@@ -104,8 +104,13 @@ PLAN_TEMPLATES: dict[str, list[dict[str, Any]]] = {
     ],
     "market_research": [
         {
+            "tool": "data_dubai_search",
+            "purpose": "Search Dubai dataset metadata. Access to records is separate.",
+            "args_template": {"query": "<topic>"},
+        },
+        {
             "tool": "fcsc_search_dataset",
-            "purpose": "Find UAE federal datasets matching the topic",
+            "purpose": "Search UAE federal datasets if available. Report any timeout as a gap.",
             "args_template": {"query": "<topic>"},
         },
         {
@@ -132,18 +137,18 @@ PLAN_TEMPLATES: dict[str, list[dict[str, Any]]] = {
         },
         {
             "tool": "ubo_filing_guide",
-            "purpose": "Confirm UBO register is in place",
+            "purpose": "Review UBO register requirements against the company's records",
             "args_template": {},
         },
         {
             "tool": "pdpl_compliance",
-            "purpose": "Confirm PDPL data protection compliance",
-            "args_template": {"jurisdiction": "uae_federal"},
+            "purpose": "Review data protection guidance for the applicable jurisdiction",
+            "args_template": {"jurisdiction": "<jurisdiction>"},
         },
         {
             "tool": "vat_filing_calendar",
-            "purpose": "Confirm VAT filing frequency",
-            "args_template": {"annual_revenue_aed": "<revenue_aed>"},
+            "purpose": "Estimate registration status. Check the assigned period with the FTA.",
+            "args_template": {"annual_revenue_aed": "<taxable_supplies_and_imports_12m_aed>"},
         },
     ],
     "relocation": [
@@ -210,7 +215,16 @@ async def plan_query(
             .model_dump()
         )
 
-    plan = PLAN_TEMPLATES[category]
+    plan = deepcopy(PLAN_TEMPLATES[category])
+    industry = (inputs or {}).get("industry")
+    if category == "founder_setup" and isinstance(industry, str) and industry in SETUP_INDUSTRIES:
+        for step in plan:
+            accepted = {
+                "bank_recommendation": BANK_INDUSTRIES,
+                "corporate_tax_estimate": TAX_INDUSTRIES,
+            }.get(step["tool"])
+            if accepted:
+                step["args_template"]["industry"] = _industry_for(industry, accepted)
     return (
         ToolResponse[dict[str, object]]
         .ok(
@@ -221,7 +235,8 @@ async def plan_query(
                 "inputs_provided": inputs or {},
                 "execution_note": (
                     "Each step describes a tool to call and an args template. "
-                    "Substitute the input values, then call recommend_tools "
+                    "Check each tool's accepted industry categories. A mapped category is "
+                    "only a planning aid. Substitute the input values, then call recommend_tools "
                     "first if you are unsure which exact tool name matches, or "
                     "call the named tool directly if it is in the catalogue."
                 ),
@@ -406,6 +421,7 @@ async def analyze_setup_decision(
                 "budget_aed": budget_aed,
                 "industry": industry,
                 "needs_visa": True,
+                "visa_count": 1,
             },
             "purpose": "Get the headline jurisdiction recommendation",
         },
@@ -423,7 +439,7 @@ async def analyze_setup_decision(
             "step": 3,
             "tool": "qfzp_check",
             "args": {"industry": _industry_for(industry, TAX_INDUSTRIES), "is_free_zone": True},
-            "purpose": "Check QFZP rules for the free-zone option; apply only if that option is selected",
+            "purpose": "Review QFZP conditions. An industry label cannot establish eligibility.",
         },
         {
             "step": 4,

@@ -1,14 +1,14 @@
 {
   "domain": "cost_of_living",
-  "knowledge_date": "2026-12-12",
-  "full_review_date": "2026-10-13",
+  "knowledge_date": "2026-12-29",
+  "full_review_date": "2026-12-29",
   "volatility": "high",
   "verify_at": "https://dubailand.gov.ae",
   "currency": "AED",
-  "disclaimer": "Rents and groceries are ballpark ranges that drift with the market (the DLD Smart Rental Index is the canonical rent source), and 2026 has been unusually volatile (see inflation_context: Dubai CPI ran at about 5.5% year on year through mid-2026 and was back at 5.5% in October 2026; fuel prices fell in November and again in December after an October peak). The deterministic parts are the DEWA tariff slabs and housing fee, the VAT-inclusive Salik toll windows, and the monthly Fuel Price Committee announcements. The usual KHDA fee-increase cap is suspended for 2026-27 (full fee freeze). Always verify current figures with the official source before budgeting.",
+  "disclaimer": "Use the periods and sample definitions for each amount. Rent medians describe registered contracts. Check renewals through the DLD Rental Index. Budget ranges depend on consumption, lease, insurance and school choices. Check current fuel prices and DEWA surcharges each month.",
   "inflation_context": {
     "volatility": "high",
-    "note": "Dubai CPI inflation hit 5.5% year on year in May 2026 and peaked at about 5.7% in June, driven by the regional Strait of Hormuz disruption: transport and food led the spike. It eased to 5.3% in July, rose back to about 5.54% in August 2026 as transport (fuel up about 31% year on year) pushed prices up again, then eased to 5.03% in September (prices down 0.05% month on month on cheaper airfares and holiday packages, while transport was still up 14.7% year on year and food and drinks 8.05%). It jumped back to 5.5% in October 2026 (prices up 1.1% month on month) as the October petrol increase fed through: transport inflation reached 19.3% year on year and food and beverages 9.1%, while housing eased to 5.8%. Treat the rent and grocery ranges in this pack as extra-volatile for 2026.",
+    "note": "Emirates NBD Research calculated inflation of 5.47% year on year in November, broadly unchanged from October. Prices fell 0.18% month on month. Housing, transport and food contributed most of the annual increase.",
     "dubai_cpi_yoy_pct": {
       "2026-03": 3.8,
       "2026-04": 4.8,
@@ -17,70 +17,161 @@
       "2026-07": 5.3,
       "2026-08": 5.54,
       "2026-09": 5.03,
-      "2026-10": 5.5
+      "2026-10": 5.5,
+      "2026-11": 5.47
     },
-    "cpi_source_note": "June to August 2026 figures are EnterpriseAM calculations from Dubai Data and Statistics Establishment (formerly Dubai Statistics Center) releases; the official dsc.gov.ae release page could not be fetched directly (dsc.gov.ae now redirects to data.dubai). The September 2026 figure (5.03% year on year, down 0.05% month on month) is as reported by The National on 2026-10-13 citing the Dubai Data and Statistics Establishment; the official September release file was not located. The October 2026 figure (5.5% year on year, up 1.1% month on month) is as reported by EnterpriseAM on 2026-11-11 citing the Dubai Data and Statistics Establishment (secondary, one decimal place only); the official October release file was not located.",
-    "outlook_note": "In September 2026 Emirates NBD raised its Dubai year-end 2026 inflation forecast to 5.6% (from 2.9% earlier in the summer), citing elevated oil prices. In November 2026 Emirates NBD Research (as reported by EnterpriseAM, secondary) expected headline inflation to hold broadly steady through year-end and to ease in 2027 as oil prices moderate; no new numeric forecast was given.",
+    "cpi_source_note": "Dubai Statistics releases as reported by the cited economic analysts and news outlets, with varying rounding. November is from Emirates NBD Research, 15 December 2026.",
+    "outlook_note": "Emirates NBD Research projected 3.8% year-on-year inflation for December on 15 December. This forecast is separate from the published monthly series.",
     "source_urls": [
       "https://www.thenationalnews.com/business/economy/2026/05/26/dubai-inflation-may-ease-but-not-because-life-is-becoming-cheaper/",
       "https://enterpriseam.com/uae/2026/08/21/dubai-inflation-slips-from-june-high-as-transport-costs-retreat/",
       "https://enterpriseam.com/uae/2026/09/18/dubai-inflation-rises-to-5-5-as-transport-costs-force-emirates-nbd-to-lift-year-end-forecast/",
-      "https://www.thenationalnews.com/business/economy/2026/10/13/dubai-inflation-climbs-in-september-as-iran-war-pushes-up-fuel-cost/",
-      "https://enterpriseam.com/uae/2026/11/11/dubai-inflation-jumps-to-5-5-in-october-as-petrol-hike-feeds-through/"
+      "https://www.thenationalnews.com/business/economy/2026/10/13/dubai-inflation-eases-even-as-fuel-costs-rise/",
+      "https://enterpriseam.com/uae/2026/11/11/dubai-inflation-jumps-to-5-5-in-october-as-petrol-hike-feeds-through/",
+      "https://www.emiratesnbdresearch.com/en/articles/dubai-inflation-set-to-ease-after-steadying-in-november?category=gcc-forecasts"
     ]
   },
   "rents": {
     "volatility": "high",
     "unit": "annual_aed",
-    "citywide_1br_average_aed": 97000,
-    "yoy_growth_note": "Asking-rent growth decelerated sharply in H1 2026: annual residential rental growth eased from about 6.2% in December 2025 to roughly 1.5% by April 2026, and prime new-let asking rents fell 10-20% year on year while renewals stayed anchored to the RERA index.",
-    "h1_2026_trend_note": "Ranges below are retained but flagged: rents softened through Q2 2026 as new supply handed over (about 13,200 homes completed in Q2, roughly 32,000 more due in H2 2026). Cushman & Wakefield reported average rents down 6% quarter on quarter in Q2 2026, with apartment rents down 14% in Downtown Dubai and 10% in Dubai Marina and Dubai Hills Estate. Property Finder June 2026 listing data put the average 1BR at about AED 60,000 in Deira. Treat the top ends as soft for new lets. Q3 2026 (Savills report as covered by Khaleej Times on 2026-10-13, secondary): apartment rents fell year on year by 12.8% in Dubai Marina, 12.2% in Business Bay, 10.4% in JVC, 7.5% in Al Furjan and 7.3% in DIFC, and villa and townhouse rents by 15% in Arabian Ranches 3 and 13.4% in Damac Lagoons; Savills described the quarter-on-quarter moves as early signs of stabilisation without giving figures, and rental transactions rose 16% quarter on quarter to 181,900 (44% new leases). Cavendish Maxwell Q3 2026 data (as covered by Khaleej Times on 2026-11-02, secondary): 21.4% of Q3 rental transactions were at a lower rent than the previous contract (4.8% in Q1), 38.7% renewed at the same rent and 40% saw an increase (59.4% in Q1); average rents were AED 77.3 per sq ft per year in September 2026, up 5.5% year on year (11.5% a year earlier); about 38,000 homes were delivered in January to September 2026 (about 12,400 in Q3). No Q3 2026 citywide average annual rent per unit type was found as of 2026-11-26, so citywide_1br_average_aed and the area ranges are retained.",
+    "citywide_1br_average_aed": 63300,
+    "yoy_growth_note": "New and renewed contracts can move differently. Compare the two November medians by area and unit size.",
+    "h1_2026_trend_note": "Historical market context. The cited Q2 2026 research reported average rents down 6% quarter on quarter. Later contracts are reflected separately in the November medians.",
     "areas": {
       "Dubai Marina": {
-        "studio": [55000, 75000],
-        "1BR": [75000, 115000],
-        "2BR": [110000, 170000]
+        "studio": {
+          "new_aed": 62000,
+          "renewal_aed": 56350,
+          "source_url": "https://www.propertyfinder.ae/en/transactions/rented/dubai/studio-apartments-dubai-marina"
+        },
+        "1BR": {
+          "new_aed": 82064,
+          "renewal_aed": 88551,
+          "source_url": "https://www.propertyfinder.ae/en/transactions/rented/dubai/1-bedroom-apartments-dubai-marina"
+        },
+        "2BR": {
+          "new_aed": 124739,
+          "renewal_aed": 138563,
+          "source_url": "https://www.propertyfinder.ae/en/transactions/rented/dubai/2-bedroom-apartments-dubai-marina"
+        }
       },
       "Downtown Dubai": {
-        "1BR": [90000, 150000],
-        "2BR": [150000, 240000]
+        "studio": {
+          "new_aed": 65999,
+          "renewal_aed": 63500,
+          "source_url": "https://www.propertyfinder.ae/en/transactions/rented/dubai/studio-apartments-downtown-dubai"
+        },
+        "1BR": {
+          "new_aed": 107240,
+          "renewal_aed": 109887,
+          "source_url": "https://www.propertyfinder.ae/en/transactions/rented/dubai/1-bedroom-apartments-downtown-dubai"
+        },
+        "2BR": {
+          "new_aed": 169407,
+          "renewal_aed": 168604,
+          "source_url": "https://www.propertyfinder.ae/en/transactions/rented/dubai/2-bedroom-apartments-downtown-dubai"
+        }
       },
       "JLT": {
-        "studio": [45000, 60000],
-        "1BR": [50000, 100000],
-        "2BR": [90000, 140000]
+        "studio": {
+          "new_aed": 55299,
+          "renewal_aed": 56657,
+          "source_url": "https://www.propertyfinder.ae/en/transactions/rented/dubai/studio-apartments-jumeirah-lake-towers"
+        },
+        "1BR": {
+          "new_aed": 75502,
+          "renewal_aed": 79554,
+          "source_url": "https://www.propertyfinder.ae/en/transactions/rented/dubai/1-bedroom-apartments-jumeirah-lake-towers"
+        },
+        "2BR": {
+          "new_aed": 120331,
+          "renewal_aed": 121664,
+          "source_url": "https://www.propertyfinder.ae/en/transactions/rented/dubai/2-bedroom-apartments-jumeirah-lake-towers"
+        }
       },
       "Business Bay": {
-        "1BR": [70000, 110000],
-        "2BR": [110000, 170000]
+        "studio": {
+          "new_aed": 62599,
+          "renewal_aed": 62084,
+          "source_url": "https://www.propertyfinder.ae/en/transactions/rented/dubai/studio-apartments-business-bay"
+        },
+        "1BR": {
+          "new_aed": 85819,
+          "renewal_aed": 82662,
+          "source_url": "https://www.propertyfinder.ae/en/transactions/rented/dubai/1-bedroom-apartments-business-bay"
+        },
+        "2BR": {
+          "new_aed": 126788,
+          "renewal_aed": 121882,
+          "source_url": "https://www.propertyfinder.ae/en/transactions/rented/dubai/2-bedroom-apartments-business-bay"
+        }
       },
       "Deira": {
-        "studio": [30000, 45000],
-        "1BR": [45000, 65000]
+        "studio": {
+          "new_aed": 29974,
+          "renewal_aed": 29784,
+          "source_url": "https://www.propertyfinder.ae/en/transactions/rented/dubai/studio-apartments-deira"
+        },
+        "1BR": {
+          "new_aed": 40000,
+          "renewal_aed": 49963,
+          "source_url": "https://www.propertyfinder.ae/en/transactions/rented/dubai/1-bedroom-apartments-deira"
+        },
+        "2BR": {
+          "new_aed": 40060,
+          "renewal_aed": 71718,
+          "source_url": "https://www.propertyfinder.ae/en/transactions/rented/dubai/2-bedroom-apartments-deira"
+        }
       },
       "International City": {
-        "studio": [28000, 40000],
-        "1BR": [42000, 60000]
+        "studio": {
+          "new_aed": 31603,
+          "renewal_aed": 29444,
+          "source_url": "https://www.propertyfinder.ae/en/transactions/rented/dubai/studio-apartments-international-city"
+        },
+        "1BR": {
+          "new_aed": 43558,
+          "renewal_aed": 40401,
+          "source_url": "https://www.propertyfinder.ae/en/transactions/rented/dubai/1-bedroom-apartments-international-city"
+        },
+        "2BR": {
+          "new_aed": 59999,
+          "renewal_aed": 54238,
+          "source_url": "https://www.propertyfinder.ae/en/transactions/rented/dubai/2-bedroom-apartments-international-city"
+        }
       },
       "JVC": {
-        "studio": [38000, 52000],
-        "1BR": [55000, 80000]
+        "studio": {
+          "new_aed": 45524,
+          "renewal_aed": 43148,
+          "source_url": "https://www.propertyfinder.ae/en/transactions/rented/dubai/studio-apartments-jumeirah-village-circle"
+        },
+        "1BR": {
+          "new_aed": 67077,
+          "renewal_aed": 62372,
+          "source_url": "https://www.propertyfinder.ae/en/transactions/rented/dubai/1-bedroom-apartments-jumeirah-village-circle"
+        },
+        "2BR": {
+          "new_aed": 96996,
+          "renewal_aed": 87972,
+          "source_url": "https://www.propertyfinder.ae/en/transactions/rented/dubai/2-bedroom-apartments-jumeirah-village-circle"
+        }
       }
     },
     "source_urls": [
-      "https://dmcc.ae/blog/cost-of-living-in-dubai-for-expats",
-      "https://dubailand.gov.ae",
-      "https://www.khaleejtimes.com/business/dubai-home-prices-rents-decline-as-supply-rises-32000-more-units-due-this-year",
-      "https://gulfbusiness.com/en/2026/real-estate/dubai-rent-guide-15-areas-where-a-one-bedroom-still-costs-under-dhs80000/",
-      "https://www.khaleejtimes.com/business/rents-in-dubai-fall-over-12-dubai-marina-business-bay-and-jvc-lead",
-      "https://www.khaleejtimes.com/business/dubai-rents-1-in-5-tenants-now-pays-less-than-before-as-rentals-ease-on-new-supply"
-    ]
+      "https://www.propertyfinder.ae/en/transactions/rented/dubai/apartments",
+      "https://dubailand.gov.ae/en/eservices/rental-index-overview/rental-index/",
+      "https://www.khaleejtimes.com/business/dubai-home-prices-rents-decline-as-supply-rises-32000-more-units-due-this-year"
+    ],
+    "citywide_basis": "Property Finder's analysis of DLD-registered Dubai apartments over the preceding 12 months, read on 29 December 2026. The one-bedroom figure is an annual mean.",
+    "median_month": "2026-11",
+    "estimate_basis": "The range spans the lower and higher of the new-contract and renewal medians for apartments in this area, in annual AED. These two figures do not measure the spread of individual rents. Property Finder aggregates DLD transactions. Check DLD's index for a specific renewal."
   },
   "utilities": {
     "provider": "DEWA",
     "volatility": "medium",
-    "verified_unchanged_as_of": "2026-07-02",
-    "verified_unchanged_note": "The 2026-07-02 date covers the earlier review of the tariffs and housing fee. The tariff review on 2026-12-12 covers electricity, water, fuel surcharges and VAT only.",
+    "verified_unchanged_as_of": "2026-12-29",
+    "verified_unchanged_note": "DEWA's residential tariffs and December surcharges were checked against the slab table. The housing fee uses Wasl and DLA Piper guidance. Verify exemptions with Dubai Municipality.",
     "electricity_slabs_fils_per_kwh": [
       {
         "range": "0-2000",
@@ -113,9 +204,8 @@
     "housing_fee": {
       "residential_pct_of_annual_rent": 5,
       "owner_occupied_basis": "5% of the RERA-assessed annual rental value",
-      "commercial_market_fee_pct": 10,
       "billed_via": "monthly through the DEWA bill",
-      "note": "The Dubai Municipality housing fee is 5% of annual rent for ALL residential property, apartments and villas alike; owner-occupied homes are assessed on the RERA rental index value. The separate 10% market fee applies to commercial premises, not homes."
+      "note": "For non-exempt residential occupants the municipality uses 5% of annual rent for apartments and villas alike. UAE nationals are exempt. Owner-occupied homes use assessed rental value."
     },
     "typical_monthly_bill_aed": {
       "volatility": "medium",
@@ -123,18 +213,16 @@
       "1BR": [250, 450],
       "2BR": [400, 700],
       "3BR": [600, 1000],
-      "note": "summer bills run 2.5x to 3.5x winter because AC is 60-70% of summer electricity"
+      "note": "Illustrative electricity and water budget before housing fees, sewerage and separate cooling. Summer AC use can raise consumption. This estimate uses the same broad range in both seasons."
     },
     "source_urls": [
-      "https://www.dewa.gov.ae/en/consumer/billing/tariff-calculator",
-      "https://www.thenationalnews.com/news/uae/2024/11/05/new-sewerage-fees-announced-for-dubai",
-      "https://www.khaleejtimes.com/uae/dubai-to-increase-sewage-fees-for-the-first-time-in-10-years",
       "https://www.dewa.gov.ae/en/consumer/billing/slab-tariff",
-      "https://www.dewa.gov.ae/en/consumer/useful-tools/consumer-faqs?id=m25-tab-18",
       "https://dlp.dubai.gov.ae/Legislation%20Reference/2015/Decree%20No.%20%281%29%20of%202015.pdf",
-      "https://www.dm.gov.ae/wp-content/uploads/2024/12/%D9%85%D8%B1%D8%B3%D9%88%D9%85-%D8%B1%D9%82%D9%85-47-%D9%84%D8%B3%D9%86%D8%A9-2024-%D8%A8%D8%AA%D8%B9%D8%AF%D9%8A%D9%84-%D8%A7%D9%84%D9%85%D8%B1%D8%B3%D9%88%D9%85-%D8%B1%D9%82%D9%85-1-%D9%84%D8%B3%D9%86%D8%A9-2015-%D8%A8%D8%B4%D8%A3%D9%86-%D8%B1%D8%B3%D9%85-%D8%A7%D9%84%D8%B5%D8%B1%D9%81-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A.pdf"
+      "https://dmpmedia.dm.gov.ae/uploads/2024/12/%D9%85%D8%B1%D8%B3%D9%88%D9%85-%D8%B1%D9%82%D9%85-47-%D9%84%D8%B3%D9%86%D8%A9-2024-%D8%A8%D8%AA%D8%B9%D8%AF%D9%8A%D9%84-%D8%A7%D9%84%D9%85%D8%B1%D8%B3%D9%88%D9%85-%D8%B1%D9%82%D9%85-1-%D9%84%D8%B3%D9%86%D8%A9-2015-%D8%A8%D8%B4%D8%A3%D9%86-%D8%B1%D8%B3%D9%85-%D8%A7%D9%84%D8%B5%D8%B1%D9%81-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A.pdf",
+      "https://www.wasl.ae/en/blog/dubai-municipality-housing-fee-explained",
+      "https://www.dlapiperrealworld.com/law/index.html?c=AE-DU&s=key-contacts&t=taxes"
     ],
-    "tariffs_verified_as_of": "2026-12-12",
+    "tariffs_verified_as_of": "2026-12-29",
     "water_slabs_aed_per_m3": [
       {
         "up_to_m3": 27,
@@ -158,12 +246,10 @@
   },
   "groceries": {
     "volatility": "high",
-    "h1_2026_note": "Grocery prices rose noticeably in H1 2026 on the back of the regional disruption (food CPI jumped in March 2026 and most UAE shoppers reported higher prices). Ranges here are ballparks; expect the top end while conditions persist.",
     "monthly_aed": {
-      "single": [600, 900],
-      "single_branded_imported": [1000, 2500],
-      "couple": [800, 1200],
-      "family_of_four": [2000, 3000]
+      "single": [1083, 1950],
+      "couple": [1517, 2817],
+      "family_of_four": [2817, 5200]
     },
     "weekly_aed": {
       "single": [250, 450],
@@ -171,11 +257,11 @@
       "family_of_four": [650, 1200]
     },
     "staples_aed": {
-      "rice_5kg": [12, 20],
-      "bread_loaf": [4, 6],
-      "milk_1l": [6, 8],
-      "eggs_30": [12, 18],
-      "chicken_per_kg": [12, 18]
+      "rice_5kg": [20, 45],
+      "bread_loaf": [2.99, 5.5],
+      "milk_1l": [4.5, 4.75],
+      "eggs_30": [8, 24.65],
+      "chicken_per_kg": [14.55, 17.99]
     },
     "chain_price_tiers": [
       {
@@ -198,7 +284,10 @@
     "source_urls": [
       "https://www.moet.gov.ae/en/essential-goods-prices-platform",
       "https://www.startdxb.ae/article/groceries-cost-in-dubai-weekly-shop-for-singles-couples-families"
-    ]
+    ],
+    "estimate_basis": "StartDXB's illustrative weekly baskets. Monthly budgets use 52 weeks divided by 12, rounded to AED. Household and store comparisons are editorial estimates, sensitive to brands and imports.",
+    "staples_as_of": "2026-12-27",
+    "staples_basis": "Sample of posted UAE-wide MOET retailer prices for matched packs. Basmati rice 5 kg, sliced white bread 600 g, whole fresh milk 1 L, brown or white eggs 30 pieces and fresh whole chicken 1 kg. These prices can vary by branch, promotion and availability."
   },
   "transport": {
     "nol": {
@@ -222,11 +311,12 @@
         "three_plus_zones": 8.5
       },
       "red_ticket_note": "The red paper ticket costs AED 2 and carries its own higher per-trip fares (AED 4 / 6 / 8.50), not the silver-card fares.",
-      "verified_against_rta_on": "2026-11-26",
+      "verified_against_rta_on": "2026-12-29",
       "blue_concession_card_aed": 70,
       "daily_cap_note": "No automatic AED 14 daily cap is substantiated by the current RTA fare table. E-purse journeys and purchased travel passes are distinct products.",
       "source_urls": [
-        "https://www.rta.ae/wps/portal/rta/ae/public-transport/Nol-Fares"
+        "https://www.rta.ae/wps/portal/rta/ae/public-transport/Nol-Fares",
+        "https://www.rta.ae/wps/portal/rta/ae/public-transport/nol/choose-nol?lang=en"
       ],
       "longer_pass_note": "30-, 90- and 365-day travel passes require a registered silver or gold card; anonymous cards support the 7-day pass only."
     },
@@ -250,14 +340,19 @@
       "sunday_note": "excluding public holidays and special events",
       "vat_pct": 5,
       "vat_effective_from": "2026-06-01",
-      "rates_check_note": "salik.ae returned HTTP 403 to automated access on 2026-10-13; rates and windows were cross-checked against 2026 press coverage (unchanged, no new gates announced since the 10th gate opened in November 2024).",
+      "rates_check_note": "Salik's DFM disclosures give the normal and Ramadan windows, twin-gate rules and VAT start. Public holidays and special events may have different schedules.",
       "vat_note": "From 2026-06-01 Salik applies 5% VAT at the point of use. The underlying tariffs are unchanged (dynamic peak AED 6.00, standard gate AED 4.00); the figures here are VAT-inclusive (peak AED 6.30, standard/off-peak AED 4.20).",
       "ramadan_peak_window": "09:00-17:00",
       "twin_gate_note": "Al Safa and Al Mamzar twin-gate pairs charge once per hour per direction",
       "source_urls": [
-        "https://www.salik.ae/en/news/salik-announces-implementation-of-variable-toll-pricing-effective-january-31-2025",
-        "https://www.salik.ae/en/toll-gates",
-        "https://www.thenationalnews.com/news/uae/2026/05/22/dubai-salik-parkin-vat-toll-parking-fees-june/"
+        "https://feeds.dfm.ae/documents/2025/Jan/17/17a94992-aba4-4e61-afd7-69131c57ef19/General%20Disclosure%20F.pdf",
+        "https://feeds.dfm.ae/documents/2026/May/22/2d9de89d-e273-4fad-bc1d-83857588a7af/General%20Disclosure%2022%205%202026%20FVS.Pdf.pdf",
+        "https://www.dubai.ae/en/living/driving-transportation/road-toll-in-dubai-salik"
+      ],
+      "ramadan_free_window": "02:00-07:00",
+      "ramadan_off_peak_windows": [
+        "07:00-09:00",
+        "17:00-02:00"
       ]
     }
   },
@@ -286,14 +381,12 @@
     "verify_at": "https://u.ae/en/information-and-services/environment-and-energy/water-and-energy/energy-and-fuel-prices",
     "source_urls": [
       "https://u.ae/en/information-and-services/environment-and-energy/water-and-energy/energy-and-fuel-prices",
-      "https://www.thenationalnews.com/business/energy/2026/07/31/uae-petrol-prices-to-rise-in-august-amid-wild-oil-market-swings/",
+      "https://www.wam.ae/en/article/c0zi53q-fuel-price-july",
+      "https://www.wam.ae/en/article/17clghp-uae-fuel-price-committee-announces-prices-for",
       "https://www.wam.ae/en/article/c20f0j8-uae-fuel-price-committee-announces-prices-for",
-      "https://gulfnews.com/business/energy/uae-petrol-diesel-prices-for-october-2026-announced-1.500692323",
-      "https://www.khaleejtimes.com/uae/petrol-diesel-prices-october-2026-announced",
-      "https://www.thenationalnews.com/business/energy/2026/10/31/uae-petrol-prices-defy-expectations-with-surprise-drop-in-november/",
-      "https://gulfnews.com/business/energy/uae-petrol-diesel-prices-for-november-2026-announced-1.500730427",
-      "https://www.wam.ae/en/article/c3ilgt6-uae-petrol-diesel-prices-for-december-2026",
-      "https://www.thenationalnews.com/business/energy/2026/11/30/uae-slashes-petrol-prices-by-more-than-20-for-december/"
+      "https://www.wam.ae/en/article/c2ia0ra-uae-fuel-prices-for-october-2026-announced",
+      "https://www.wam.ae/en/article/17i2n96-uae-fuel-prices-for-november-2026-announced",
+      "https://www.wam.ae/en/article/c3ilgt6-uae-petrol-diesel-prices-for-december-2026"
     ],
     "september_2026_snapshot": {
       "effective_from": "2026-09-01",
@@ -318,31 +411,32 @@
     },
     "latest_snapshot_key": "december_2026_snapshot",
     "latest_month": "2026-12",
-    "verified_as_of": "2026-12-12",
-    "november_2026_source_note": "November 2026 rates were announced on 2026-10-31 and read from The National and Gulf News (secondary; the two agree on all four grades). The WAM release page could not be read by automated fetch.",
-    "october_2026_source_note": "October 2026 rates were announced by the UAE Fuel Price Committee on 2026-09-30 and cross-checked in Gulf News and Khaleej Times; the WAM release for October was not located by search.",
+    "verified_as_of": "2026-12-29",
+    "november_2026_source_note": "Confirmed against the 31 October WAM announcement.",
+    "october_2026_source_note": "Confirmed against the 30 September WAM announcement.",
     "december_2026_snapshot": {
       "effective_from": "2026-12-01",
       "super_98": 3.28,
       "special_95": 3.16,
       "e_plus_91": 3.09,
       "diesel": 4.24
-    }
+    },
+    "valid_through": "2026-12-31"
   },
   "schooling": {
     "volatility": "medium",
     "curriculum": "british",
     "british_curriculum_annual_aed": {
-      "foundation_primary": [7000, 40000],
-      "secondary": [20000, 120000],
-      "overall_range": [15000, 110000],
-      "ultra_premium_up_to_aed": 118000
+      "foundation_primary": [14276, 87030],
+      "secondary": [19763, 110305],
+      "overall_range": [14276, 110305],
+      "ultra_premium_up_to_aed": 110305
     },
     "fee_freeze_2026_27": {
       "status": "official",
       "announced": "2026-05-22",
       "applies_to": "academic year 2026-27",
-      "status_check_note": "Re-checked 2026-11-26: no reversal reported and no 2027-28 fee decision announced; the freeze remains in force for the 2026-27 year that began in late August/September 2026. It covers tuition fees; check each school's KHDA fees fact sheet for other charges.",
+      "status_check_note": "KHDA's 2026-27 tuition freeze applies to the academic year. Check individual fee fact sheets for extras and grade changes.",
       "rule": "Under Sheikh Hamdan bin Mohammed's directives, KHDA confirmed there will be NO increase in private school fees for the 2026-27 academic year: a full tuition freeze across all KHDA-permitted private schools (17 curricula). No Education Cost Index value was published for 2026-27.",
       "relief_note": "Schools receive offsetting relief (deferral or instalment of licence renewal fees, deferral of fines); early childhood centres are also exempted from licence renewal fees, fines, and Dubai Municipality market fees, plus partial rent exemptions.",
       "source_urls": [
@@ -350,34 +444,39 @@
         "https://web.khda.gov.ae/en/About-Us/News/2026/Under-Hamdan-bin-Mohammed%E2%80%99s-directives,-Dubai-free"
       ]
     },
-    "fee_increase_cap_rule": "Background rule, suspended for 2026-27: fee increases are normally regulated by the KHDA Education Cost Index and capped by the school inspection rating. Outstanding-rated schools could raise up to about 3.2% in the relevant cycle, while Acceptable-rated schools cannot raise. For 2026-27, KHDA confirmed a full fee freeze, so no increase applies.",
+    "fee_increase_cap_rule": "The usual KHDA Education Cost Index framework is suspended for 2026-27. The previous 2025-26 index was 2.35%. Check the relevant academic year's KHDA decision before using any percentage.",
     "other_curricula_note": "Other curricula (Indian, American, IB) vary. British is used as the benchmark here.",
     "source_urls": [
-      "https://web.khda.gov.ae/en/About-Us/Whats-New/School-Fees-Fact-Sheet-enables-parents-to-make-bet",
-      "https://mediaoffice.ae/en/news/2026/may/22-05/under-hamdan-bin-mohammeds-directives-khda-confirms-no-fee-increase"
-    ]
+      "https://web.khda.gov.ae/en/About-Us/News/2026/Under-Hamdan-bin-Mohammed%E2%80%99s-directives,-Dubai-free",
+      "https://web.khda.gov.ae/en/About-Us/News/2025/Education-Cost-Index",
+      "https://web.khda.gov.ae/en/Education-Directory/Schools/School-Details?CenterID=122&Id=272",
+      "https://web.khda.gov.ae/en/Education-Directory/Schools/School-Details?CenterID=71&Id=0",
+      "https://web.khda.gov.ae/en/Education-Directory/Schools/School-Details?CenterID=70&Id=0",
+      "https://web.khda.gov.ae/en/education-directory/Schools/School-Details?CenterID=357&Id=255",
+      "https://web.khda.gov.ae/en/Education-Directory/Schools/School-Details?CenterID=145&Id=0",
+      "https://web.khda.gov.ae/en/Education-Directory/Schools/School-Details?CenterID=2222&Id=0",
+      "https://web.khda.gov.ae/en/Education-Directory/Schools/School-Details?CenterID=344&Id=0",
+      "https://web.khda.gov.ae/en/Education-Directory/Schools/School-Details?CenterID=43&Id=0"
+    ],
+    "sample_note": "Sample of eight KHDA directory schools offering British curricula, including mixed British/IB schools, checked 29 December 2026. Foundation/primary covers FS1 to Year 6 and secondary Years 7-13. The high end is the sample maximum. Check school-specific tuition, extras and discounts."
   },
   "health_insurance": {
     "volatility": "medium",
-    "mandatory_note": "Health insurance is mandatory for Dubai residence visas: employers cover employees and sponsors cover dependants. Since early 2026 the ICP automatically cross-checks insurance records at every residency visa application and renewal.",
+    "mandatory_note": "Dubai Law 11 of 2013 requires health cover. Employers cover employees. Sponsors cover sponsored residents who do not receive employer coverage.",
     "essential_benefits_plan": {
-      "annual_premium_aed": [500, 800],
-      "cheapest_compliant_from_aed": 340,
+      "index_rate_range_aed": [643, 826],
       "annual_coverage_aed": 150000,
       "salary_threshold_aed_per_month": 4000,
-      "note": "The mandatory DHA Essential Benefits Plan floor is unchanged in 2026."
-    },
-    "premium_trend_2026": {
-      "status": "market_estimate",
-      "increase_pct_range": [8, 11.5],
-      "note": "Broker and aggregator sources report 2026 medical insurance premiums up roughly 8-11.5% across the emirates. This is a market estimate, not an official DHA decree; verify quotes directly with insurers."
+      "insurer_count": 20,
+      "as_of": "2026-12-29",
+      "note": "DHA's 20 participating insurers list index rates including Basmah and VAT for the lower salary band of AED 4,000 or less per month. Obtain a personal quote. The annual aggregate claims limit includes coinsurance and deductibles."
     },
     "source_urls": [
-      "https://www.dha.gov.ae",
-      "https://www.pacificprime.com/blog/dubai-insurance-uae-medical-insurance-prices.html",
-      "https://insurancehub.ae/blog/health-insurance-cost-uae-2026-by-age-emirate"
+      "https://www.isahd.ae/Home/DHAPIResults",
+      "https://www.isahd.ae/content/docs/GC%2003%202024.pdf#page=3",
+      "https://dlp.dubai.gov.ae/Legislation%20Reference/2013/Law%20No.%20%2811%29%20of%202013.pdf#page=8"
     ]
   },
-  "previous_knowledge_date": "2026-11-26",
-  "last_refresh_scope": "Targeted refresh of 2026-12-12. Added the December fuel prices announced on 30 November, verified DEWA residential tariffs and December fuel surcharges, and checked the scope of Dubai sewerage charges against Decrees 1 of 2015 and 47 of 2024. The housing fee, sample bills and other sections retain their earlier review dates."
+  "previous_knowledge_date": "2026-12-12",
+  "last_refresh_scope": "Full review on 2026-12-29. Checked Dubai CPI estimates through November, all seven area rent samples, DEWA and housing guidance, food prices, RTA and Salik, July-December fuel releases, eight KHDA school records and DHA insurer rates. Household budgets, DEWA consumption ranges and grocery basket assumptions are illustrations. Official tariff and price snapshots have separate periods."
 }

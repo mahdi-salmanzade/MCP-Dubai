@@ -12,7 +12,7 @@ under Cabinet Resolution 27/2024 it is a national observance (a minute of
 silence at 11:30) with NO day off, and it does not appear on the official
 u.ae public holidays list. Do not re-add it as a holiday entry.
 
-The 2026-12-21 check added the New Year's Day 2027 announcement. Lunar
+The 2026-12-29 check verified the New Year's Day 2027 announcement. Lunar
 dates for 2027 remain provisional.
 Sources:
 - https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays
@@ -39,7 +39,7 @@ class Holiday(TypedDict):
     source_url: NotRequired[str]
 
 
-HOLIDAY_DATA_DATE: Final[str] = "2026-12-21"
+HOLIDAY_DATA_DATE: Final[str] = "2026-12-29"
 
 _FAHR_ADHA = (
     "https://www.fahr.gov.ae/en/news/the-federal-authority-for-human-resources-"
@@ -84,6 +84,7 @@ HOLIDAYS_2026: Final[list[Holiday]] = [
         "name": "Eid Al Fitr Holiday",
         "name_ar": "عيد الفطر",
         "date": "2026-03-19",
+        "source_url": "https://www.fahr.gov.ae/en/news/eid-al-fitr-holiday-in-the-federal-government-from-19-to-22-march-2026/",
         "provisional": False,
         "category": "lunar",
         "official_observance_announced": True,
@@ -210,6 +211,10 @@ HOLIDAYS_2026: Final[list[Holiday]] = [
 ]
 
 
+# Umm al-Qura projections cross-checked against AlAdhan. Cabinet Resolution
+# 27/2024 Article 2 precludes postponing a holiday that falls on a weekend.
+_LUNAR_PROJECTIONS = "https://www.khaleejtimes.com/uae/uae-holidays-2027-possible-6-day-break-multiple-long-weekends-expected"
+
 # The 2027 lunar entries are possible days off, subject to confirmation.
 HOLIDAYS_2027: Final[list[Holiday]] = [
     {
@@ -223,7 +228,7 @@ HOLIDAYS_2027: Final[list[Holiday]] = [
             "sector employees. Federal entities resume work on Monday 4 January."
         ),
         "source_url": (
-            "https://gulfnews.com/uae/uae-new-year-holiday-2027-public-private-sectors-1.500782147"
+            "https://www.wam.ae/en/article/c3qc3zq-friday-january-2027-announced-public-holiday-for"
         ),
     },
     {
@@ -266,6 +271,7 @@ HOLIDAYS_2027: Final[list[Holiday]] = [
         "name": "Arafat Day",
         "name_ar": "يوم عرفة",
         "date": "2027-05-15",
+        "source_url": _LUNAR_PROJECTIONS,
         "provisional": True,
         "category": "lunar",
         "official_observance_announced": False,
@@ -297,7 +303,9 @@ HOLIDAYS_2027: Final[list[Holiday]] = [
     {
         "name": "Hijri New Year",
         "name_ar": "رأس السنة الهجرية",
-        "date": "2027-06-07",
+        "date": "2027-06-06",
+        "note": "Projected 1 Muharram. No substitute Monday should be assumed.",
+        "source_url": _LUNAR_PROJECTIONS,
         "provisional": True,
         "category": "lunar",
         "official_observance_announced": False,
@@ -305,7 +313,9 @@ HOLIDAYS_2027: Final[list[Holiday]] = [
     {
         "name": "Prophet Muhammad's Birthday",
         "name_ar": "المولد النبوي الشريف",
-        "date": "2027-08-16",
+        "date": "2027-08-14",
+        "note": "Projected 12 Rabi Al Awwal. No substitute Monday should be assumed.",
+        "source_url": _LUNAR_PROJECTIONS,
         "provisional": True,
         "category": "lunar",
         "official_observance_announced": False,

@@ -37,6 +37,22 @@ class TestPlanQuery:
         assert "setup_advisor" in tools_called
         assert "compare_free_zones" in tools_called
         assert "common_founder_mistakes" in tools_called
+        assert steps[0]["args_template"]["visa_count"] == steps[1]["args_template"]["visa_count"]
+
+    @pytest.mark.asyncio
+    async def test_plan_uses_supported_industries_without_modifying_templates(self) -> None:
+        result = await tools.plan_query("founder_setup", {"industry": "ai"})
+        steps = result["data"]["steps"]
+        assert steps[4]["args_template"]["industry"] == "tech"
+        fresh = await tools.plan_query("founder_setup")
+        assert fresh["data"]["steps"][4]["args_template"]["industry"] == "<industry>"
+
+    @pytest.mark.asyncio
+    async def test_market_plan_distinguishes_dubai_and_federal_data(self) -> None:
+        result = await tools.plan_query("market_research")
+        steps = result["data"]["steps"]
+        assert [s["tool"] for s in steps[:2]] == ["data_dubai_search", "fcsc_search_dataset"]
+        assert "metadata" in steps[0]["purpose"]
 
     @pytest.mark.asyncio
     async def test_compliance_checkup_plan(self) -> None:
@@ -208,6 +224,7 @@ class TestAnalyzeSetupDecision:
         for name, args in steps:
             assert name in schemas, name
             assert set(args) <= set(schemas[name].get("properties", {})), name
+            assert set(schemas[name].get("required", [])) <= set(args), name
 
 
 class TestReportScopeLabel:

@@ -271,6 +271,7 @@ class TestFcscUpstreamFailures:
 
         assert result["success"] is False
         assert result["error"]["status"] == "upstream_blocked"
+        assert result["error"]["verify_at"] == "https://bayanat.ae/en/Datasets"
 
     @pytest.mark.asyncio
     @respx.mock

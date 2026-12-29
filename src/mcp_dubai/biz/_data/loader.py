@@ -11,7 +11,7 @@ from __future__ import annotations
 import json
 from functools import lru_cache
 from importlib.resources import files
-from typing import Any, cast
+from typing import Any, Never
 
 from mcp_dubai._shared.schemas import KnowledgeMetadata
 
@@ -43,14 +43,32 @@ def load_data_file(filename: str) -> dict[str, Any]:
         Parsed JSON as a dict. Returns a deep copy so callers cannot
         mutate the cached payload.
     """
-    raw = _load_raw(filename)
+    return parse_pack(_load_raw(filename), filename)
+
+
+def _unique_fields(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    obj: dict[str, Any] = {}
+    for name, value in pairs:
+        if name in obj:
+            raise ValueError(f"duplicate field {name!r}")
+        obj[name] = value
+    return obj
+
+
+def _invalid_constant(token: str) -> Never:
+    raise ValueError(f"non-finite value {token}")
+
+
+def parse_pack(raw: str, filename: str) -> dict[str, Any]:
+    """Apply the same JSON checks in the audit and the installed server."""
     try:
-        data = json.loads(raw)
-    except json.JSONDecodeError as exc:
+        data = json.loads(raw, object_pairs_hook=_unique_fields, parse_constant=_invalid_constant)
+    except ValueError as exc:
         raise DataLoadError(f"Invalid JSON in {filename}: {exc}") from exc
     if not isinstance(data, dict):
         raise DataLoadError(f"{filename} must be a JSON object at the top level")
-    return cast(dict[str, Any], _deep_copy(data))
+    # Only the source string is cached. Each parse already produces a fresh object.
+    return data
 
 
 def extract_knowledge(data: dict[str, Any]) -> KnowledgeMetadata:
@@ -81,12 +99,3 @@ def extract_knowledge(data: dict[str, Any]) -> KnowledgeMetadata:
 def clear_cache() -> None:
     """Drop the cached file reads. Used by tests after monkeypatching files."""
     _load_raw.cache_clear()
-
-
-def _deep_copy(value: Any) -> Any:
-    """Cheap deep copy for JSON-shaped data."""
-    if isinstance(value, dict):
-        return {k: _deep_copy(v) for k, v in value.items()}
-    if isinstance(value, list):
-        return [_deep_copy(v) for v in value]
-    return value

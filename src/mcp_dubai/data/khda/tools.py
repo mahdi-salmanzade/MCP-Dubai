@@ -13,10 +13,21 @@ from mcp_dubai.data.khda.snapshot import (
 _SOURCE = "KHDA curated snapshot"
 
 
+def _area_key(area: str) -> str:
+    """Match common transliterations while returning KHDA's spelling."""
+    return (
+        area.casefold()
+        .replace("sufouh", "safouh")
+        .replace("jebel ali", "jabal ali")
+        .replace("nadd al", "nad al")
+        .replace("sheba", "shiba")
+    )
+
+
 def _fail(error: str) -> dict[str, object]:
     return (
         ToolResponse[dict[str, object]]
-        .fail(error=error, source=_SOURCE, retrieved_at=TARGETED_CORRECTION_DATE)
+        .fail(error=error, source=_SOURCE, retrieved_at=SNAPSHOT_DATE)
         .model_dump()
     )
 
@@ -29,7 +40,7 @@ def _ok(data: dict[str, object]) -> dict[str, object]:
     }
     return (
         ToolResponse[dict[str, object]]
-        .ok(payload, source=_SOURCE, retrieved_at=TARGETED_CORRECTION_DATE)
+        .ok(payload, source=_SOURCE, retrieved_at=SNAPSHOT_DATE)
         .model_dump()
     )
 
@@ -60,8 +71,8 @@ async def khda_search_school(
         needle = name.lower()
         results = [s for s in results if needle in s["name"].lower()]
     if area:
-        needle = area.lower()
-        results = [s for s in results if needle in s["area"].lower()]
+        needle = _area_key(area)
+        results = [s for s in results if needle in _area_key(s["area"])]
     if curriculum:
         needle = curriculum.lower()
         results = [s for s in results if needle in s["curriculum"].lower()]
@@ -77,12 +88,11 @@ async def khda_search_school(
             "count": len(results),
             "schools": results,
             "note": (
-                "Curated subset of well-known Dubai schools for fast lookup. "
-                "The full ratings and fees snapshot is dated 2026-04-14; a targeted "
-                "ratings/curriculum/location correction was applied 2026-09-05. "
-                "Per-record verified_fields identify the reviewed attributes; fees remain indicative. "
-                "Contributions to expand coverage from the live KHDA XLSX at "
-                "https://web.khda.gov.ae/en/Resources/KHDA-data-statistics are welcome."
+                f"Curated Dubai school sample checked {SNAPSHOT_DATE}. "
+                "Fees span KHDA annual tuition rows across grades and curricula. "
+                "A fee ceiling tests the cheapest grade only. Check the school link "
+                "and KHDA fact sheet for your grade, year and additional charges. "
+                "Ratings refer to the inspection year shown."
             ),
         }
     )
@@ -95,7 +105,7 @@ async def khda_list_curricula() -> dict[str, object]:
         {
             "count": len(curricula),
             "curricula": curricula,
-            "note": "Full school attributes are from the 2026-04-14 curated snapshot.",
+            "note": f"Curricula in the KHDA sample checked {SNAPSHOT_DATE}.",
         }
     )
 
@@ -107,10 +117,6 @@ async def khda_list_areas() -> dict[str, object]:
         {
             "count": len(areas),
             "areas": areas,
-            "note": (
-                "Full school attributes are from the 2026-04-14 curated snapshot. "
-                "Selected ratings, curricula and locations were corrected 2026-09-05; "
-                "see per-record verified_fields. Fees were not refreshed."
-            ),
+            "note": f"Areas in the KHDA sample checked {SNAPSHOT_DATE}.",
         }
     )

@@ -1,11 +1,11 @@
 {
   "domain": "ip_trademark",
-  "knowledge_date": "2026-12-12",
-  "full_review_date": "2026-10-13",
+  "knowledge_date": "2026-12-29",
+  "full_review_date": "2026-12-29",
   "volatility": "medium",
   "verify_at": "https://www.moet.gov.ae",
   "source_brief_section": "6.10d",
-  "disclaimer": "IP fees and processes change. Cabinet Resolution 102 of 2025 introduced new fees effective mid-November 2025 (14 or 15 November; see effective_date_note). Verify with MOET before filing.",
+  "disclaimer": "Filing costs vary by class and service. Check current MOET fees, discounts and eligibility before filing.",
   "currency": "AED",
   "authority": {
     "name": "Ministry of Economy and Tourism",
@@ -13,18 +13,27 @@
     "rebranded_from": "Ministry of Economy",
     "rebranded_in": "2025",
     "old_url": "https://www.moec.gov.ae",
-    "old_url_status": "www.moec.gov.ae redirects to www.moet.gov.ae; the bare https://moec.gov.ae and https://moet.gov.ae hosts failed to connect on 2026-10-13, so use the www hosts.",
+    "old_url_status": "Use the ministry’s current www.moet.gov.ae address for services and fees.",
     "url": "https://www.moet.gov.ae",
-    "warning": "MOCCAE is Climate Change, NOT IP. The IP authority is MOET. Frequently confused."
+    "warning": "MOET handles intellectual property in the UAE.",
+    "source_urls": [
+      "https://www.wam.ae/en/article/bka6ctp-mohammed-bin-rashid-announces-changes-uae",
+      "https://www.moet.gov.ae/en/w/register-trademark%C2%A0"
+    ]
   },
   "trademark": {
     "search": {
-      "free_basic_search": true,
-      "free_search_url": "https://www.moet.gov.ae",
+      "free_basic_search": null,
+      "free_search_url": null,
       "paid_formal_inquiry_aed": 350,
-      "paid_inquiry_login": "UAE Pass required",
+      "paid_inquiry_login": "Sign in to the ministry portal.",
       "paid_inquiry_url": "https://www.moet.gov.ae/en/w/trademark-inquiry",
-      "note": "MOET's Trademark Inquiry service page (rechecked 2026-10-13) lists only the AED 350 paid inquiry via the MOET website or app; it does not mention a free basic search or UAE Pass by name, so those two values were kept from the earlier review but not re-verified."
+      "note": "The MOET service card lists a paid formal search and immediate results. It does not establish a free ministry search or a specific login method. WIPO's Global Brand Database can help with preliminary research.",
+      "preliminary_search_url": "https://branddb.wipo.int/branddb/en/",
+      "source_urls": [
+        "https://www.moet.gov.ae/en/w/trademark-inquiry",
+        "https://www.wipo.int/en/web/global-brand-database/index"
+      ]
     },
     "registration": {
       "fee_range_aed_min": 6500,
@@ -41,15 +50,15 @@
       "certificate_issuance_within_days_after_opposition_period": 30,
       "timeline_note": "MOET targets 20 working days to study and decide the application. The mark is then published for a 30-day objection period; after that period, the final fee is due and the certificate is issued within 30 days. Objections, amendments, or late payment extend the process.",
       "process_steps": [
-        "Trademark search (basic free, paid formal at AED 350)",
-        "File the application on the MOET portal and pay the AED 750 regular examination fee",
-        "MOET studies the application and targets a decision within 20 working days",
-        "If accepted, pay AED 750 for publication in the official trademark bulletin",
+        "An optional MOET registry inquiry costs AED 350 before any discount.",
+        "File the application on the MOET portal and pay for regular or expedited examination",
+        "Wait for the examination decision",
+        "If accepted, pay for publication in the official trademark bulletin",
         "Wait through the 30-day objection period from the bulletin's issue date",
-        "Pay the AED 5,000 final registration fee; MOET issues the certificate within 30 days after the objection period"
+        "Pay the final registration fee. MOET issues the certificate within 30 days after the objection period"
       ],
       "source_urls": [
-        "https://www.moet.gov.ae/en/w/register-trademark%C2%A0?redirect=%2Fen%2Fuae-lifestyle",
+        "https://www.moet.gov.ae/en/w/register-trademark%C2%A0",
         "https://uaelegislation.gov.ae/en/legislations/1562"
       ],
       "late_payment_fines_aed": {
@@ -58,10 +67,13 @@
         "registration_fee_per_month": 1000,
         "registration_fee_cap_per_year": 10000
       },
-      "source_note": "MOET register-trademark page rechecked 2026-10-13 (fees AED 750 / 750 / 5,000, 20 working days, 30-day objection period, certificate within 30 days all confirmed). uaelegislation.gov.ae returned HTTP 403 to automated checks and was not re-read."
+      "source_note": "The MOET Register Trademark service card gives 20 working days as the average for regular examination and one business day for expedited examination. The objection period applies to both.",
+      "requirements": "Provide the mark and a copy of the trade licence for a company or institution. A registered agent needs a certified, notarised power of attorney. Overseas owners must use an agent and provide a notarised, legally translated power of attorney. Special marks may require more documents.",
+      "deadlines": "Pay the publication fee within 30 days of receiving acceptance and the final fee within 30 days after the objection period ends. Part of a month counts as a whole month for late fees. A refusal may be appealed within 30 days of notification.",
+      "expedited_examination_service_target_working_days": 1
     },
     "cabinet_resolution_102_2025": {
-      "effective_from": "2025-11-14",
+      "effective_from": null,
       "summary": "New fee schedule for trademark services.",
       "key_fees_aed": {
         "regular_examination": 750,
@@ -76,10 +88,10 @@
       "sme_discount_notes": "50% reduction in all trademark service fees for members of the UAE National Programme for Small and Medium Enterprises; ordinary SME status alone is not enough.",
       "appeal_note": "'appeal' is the AED 5,000 grievance against a refusal or cancellation; a grievance by a party whose objection was dismissed is AED 7,500.",
       "people_of_determination": "Full fee exemption.",
-      "effective_date_note": "The 14 November 2025 date was kept from the earlier review; MOET's 21 October 2025 announcement does not state it and several law-firm reports cite 15 November 2025 (60 days after Gazette publication). The Gazette text was not reachable to settle it.",
-      "fee_doubling_report": "An undated report that MOET trademark fees would double was searched again on 2026-10-13; no MOET, WAM or legislation source supports it, and the fees on MOET's service page are unchanged. Not adopted.",
+      "effective_date_note": "Issued 9 September 2025. Article 4 provides for commencement 60 days after Official Gazette publication. The exact publication date remains unconfirmed. The current MOET service card lists these fees.",
       "source_urls": [
-        "https://www.moet.gov.ae/en/-/ministry-of-economy-and-tourism-introduces-trademark-service-fees-as-part-of-efforts-to-enhance-uae-s-appeal-for-national-and-international-brands-and-support-sme-owners"
+        "https://www.moet.gov.ae/en/-/ministry-of-economy-and-tourism-introduces-trademark-service-fees-as-part-of-efforts-to-enhance-uae-s-appeal-for-national-and-international-brands-and-support-sme-owners",
+        "https://uaelegislation.gov.ae/ar/constitution/modifications/2584/download"
       ]
     },
     "wipo_madrid": {
@@ -96,8 +108,46 @@
   },
   "patent": {
     "uae_patent": {
-      "url": "https://www.moet.gov.ae",
-      "notes": "Less common than trademark in the founder context."
+      "url": "https://www.moet.gov.ae/en/w/renew-registration-of-industrial-property-age-1",
+      "notes": "Use MOET for national filing. For PCT applications, the UAE national phase deadline is 30 months from the priority date under Articles 22(1) and 39(1)(a). Confirm translation, representation and filing requirements with MOET.",
+      "pct_national_phase_months_from_priority": 30,
+      "source_urls": [
+        "https://www.moet.gov.ae/en/w/renew-registration-of-industrial-property-age-1",
+        "https://pctlegal.wipo.int/eGuide/view-doc.xhtml?doc-code=AE&doc-lang=EN"
+      ],
+      "national_filing": "The application needs a complete description, claims and any drawings, in Arabic or English at filing. Confirm translation requirements. Overseas applicants need a power of attorney. Companies must also supply a deed of assignment, trade licence and memorandum of association.",
+      "maximum_claims": 50,
+      "national_fees_aed": {
+        "application": {
+          "individual_sme_or_academic_institution": 1000,
+          "other_legal_person": 2000
+        },
+        "first_search_and_examination": [
+          {
+            "claims_min": 1,
+            "claims_max": 10,
+            "standard": 7000,
+            "sme_or_academic_institution": 3500
+          },
+          {
+            "claims_min": 11,
+            "claims_max": 30,
+            "standard": 8000,
+            "sme_or_academic_institution": 4000
+          },
+          {
+            "claims_min": 31,
+            "claims_max": 50,
+            "standard": 9000,
+            "sme_or_academic_institution": 4500
+          }
+        ],
+        "registration": {
+          "individual_sme_or_academic_institution": 400,
+          "other_legal_person": 800
+        },
+        "note": "Selected national fees only. Check exemptions, annual fees, translations and any extra proceedings separately."
+      }
     },
     "gcc_patent": {
       "name": "GCC Patent Office",
@@ -110,10 +160,11 @@
       "source_urls": [
         "https://gccpo.org/aboutusen/ShowNews?id=66",
         "https://gccpo.org/AboutUsEn/ShowNews?id=69",
-        "https://www.gccpo.org/Doc/PatentGazette/Gazette/Gazette-E/103.pdf"
+        "https://www.gccpo.org/Doc/PatentGazette/Gazette/Gazette-E/103.pdf",
+        "https://aippiuae.org/wp-content/uploads/2025/11/c69116_4797ee6d1d694077a5163b7d3311dfaf-1.pdf",
+        "https://www.nortonrosefulbright.com/en/insights/publications/2021/01/the-patent-office-of-the-cooperation-council-for-the-arab-states-of-the-gulf"
       ],
-      "stop_basis_note": "GCCPO's notice ties the stop to amendments approved by the GCC Supreme Council at its 41st session in Al-Ula on 5 January 2021; the 6 January 2021 stop date is kept from the earlier review.",
-      "dead_source_replaced": "https://inspire.wipo.int/index.php/system/files/juri/GCC.pdf now redirects to the WIPO INSPIRE landing page and was replaced with GCCPO notices on 2026-10-13."
+      "stop_basis_note": "GCCPO ties the change to amendments approved on 5 January 2021. AIPPI UAE and Norton Rose Fulbright both report that unitary applications stopped on 6 January 2021."
     }
   },
   "copyright": {
@@ -128,22 +179,39 @@
     "registration_url": "https://www.moet.gov.ae/en/w/register-compilations-%C2%A0",
     "source_urls": [
       "https://www.moet.gov.ae/en/w/register-compilations-%C2%A0",
-      "https://www.wipo.int/wipolex/en/treaties/ShowResults?code=AE"
-    ]
+      "https://www.wipo.int/wipolex/en/treaties/ShowResults?code=AE",
+      "https://uaelegislation.gov.ae/en/legislations/1534/download"
+    ],
+    "law": "Federal Decree-Law 38 of 2021, Article 4",
+    "incomplete_application": "MOET cancels an application if the requested information or documents remain missing 60 days after notification."
   },
   "api_status": {
-    "trademark_search_api": false,
-    "patent_search_api": false,
-    "copyright_register_api": false,
+    "as_of": "2026-12-29",
+    "trademark_search_api": null,
+    "patent_search_api": null,
+    "copyright_register_api": null,
+    "notes": "No public API documentation for these three MOET services was located in the service cards or open data policy. Confirm access with MOET before planning an integration.",
+    "source_urls": [
+      "https://www.moet.gov.ae/en/w/trademark-inquiry",
+      "https://www.moet.gov.ae/en/w/renew-registration-of-industrial-property-age-1",
+      "https://www.moet.gov.ae/en/w/register-compilations-%C2%A0",
+      "https://www.moet.gov.ae/en/open-data-policy"
+    ],
     "wipo_global_brand_database": {
       "url": "https://branddb.wipo.int/branddb/en/",
-      "type": "html_only",
-      "notes": "WIPO Global Brand Database is HTML, no public REST API. The old www3.wipo.int/branddb URL now redirects to branddb.wipo.int."
+      "type": "web_search",
+      "automated_queries_permitted": false,
+      "notes": "WIPO prohibits automated searches, web scraping and bulk downloads. Check the national register as well.",
+      "source_urls": [
+        "https://www.wipo.int/en/web/global-brand-database/terms_and_conditions",
+        "https://www.wipo.int/en/web/global-brand-database/faqs_branddb",
+        "https://www.wipo.int/en/web/global-brand-database/index"
+      ]
     }
   },
   "recommended_approach": "Check the current MOET service page for required documents and fees. Confirm any exemption with MOET before filing.",
-  "previous_knowledge_date": "2026-10-13",
-  "last_refresh_scope": "Targeted refresh of 2026-12-12 covering industrial property fee exemptions under Cabinet Resolution 136 of 2026, MOET industrial design filing requirements and the Locarno treaty dates. Earlier trademark fees, GCC patent routes and copyright guidance retain their prior review dates.",
+  "previous_knowledge_date": "2026-12-12",
+  "last_refresh_scope": "Reviewed all sections including MOET service fees and exemptions, WIPO treaties and terms, patent filing routes, GCCPO notices and public API documentation. The Gazette publication date of Resolution 102 and MOET public API availability remain unconfirmed. Two secondary sources corroborate the historical GCC filing cut-off.",
   "industrial_design": {
     "locarno_agreement": {
       "accession_date": "2026-07-06",
@@ -153,19 +221,30 @@
       "source_urls": [
         "https://www.wipo.int/wipolex/en/treaties/ShowResults?code=AE"
       ],
-      "related_treaties_note": "WIPO Lex (rechecked 2026-10-13) also lists the UAE in the Nice Agreement (in force 18 April 2022), Paris Convention (19 September 1996) and PCT (10 March 1999); the UAE is not listed in the Hague Agreement."
+      "related_treaties_note": "WIPO Lex lists the Nice Agreement (18 April 2022), Paris Convention (19 September 1996) and PCT (10 March 1999) in force for the UAE. The Hague Agreement was not listed for the UAE on 29 December 2026."
     },
     "registration": {
-      "as_of": "2026-12-12",
+      "as_of": "2026-12-29",
       "summary": "MOET requires a new design. Check how any public disclosure before filing affects eligibility.",
       "documents": "Provide drawings in Arabic and English, a representative drawing and a description. Companies also need an assignment deed, a valid trade licence and a memorandum of association. Individuals resident abroad and companies registered outside the UAE need a power of attorney.",
       "source_urls": [
         "https://www.moet.gov.ae/en/w/renew-registration-of-industrial-property-age-2"
-      ]
+      ],
+      "fees_aed": {
+        "individual_sme_or_academic_institution": {
+          "application": 1000,
+          "publication": 400
+        },
+        "company_standard": {
+          "application": 2000,
+          "publication": 800
+        },
+        "note": "Check annual fees separately. Eligible applicants may qualify for a fee exemption."
+      }
     }
   },
   "industrial_property_fee_exemptions": {
-    "as_of": "2026-12-12",
+    "as_of": "2026-12-29",
     "basis": "Cabinet Resolution No. 136 of 2026",
     "effective_from": "2026-09-14",
     "eligible_groups": [

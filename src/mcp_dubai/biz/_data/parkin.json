@@ -1,11 +1,11 @@
 {
   "domain": "parkin",
-  "knowledge_date": "2026-09-28",
-  "full_review_date": "2026-07-02",
+  "knowledge_date": "2026-12-29",
+  "full_review_date": "2026-12-29",
   "volatility": "medium",
-  "verify_at": "https://parkin.ae",
+  "verify_at": "https://www.parkin.ae/parking-information",
   "source_brief_section": "6.10c",
-  "disclaimer": "Parkin tariffs and Nol fares change. Verify with parkin.ae and rta.ae before quoting figures. CRITICAL: 'Mawaqif' is Abu Dhabi, not Dubai. Dubai paid parking is operated by Parkin Company PJSC.",
+  "disclaimer": "Parkin operates public parking in Dubai. Mawaqif is in Abu Dhabi. Hours, free periods, tariffs and payment methods vary by site and operator. Use the posted zone code and verify special events and holiday changes. Verify nol fares at rta.ae.",
   "currency": "AED",
   "operator": {
     "name": "Parkin Company PJSC",
@@ -13,13 +13,18 @@
     "spun_out_of": "RTA",
     "spun_out_in": "December 2023",
     "concession_years": 49,
-    "url": "https://parkin.ae"
+    "url": "https://parkin.ae",
+    "established": "2023-12-29",
+    "operations_started": "2024-01-01",
+    "source_urls": [
+      "https://feeds.dfm.ae/documents/efsah/2026/Nov/09/70bb22b3-2397-4a4e-a556-8dceffcfb6b5/Q3%202026%20FS%20ENG.Pdf.pdf#page=9"
+    ]
   },
   "naming_correction": {
     "wrong": "Mawaqif",
     "wrong_belongs_to": "Abu Dhabi",
     "right": "Parkin (or Dubai Parking)",
-    "explanation": "Mawaqif is the Abu Dhabi parking system. Dubai paid parking is run by Parkin Company PJSC. Use 'Parkin' or 'Dubai parking' in tools, never 'Mawaqif'."
+    "explanation": "Mawaqif refers to Abu Dhabi. Parkin operates Dubai public parking. Some communities and private sites have other operators."
   },
   "tariffs": {
     "live_since": "2025-04-04",
@@ -39,24 +44,29 @@
       }
     ],
     "free_periods": [
-      "Sundays (all day)",
-      "Public holidays (all day)",
-      "Daily 22:00 to 08:00"
+      "Sundays in ordinary A-D zones",
+      "Public holidays in ordinary A-D zones, subject to announcements",
+      "22:00 to 08:00 in ordinary A-D zones"
     ],
-    "vat_note": "From 2026-06-01 a 5% VAT applies on top of these base tariffs, so displayed prices are VAT-inclusive (e.g. the AED 6 premium peak hour displays as AED 6.30, the AED 4 standard hour as AED 4.20)."
+    "vat_note": "From 2026-06-01 a 5% VAT applies on top of these base tariffs, so displayed prices are VAT-inclusive (e.g. the AED 6 premium peak hour displays as AED 6.30, the AED 4 standard hour as AED 4.20).",
+    "scope": "Standard A, B, C and D public parking and premium AP, BP, CP and DP equivalents. Rates above are base prices before VAT. Other zones and facilities can charge outside these hours.",
+    "source_urls": [
+      "https://cms.parkin.ae/en/general-parking-information",
+      "https://www.parkin.ae/en/variable-parking-tariff"
+    ]
   },
   "vat": {
     "rate_pct": 5,
     "applies_from": "2026-06-01",
     "summary": "5% VAT applies to all Parkin public parking tariffs and services from 1 June 2026, remitted to the Federal Tax Authority. Base tariffs are unchanged; VAT is added on top, so displayed prices are now VAT-inclusive.",
     "source_urls": [
-      "https://gulfnews.com/uae/transport/dubai-paid-parking-update-parkin-to-apply-5-vat-from-june-1-1.500549597",
-      "https://www.emirates247.com/uae/dubais-parkin-announces-5-vat-on-all-services-from-june-1/1888"
+      "https://feeds.dfm.ae/documents/2026/May/22/ab4b8ab4-ac8b-49fd-8e5a-690e3b5f01ff/DFM%20VAT%20Disclosure%20Dual%20Language%2022%20May%202026.Pdf.pdf",
+      "https://cms.parkin.ae/en/general-parking-information"
     ]
   },
   "payments": {
     "cashless_meters_from": "2026-06-01",
-    "note": "Cash and coin payments at parking meters are phased out from 1 June 2026 under Dubai's Cashless Strategy. Nol cards are still accepted at meters; otherwise pay via the Parkin app, mParking SMS (with SMS surcharge), or card and other digital channels.",
+    "note": "Parkin announced a cash phase-out from 1 June 2026, but its meter help page still describes coins. Use nol at supported machines or pay digitally. SMS charges may apply.",
     "accepted_methods": [
       "Nol card at parking meters",
       "Parkin app",
@@ -64,69 +74,186 @@
       "Card and other digital channels"
     ],
     "source_urls": [
-      "https://www.khaleejtimes.com/uae/transport/dubai-phase-out-cash-payments-parking-metres-june-1-2026"
+      "https://www.khaleejtimes.com/uae/transport/dubai-phase-out-cash-payments-parking-metres-june-1-2026",
+      "https://www.parkin.ae/offline-machine",
+      "https://www.parkin.ae/payfees-sms"
     ]
   },
   "zones": {
     "confirmed": [
       "A",
+      "AP",
       "B",
+      "BP",
       "C",
+      "CP",
       "D",
+      "DP",
       "E",
       "F",
       "G",
-      "H"
-    ],
-    "unverified": [
+      "GP",
+      "H",
       "I",
       "J",
-      "K"
+      "K",
+      "L",
+      "M",
+      "MP",
+      "N",
+      "Q",
+      "S",
+      "T",
+      "V",
+      "W",
+      "WP",
+      "X"
     ],
-    "unverified_note": "The official subscription page confirms Dubai Hills 631G and Dubai Silicon Oasis H. Other retained letters still need current first-party confirmation.",
+    "unverified": [],
+    "unverified_note": "Codes are examples from Parkin's current zone table. Match the entire posted code, including the area number and any premium suffix. One letter may cover more than one location.",
     "new_paid_areas_2026": [
       {
         "area": "International City",
         "paid_from": "2026-02-01",
         "operator": "Parkin",
-        "note": "Parkin tariffs apply."
+        "note": "Zone Q has a separate schedule running until midnight."
       },
       {
         "area": "Discovery Gardens",
         "paid_from": "2026-01-15",
         "operator": "Parkonic (private provider, not Parkin)",
-        "note": "Regulated paid parking operated by Parkonic. Typical new-community pattern: AED 2 per 30 min/hour up to AED 36 per 24h in premium zones, enforced 08:00-22:00 Monday-Saturday, free Sundays and public holidays, subscriptions from about AED 300/month."
+        "note": "Register eligible resident vehicles through PARKONIC+. Visitor charges apply per hour or part of an hour. Check local signs and the operator's terms."
       }
     ],
     "new_paid_areas_2026_source_urls": [
       "https://www.khaleejtimes.com/uae/paid-parking-dubai-international-city",
-      "https://www.timeoutdubai.com/news/discovery-gardens-paid-parking-2026"
+      "https://www.parkonic.com/index.php/on-street-parking-discovery-gardens",
+      "https://www.parkonic.com/index.php/blog/paid-on-street-parking-in-discovery-gardens",
+      "https://cms.parkin.ae/en/general-parking-information"
     ],
     "source_urls": [
-      "https://parkin.ae/subscription"
-    ]
+      "https://cms.parkin.ae/en/general-parking-information",
+      "https://www.mediaoffice.ae/en/news/2025/july/31-07/iacad-and-parkin-sign-first"
+    ],
+    "first_hour_note": "VAT-inclusive AED for the first hour only. Longer stays have separate tables and maximum durations. Regular hours are 08:00-22:00 Monday to Saturday unless specified below.",
+    "first_hour_aed_incl_vat": [
+      {
+        "codes": [
+          "A",
+          "F",
+          "G",
+          "H",
+          "M",
+          "N",
+          "T",
+          "W"
+        ],
+        "off_peak": 4.2,
+        "peak": 4.2
+      },
+      {
+        "codes": [
+          "AP",
+          "GP",
+          "J",
+          "K",
+          "L",
+          "MP",
+          "WP",
+          "X"
+        ],
+        "off_peak": 4.2,
+        "peak": 6.3
+      },
+      {
+        "codes": [
+          "B"
+        ],
+        "off_peak": 3.15,
+        "peak": 4.2
+      },
+      {
+        "codes": [
+          "BP"
+        ],
+        "off_peak": 3.15,
+        "peak": 6.3
+      },
+      {
+        "codes": [
+          "C",
+          "D"
+        ],
+        "off_peak": 2.1,
+        "peak": 4.2
+      },
+      {
+        "codes": [
+          "CP",
+          "DP"
+        ],
+        "off_peak": 2.1,
+        "peak": 6.3
+      },
+      {
+        "codes": [
+          "E",
+          "I"
+        ],
+        "off_peak": 10.5,
+        "peak": 10.5
+      },
+      {
+        "codes": [
+          "Q"
+        ],
+        "off_peak": 3.15,
+        "peak": 3.15
+      },
+      {
+        "codes": [
+          "S",
+          "V"
+        ],
+        "off_peak": 2.1,
+        "peak": 2.1
+      }
+    ],
+    "special_schedules": {
+      "GP": "Business Bay 08:00-23:59 every day. Burj Khalifa and Dubai Healthcare City follow regular hours.",
+      "Q": "International City 08:00-midnight Monday to Saturday.",
+      "M MP": "Mosque parking runs 24 hours daily. Participating mosques offer worshippers one hour free during prayer times. Check posted times.",
+      "N V W": "Parkin lists 24-hour daily schedules for Al Quoz Industrial Second (N), the fruit and vegetable market (V) and W sites such as 614W.",
+      "X": "At designated Trade Centre and Za'abeel event times, AED 26.25 per hour including VAT for four hours.",
+      "multi_storey": "Open and charged every day around the clock. Standard AED 5.25 per hour or AED 42 per 24 hours including VAT. Check site-specific charges."
+    }
   },
   "mall_parking": {
-    "summary": "Parkin expanded into mall parking in 2026 with barrierless (ANPR) operations and AI-driven enforcement deals.",
-    "majid_al_futtaim": "Barrierless parking live at Mall of the Emirates since 2026-02-03 under a 5-year Majid Al Futtaim deal that also covers City Centre Deira and City Centre Mirdif (~21,000 spaces; mall tariffs unchanged).",
-    "emaar": "AI-driven enforcement agreement (May 2026) covering Dubai Mall, Dubai Hills Mall, and Marina Mall using licence-plate recognition.",
-    "al_futtaim": "5-year enforcement deal (May 2026) with Al Futtaim Group covering Dubai Festival City Mall, Festival Plaza, and Arabian Centre.",
-    "secure_parking_jv": "Partnership with Secure Parking announced 2026-04-15 to roll out 60,000 barrier-free smart parking spaces across the UAE.",
+    "summary": "Mall tariffs are site-specific. A Parkin enforcement agreement may cover only certain spaces.",
+    "majid_al_futtaim": "Barrierless parking at Mall of the Emirates began on 3 February 2026. Parkin lists four hours free Monday to Friday there and three hours free Monday to Saturday at City Centre Deira. Overnight fees apply separately.",
+    "emaar": "The May 2026 agreement covers enforcement including People of Determination bays at Dubai Mall, Dubai Hills Mall and Marina Mall.",
+    "al_futtaim": "The five-year Al Futtaim Group agreement starts with enforcement of People of Determination bays at Dubai Festival City Mall, Festival Plaza and Arabian Center.",
+    "secure_parking_jv": "In April 2026 Parkin and Secure Parking identified over 60,000 possible spaces for future collaboration across the UAE. They confirmed an operational site at City Walk.",
     "source_urls": [
       "https://www.khaleejtimes.com/uae/transport/dubai-barrierless-parking-at-mall-of-the-emirates-begins-today-all-you-need-to-know",
-      "https://www.arabianbusiness.com/business/transport/parkin-and-secure-parking-partner-to-launch-60000-barrier-free-smart-parking-spaces-across-the-uae",
-      "https://www.zawya.com/en/press-release/companies-news/parkin-to-deploy-ai-driven-enforcement-at-dubai-mall-dubai-hills-mall-and-marina-mall-under-new-emaar-agreement-hkskz8ou"
+      "https://cms.parkin.ae/en/general-parking-information",
+      "https://www.mediaoffice.ae/en/news/2026/may/05-05/parkin",
+      "https://www.mediaoffice.ae/en/news/2026/may/04-05/parkin-to-deploy-ai-driven-enforcement-at-dubai-mall-dubai-hills-mall-and-marina-mall",
+      "https://mediaoffice.ae/en/news/2026/april/15-04/parkin-app-and-wallet-to-power-customer-payments-at-secure-parking-sites"
     ]
   },
   "mparking": {
     "sms_shortcode": "7275",
     "sms_meaning": "PARK",
     "format": "<plate> <zone> <hours>",
-    "example": "Send 'A12345 A1 2' to 7275 for 2 hours in zone A1 with plate A12345.",
-    "note": "The 'P2335' code that appears in older guides is NOT a system-wide code."
+    "example": "For a Dubai private plate A12345 at a sign marked 123A, send 'A12345 123A 2' to 7275 for two hours.",
+    "note": "Use the code printed on the parking sign. Other plates and registered users can have different formats. Check the confirmation SMS.",
+    "source_urls": [
+      "https://www.parkin.ae/payfees-sms"
+    ]
   },
   "datasets_status": {
-    "rta_parking_rates_open": "OBSOLETE per the publisher. Predates the April 2025 variable tariff and cannot be trusted as a current rate source.",
+    "rta_parking_rates_open": "Legacy dataset predating variable tariffs. Use Parkin's current tables for prices.",
     "useful_legacy": [
       {
         "slug": "rta_number_of_parking_spaces_per_zone-open",
@@ -134,20 +261,20 @@
       },
       {
         "slug": "rta_parking_inspector_path-open",
-        "purpose": "KML, updated March 2025"
+        "purpose": "Historical inspector paths"
       }
     ],
-    "real_time_availability": "No public real-time availability API. Parkin holds it internally."
+    "real_time_availability": "This guide does not provide live space availability. The legacy Dubai Pulse references below have no verified live feed here."
   },
   "rta_fares": {
-    "as_of": "2026-09-28",
+    "as_of": "2026-12-29",
     "silver_nol": {
       "1_zone_aed": 3,
       "2_zone_aed": 5,
       "3_plus_zone_aed": 7.5
     },
     "transfer_window_minutes": 30,
-    "transfer_note": "30-minute multi-modal transfer rule applies (metro to bus, bus to tram, etc.).",
+    "transfer_note": "Check in to the next mode within 30 minutes. RTA lists a maximum of three transfers and 180 minutes per journey.",
     "unlimited_passes_regular_aed": {
       "7_day": 110,
       "30_day": 350,
@@ -156,13 +283,17 @@
     },
     "gold_class_multiplier": 2.0,
     "fare_calculator_api": false,
-    "gtfs_fares_status": "rta_gtfs-open feed may include fare_attributes.txt and fare_rules.txt. UNVERIFIED. Download the 7z to confirm.",
+    "gtfs_fares_status": "No GTFS fare file verified. Use RTA's published fare table.",
     "pass_scope": "All-zone regular-class passes. Registered cards are required for 30-, 90-, and 365-day passes; anonymous silver/gold cards support 7-day passes only.",
     "daily_cap_note": "The current RTA fare table does not establish an automatic daily cap. Do not confuse e-purse fares with separately purchased travel-pass products.",
     "source_urls": [
-      "https://www.rta.ae/wps/portal/rta/ae/public-transport/Nol-Fares"
+      "https://www.rta.ae/wps/portal/rta/ae/public-transport/Nol-Fares",
+      "https://www.rta.ae/wps/portal/rta/ae/public-transport/nol/choose-nol?lang=en",
+      "https://www.rta.ae/wps/portal/rta/ae/home/people-of-determination?lang=en"
     ],
-    "gold_class_note": "Gold surcharge applies on metro and tram; there is no separate Gold bus seating product."
+    "gold_class_note": "Gold surcharge applies on metro and tram; there is no separate Gold bus seating product.",
+    "max_journey_minutes": 180,
+    "max_transfers": 3
   },
   "nol_cards": [
     {
@@ -193,19 +324,31 @@
       "type": "Blue (PoD - People of Determination)",
       "card_cost_aed": 0,
       "credit_aed": 0,
-      "best_for": "People of Determination, free"
+      "best_for": "Eligible People of Determination travel free on public transport. Confirm any application or delivery charges separately."
     }
   ],
   "nol_api_status": {
     "balance_check_api": false,
     "top_up_api": false,
     "balance_check_alternatives": [
-      "BAL SMS to 511",
-      "RTA Dubai mobile app",
-      "nol.rta.ae web portal"
+      "nol Pay app",
+      "RTA Dubai app or RTA website"
     ],
-    "dubai_pulse_nol_dataset": "None published"
+    "dubai_pulse_nol_dataset": "No public personal balance dataset verified for this guide.",
+    "source_urls": [
+      "https://rta.ae/wps/portal/rta/ae/home/smart-apps/app-details/nol%2Bpay/nol-pay"
+    ]
   },
-  "previous_knowledge_date": "2026-09-05",
-  "last_refresh_scope": "Targeted refresh of 2026-09-28: re-checked the RTA nol fare table; silver per-zone fares and all 7-, 30-, 90- and 365-day regular all-zone pass prices are unchanged, and no automatic daily cap is listed. No first-party Parkin announcement of tariff, zone or VAT changes since 2026-09-05 was found, but parkin.ae renders client-side and could not be read, so Parkin tariff/zone/cashless/mall claims still retain the prior review and require separate live confirmation. Not a full re-verification of every field in this pack; full_review_date is preserved."
+  "previous_knowledge_date": "2026-09-28",
+  "last_refresh_scope": "Full review on 2026-12-29. Cross-checked Parkin's operator filings, zone schedules, VAT, SMS and payment guidance, mall agreements, community operators, RTA card prices, passes and transfer rules. Meter cash guidance conflicts with the announced phase-out. Check signs for exceptions and use digital payment. Legacy feed names are historical references only.",
+  "service_notices": [
+    {
+      "event": "New Year 2027",
+      "expires_at": "2027-01-02T01:00:00+04:00",
+      "summary": "RTA scheduled continuous Dubai Metro Red and Green line service from 05:00 on 31 December 2026 to 01:00 on 2 January 2027, Dubai time. Tram service starts at 06:00 and ends at the same time. Free buses link the Burj Khalifa celebration sites with metro stations, taxi ranks and alternative parking. Check RTA for station access changes.",
+      "source_urls": [
+        "https://www.rta.ae/wps/portal/rta/ae/home/news-and-media/all-news/NewsDetails/dubai-completes-preparations-for-new-year-2027-celebrations-with-comprehensive-security-and-service-plans"
+      ]
+    }
+  ]
 }

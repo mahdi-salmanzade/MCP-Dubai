@@ -395,3 +395,12 @@ class TestDiscovery:
         results = discovery.recommend("when is eid public holiday in uae", top_k=3)
         assert results
         assert results[0].feature == "holidays"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("day", ["2027-06-06", "2027-08-14"])
+async def test_projected_weekend_observance_does_not_assume_substitute_monday(day: str) -> None:
+    result = await tools.is_uae_holiday(day)
+    assert result["data"]["is_holiday"] is None
+    assert result["data"]["determination"] == "provisional_candidate"
+    assert "Monday" in result["data"]["holiday"]["note"]

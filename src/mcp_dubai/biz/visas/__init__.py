@@ -11,8 +11,8 @@ FEATURE_META: dict[str, object] = {
     "name": "visas",
     "description": (
         "UAE visa lookup and recommendation: tourist, employment, "
-        "investor/partner, Golden Visa (all categories), Green Visa "
-        "(skilled vs freelancer tracks), freelance permit, Virtual "
+        "investor/partner, selected Golden Visa routes, Green Visa "
+        "(skilled, freelancer or investor tracks), freelance permit, Virtual "
         "Working, retirement, family/dependent."
     ),
     "tier": 2,

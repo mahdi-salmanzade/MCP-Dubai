@@ -25,7 +25,7 @@ class TestKhdaSearchSchool:
         assert isinstance(schools, list)
         assert len(schools) == len(SCHOOLS)
         assert result["source"] == "KHDA curated snapshot"
-        assert result["retrieved_at"] == TARGETED_CORRECTION_DATE
+        assert result["retrieved_at"] == SNAPSHOT_DATE
         assert data["full_snapshot_date"] == SNAPSHOT_DATE
         assert data["targeted_correction_date"] == TARGETED_CORRECTION_DATE
 
@@ -38,11 +38,11 @@ class TestKhdaSearchSchool:
 
     @pytest.mark.asyncio
     async def test_filter_by_area(self) -> None:
-        result = await tools.khda_search_school(area="Jumeirah")
+        result = await tools.khda_search_school(area="Al Safa")
         schools = _data(result)["schools"]
         assert isinstance(schools, list)
         for school in schools:
-            assert "jumeirah" in school["area"].lower()
+            assert "al safa" in school["area"].lower()
 
     @pytest.mark.asyncio
     async def test_filter_by_curriculum(self) -> None:
@@ -98,6 +98,19 @@ class TestKhdaSearchSchool:
         assert data["count"] == 0
         assert data["schools"] == []
 
+    @pytest.mark.asyncio
+    async def test_grade_fees_and_inspection_years(self) -> None:
+        for school in SCHOOLS:
+            assert "School-Details?CenterID=" in school["source_url"]
+            assert school["verified_as_of"] == SNAPSHOT_DATE
+            assert school["rating_year"] == "2023-2024"
+            assert 0 < school["fees_min_aed"] <= school["fees_max_aed"]
+        # KHDA's summary card has a lower figure than the cheapest listed grade.
+        low = await tools.khda_search_school(name="Jumeirah College", max_fee_aed=78945)
+        assert _data(low)["count"] == 0
+        match = await tools.khda_search_school(name="Jumeirah College", max_fee_aed=78946)
+        assert _data(match)["count"] == 1
+
     def test_snapshot_contains_only_dubai_schools(self) -> None:
         names = {school["name"] for school in SCHOOLS}
         assert "Sharjah English School" not in names
@@ -108,6 +121,22 @@ class TestKhdaSearchSchool:
             school for school in SCHOOLS if school["name"] == "Delhi Private School Dubai"
         )
         assert school["area"] == "Jabal Ali First"
+
+    @pytest.mark.parametrize("query", ["Jebel Ali", "Al Sufouh", "Nad Al Sheba"])
+    async def test_alternate_area_spellings(self, query: str) -> None:
+        assert _data(await tools.khda_search_school(area=query))["schools"]
+
+    def test_living_cost_sample_matches_the_same_school_records(self) -> None:
+        from mcp_dubai.biz._data.loader import load_data_file
+
+        guide = load_data_file("cost_of_living.json")["schooling"]
+        sample = [school for school in SCHOOLS if "British" in school["curriculum"]]
+        sources = {url.lower() for url in guide["source_urls"] if "CenterID=" in url}
+        assert {school["source_url"].lower() for school in sample} == sources
+        assert guide["british_curriculum_annual_aed"]["overall_range"] == [
+            min(s["fees_min_aed"] for s in sample),
+            max(s["fees_max_aed"] for s in sample),
+        ]
 
 
 class TestKhdaListCurricula:
@@ -132,7 +161,7 @@ class TestKhdaListAreas:
         data = _data(result)
         assert data["full_snapshot_date"] == SNAPSHOT_DATE
         assert data["targeted_correction_date"] == TARGETED_CORRECTION_DATE
-        assert "2026-09-05" in str(data["note"])
+        assert SNAPSHOT_DATE in str(data["note"])
 
 
 class TestDiscovery:

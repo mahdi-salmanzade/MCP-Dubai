@@ -30,11 +30,10 @@ async def emiratisation_requirements(employee_count: int | None = None) -> dict[
     """
     Return MOHRE Emiratisation targets and non-compliance charges.
 
-    Firms with 50+ employees: 1% semi-annual increase of Emiratis in
-    skilled roles (2% per year, toward 10% by end-2026); unachieved
-    positions charged AED 10,000 per month from 2026-07-01. Firms with
-    20-49 employees in 14 selected sectors: annual quota (1 Emirati by
-    2024, 2 by 2025).
+    In 2026, firms with 50+ employees must increase Emiratisation in skilled
+    roles by 1% per half year. Shortfalls cost AED 10,000 per position per
+    month from 2026-07-01. Separate rules apply to selected firms with
+    20-49 employees. Check subsequent targets with MOHRE.
 
     Args:
         employee_count: Optional workforce size to flag the applicable band.
@@ -47,10 +46,9 @@ async def ubo_filing_guide() -> dict[str, object]:
     """
     Return UBO (Ultimate Beneficial Owner) filing requirements.
 
-    Cabinet Decision 109 of 2023, in force since 16 November 2023 (it
-    superseded Cabinet Decision 58 of 2020). 25% threshold. 15-day update
-    window. Administrative penalties come from Cabinet Decision 132 of 2023
-    and are graduated: warning, then up to AED 50,000, then up to AED 100,000.
+    Cabinet Decision 109 of 2023 covers ownership, voting rights and other
+    forms of control. Includes the 25% test, filing and update windows and
+    administrative penalties under Cabinet Decision 132 of 2023.
     """
     return await tools.ubo_filing_guide()
 

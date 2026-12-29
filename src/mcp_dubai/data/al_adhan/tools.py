@@ -139,16 +139,26 @@ async def hijri_to_gregorian(day: int, month: int, year: int) -> dict[str, objec
     if not 1 <= month <= 12:
         return _fail(f"hijri_to_gregorian: month must be 1 to 12, got {month}")
 
+    if not 1 <= year <= 9999:
+        return _fail("hijri_to_gregorian: year must be 1 to 9999")
     client = AlAdhanClient()
     hijri_str = f"{day:02d}-{month:02d}-{year:04d}"
     try:
         result = await client.hijri_to_gregorian(hijri_str)
     except (HttpClientError, httpx.HTTPError) as exc:
         mark_failure(_UPSTREAM, str(exc))
-        return upstream_error_response(exc, verify_at=_VERIFY_AT, source=_SOURCE)
+        return upstream_error_response(
+            exc, verify_at="https://aladhan.com/islamic-calendar-api", source=_SOURCE
+        )
 
     mark_success(_UPSTREAM)
-    return _ok(result.model_dump())
+    return _ok(
+        {
+            **result.model_dump(),
+            "calendar_method": "UAQ",
+            "note": "Calculated date. UAE moon-sighting announcements may differ.",
+        }
+    )
 
 
 async def gregorian_to_hijri(day: int, month: int, year: int) -> dict[str, object]:
@@ -158,13 +168,25 @@ async def gregorian_to_hijri(day: int, month: int, year: int) -> dict[str, objec
     if not 1 <= month <= 12:
         return _fail(f"gregorian_to_hijri: month must be 1 to 12, got {month}")
 
+    try:
+        date(year, month, day)
+    except (ValueError, OverflowError):
+        return _fail("gregorian_to_hijri: invalid Gregorian date")
     client = AlAdhanClient()
     gregorian_str = f"{day:02d}-{month:02d}-{year:04d}"
     try:
         result = await client.gregorian_to_hijri(gregorian_str)
     except (HttpClientError, httpx.HTTPError) as exc:
         mark_failure(_UPSTREAM, str(exc))
-        return upstream_error_response(exc, verify_at=_VERIFY_AT, source=_SOURCE)
+        return upstream_error_response(
+            exc, verify_at="https://aladhan.com/islamic-calendar-api", source=_SOURCE
+        )
 
     mark_success(_UPSTREAM)
-    return _ok(result.model_dump())
+    return _ok(
+        {
+            **result.model_dump(),
+            "calendar_method": "UAQ",
+            "note": "Calculated date. UAE moon-sighting announcements may differ.",
+        }
+    )

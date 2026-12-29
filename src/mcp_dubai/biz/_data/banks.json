@@ -1,7 +1,7 @@
 {
   "domain": "banking",
-  "knowledge_date": "2026-10-20",
-  "full_review_date": "2026-07-02",
+  "knowledge_date": "2026-12-29",
+  "full_review_date": "2026-12-29",
   "volatility": "medium",
   "verify_at": "https://www.centralbank.ae",
   "source_brief_section": "6.5",
@@ -10,8 +10,8 @@
   "process_summary": {
     "typical_timeline_weeks_min": 1,
     "typical_timeline_weeks_max": 16,
-    "fastest_path": "Wio Business: 1 to 3 days for clean profiles",
-    "slowest_path": "International banks (HSBC, StanChart, Citi): 6 to 16 weeks for SME accounts",
+    "fastest_path": "The shortest historical estimate in this sample is Wio Business. Check the SME customer protection rule and the bank's document requirements.",
+    "slowest_path": "Legacy reports for international banks extend to 16 weeks. These are planning estimates only.",
     "common_rejection_reasons": [
       "Single non-resident shareholder",
       "Crypto, forex, or other high-risk industry exposure",
@@ -28,7 +28,7 @@
       "Source of funds documentation",
       "Tax residency certificate (sometimes)"
     ],
-    "pricing_and_timeline_note": "Except where a dated official source is attached to an individual field or record, onboarding estimates and minimum balances below are legacy founder reports and have not been re-verified on 28 September 2026. Where an official schedule is attached, min_balance_aed and monthly_fee_aed describe the entry-level published plan; other plans are listed in pricing_plans. Obtain the current product tariff before budgeting."
+    "pricing_and_timeline_note": "Product-level fees may be quoted including or excluding VAT. Confirm relationship, activity, channel and document requirements. Historical timing reports cover the application process and are separate from CBUAE deadlines for eligible complete files."
   },
   "dul": {
     "name": "Dubai Unified Licence",
@@ -58,7 +58,7 @@
     "name": "Al Tareq",
     "framework": "CBUAE Open Finance framework",
     "operator": "Nebras Open Finance",
-    "status": "Controlled live usage ahead of wider customer availability. First-phase mandate covers all banks (including foreign branches) and insurers.",
+    "status": "CBUAE's consent-based open finance framework covers data sharing and service initiation. The bank examples below record selected early launches. Check each provider for current product availability.",
     "as_of": "2026-07-02",
     "live_banks": [
       {
@@ -83,19 +83,20 @@
       "law": "Federal Decree-Law No. 6 of 2025",
       "in_force": "2025-09-16",
       "compliance_deadline": "2026-09-16",
-      "scope": "New Central Bank law replacing the 2018 law. Expands the CBUAE perimeter to open finance, stablecoin issuance, payment services using virtual assets, DeFi and enabling technology providers. In-scope entities must be licensed, partner with a licensed entity, or exit by the one-year transition deadline of 2026-09-16.",
-      "compliance_deadline_status": "PASSED. The one-year transition ended on 2026-09-16; no CBUAE extension was identified in the sources checked on 2026-09-28."
+      "scope": "Replaces the 2018 framework for the Central Bank and regulation of financial institutions, activities and insurance. Confirm the licensing perimeter, permitted arrangements and any specific transitional treatment with CBUAE.",
+      "compliance_deadline_status": "The original one-year transition from 16 September 2025 has elapsed. Confirm any activity-specific direction with CBUAE."
     },
     "source_urls": [
       "https://www.centralbank.ae/en/our-operations/fintech-digital-transformation/open-finance/",
       "https://www.adib.ae/en/news/2026/jan/open-finance-initiative-altareq",
       "https://www.khaleejtimes.com/business/pay10-and-first-abu-dhabi-bank-announce-open-finance-go-live-under-al-tareq-scheme",
       "https://www.openbankingexpo.com/news/commercial-bank-of-dubai-sets-milestone-with-open-finance-activation/",
-      "https://rulebook.centralbank.ae/en/rulebook/federal-decree-law-no-6-2025-regarding-central-bank-regulation-financial-institutions-and"
+      "https://rulebook.centralbank.ae/en/rulebook/federal-decree-law-no-6-2025-regarding-central-bank-regulation-financial-institutions-and",
+      "https://rulebook.centralbank.ae/en/node/6185"
     ]
   },
   "recent_entrants_2026": {
-    "note": "New CBUAE authorisations and product launches in H1 2026. These are NOT full entries in the bank comparison matrix; they are listed for awareness. Most are not yet fully launched for business banking.",
+    "note": "Historical announcements from the first half of 2026. A payments licence or in-principle approval does not establish a live UAE business bank account.",
     "entrants": [
       {
         "id": "tabby",
@@ -113,7 +114,7 @@
         "name": "Mal",
         "licence": "In-principle approval to establish a licensed bank",
         "date": "2026-05-18",
-        "note": "Billed as the first AI-native digital banking platform to receive such approval globally, following a USD 230 million seed round.",
+        "note": "The May announcement concerned preliminary approval. Confirm the final licence and product availability with the regulator.",
         "source_urls": [
           "https://www.zawya.com/en/business/banking-and-insurance/mal-receives-in-principle-approval-for-bank-licence-from-cbuae-rrkstd5g"
         ]
@@ -123,9 +124,9 @@
         "name": "Revolut",
         "licence": "Stored Value Facilities (SVF) plus Retail Payment Services (RPS)",
         "date": "2026-06-19",
-        "note": "Licences to offer multi-currency accounts, payments, cards and international transfers. Full UAE launch pending operational readiness.",
+        "note": "At approval, Revolut said it was preparing its local offering. Check product availability separately.",
         "source_urls": [
-          "https://www.agbi.com/banking-finance/2026/06/revolut-cleared-for-uae-launch-after-central-bank-approval/"
+          "https://www.revolut.com/news/revolut_obtains_approval_for_stored_value_facilities_and_retail_payment_services_licences_from_the_central_bank_of_the_uae/"
         ]
       },
       {
@@ -133,9 +134,9 @@
         "name": "Alaan",
         "licence": "Not a bank; account issued by Ruya Community Islamic Bank via ruya BaaS rails",
         "date": "2026-06-16",
-        "note": "AI business account launched 2026-06-16 (Shariah-compliant, ruya's first major BaaS deal). SuperPay supplier payments to 40+ countries with no transfer fees, AI invoice processing, and integrations with Odoo, Zoho, Xero and QuickBooks.",
+        "note": "Alaan announced a business account powered by ruya. Check the issuing bank's terms and separate platform charges.",
         "source_urls": [
-          "https://www.tradingview.com/news/reuters.com,2026-06-16:newsml_ZawbZMvm1:0-zawya-alaan-launches-uae-s-first-ai-native-business-bank-account-powered-by-ruya/"
+          "https://www.alaan.com/ai-native-business-bank-account"
         ]
       }
     ]
@@ -143,6 +144,7 @@
   "regulators": {
     "note": "The UAE Capital Market Authority (CMA) replaces the Securities and Commodities Authority (SCA) effective 2026-01-01 under Federal Decree-Law No. 32 of 2025 (CMA Law) and Federal Decree-Law No. 33 of 2025 (Capital Market Law). The CMA succeeds to all SCA rights, obligations and contracts; regulated entities have until 2027-01-01 to regularise (extendable by the CMA Board). Banking supervision remains with the CBUAE; DIFC/ADGM-only activities remain out of CMA scope.",
     "source_urls": [
+      "https://uaelegislation.gov.ae/en/news/uae-government-issues-two-federal-decree-laws-on-the-capital-markets-authority-and-the-regulation-of-capital-markets",
       "https://www.clearygottlieb.com/news-and-insights/publication-listing/uae-capital-markets-overhaul-2026-new-regulatory-framework-for-the-capital-market-authority"
     ],
     "sme_customer_protection": {
@@ -153,7 +155,7 @@
       "applies_to": "Banks and finance companies licensed by the CBUAE, conventional and Islamic, when serving SME customers.",
       "account_opening_rule": "Where the bank assesses the applicant as low money-laundering and terrorist-financing risk and is satisfied with standard due diligence documents, the account must be opened within 3 business days, counted from the day the request and all required documents are submitted. The deadline is waived where financial-crime compliance requires it. If an accepted application is delayed for other valid reasons, the bank must explain and document the delay, may open the account with transaction limits, and the delay must not exceed 2 weeks. Rejection reasons must be given in writing unless they relate to financial-crime risk or disclosure is prohibited. Funds received during onboarding stay blocked until account-opening requirements are met.",
       "founder_note": "The 3-business-day rule is an obligation on the bank for low-risk, fully documented applicants, not a guarantee for every founder; it does not override AML, sanctions or risk-appetite decisions.",
-      "verified_as_of": "2026-10-20",
+      "verified_as_of": "2026-12-29",
       "source_urls": [
         "https://rulebook.centralbank.ae/en/rulebook/small-medium-sized-enterprises-sme-customer-protection-regulation"
       ]
@@ -174,7 +176,7 @@
       "free_zones_supported": "Most free zones, app-first",
       "tier": "digital",
       "tag": "founder_report",
-      "notes": "Best for solo founders with clean profiles. App-only, no physical branches. Islamic banking platform in development (announced March 2026, subject to regulatory approval). June 2026 Geidea partnership distributes Wio Business accounts and SME financing to Geidea merchants. FY2025 revenue AED 1.24 billion; 120,000+ businesses report Wio as their main business banking partner.",
+      "notes": "Digital business banking with plan-specific transaction and user allowances.",
       "crypto_status_note": "No universal acceptance or rejection policy is established by this dataset; confirm the activity and licence directly with the bank.",
       "pricing_status": "official_published_schedule",
       "monthly_fee_scope": "Essential plan; published fee includes applicable VAT. Grow plan is AED 249 per month.",
@@ -190,12 +192,13 @@
           "min_balance_aed": 0
         }
       ],
-      "pricing_verified_as_of": "2026-10-20",
+      "pricing_verified_as_of": "2026-12-29",
       "source_urls": [
         "https://wio.io/business",
-        "https://www.wio.io/business-fees.pdf"
+        "https://www.wio.io/business-fees.pdf",
+        "https://desk.wio.io/support/solutions/articles/501000414641-wio-business-plans-fees-guide"
       ],
-      "onboarding_note": "The current official website advertises processing in 3 working days; the 1 to 3 day numerical range is a legacy founder estimate, not a guarantee."
+      "onboarding_note": "The 1 to 3 day range is a historical founder estimate. Ask Wio about processing and outstanding documentation."
     },
     {
       "id": "mashreq_neobiz",
@@ -242,8 +245,8 @@
           "vat": "fall-below fee plus VAT"
         }
       ],
-      "pricing_verified_as_of": "2026-10-20",
-      "onboarding_note": "Mashreq advertises account opening in 1 day or AED 1,000 (promotional claim, conditions apply); the 7 to 14 day range is a legacy founder estimate.",
+      "pricing_verified_as_of": "2026-12-29",
+      "onboarding_note": "The 7 to 14 day range is a legacy founder estimate. Promotional timelines are subject to separate terms.",
       "source_urls": [
         "https://www.mashreq.com/en/uae/neobiz/banking-solution/daily-banking-solutions/business-account/neo-biz/",
         "https://www.mashreq.com/-/jssmedia/pdfs/neobiz/NEOBiz_KFS.ashx"
@@ -256,24 +259,44 @@
       "onboarding_speed_label": "1 to 2 weeks",
       "onboarding_days_min": 7,
       "onboarding_days_max": 14,
-      "min_balance_aed": 250000,
-      "monthly_fee_aed": null,
+      "min_balance_aed": 0,
+      "monthly_fee_aed": 210,
       "crypto_friendly": true,
       "tier": "digital",
       "tag": "founder_report",
-      "notes": "Digital bank offering corporate banking and institutional digital-asset custody. Confirm product eligibility, charges, and onboarding requirements with Zand.",
+      "notes": "SME and corporate tariffs differ. Custody authorisation is separate from bank account eligibility.",
       "crypto_status_note": "Zand publicly offers VARA-regulated institutional digital-asset custody and has announced partnerships with regulated virtual-asset businesses. This does not guarantee a business account for every crypto applicant.",
       "pricing_status": "official_published_schedule",
       "source_urls": [
+        "https://zand.ae/en/products/sme-banking",
+        "https://www.zand.ae/site-assets/files/Business-Banking-KFS.pdf",
         "https://www.zand.ae/en/products/digital-asset-custody",
         "https://www.zand.ae/en/news/tokinvest-and-zand-bank-partner-to-unlock-the-future-of-tokenised-investing-in-dubai",
         "https://www.zand.ae/files/Zand-Fees-&-Charges.pdf"
       ],
-      "digital_asset_services_verified_as_of": "2026-09-05",
-      "min_balance_note": "Zand's Corporate Banking Fees & Charges schedule sets a minimum monthly average balance of AED 250,000, with a fall-below fee of AED 500 plus VAT; no interest is paid below AED 250,000. Account opening is free.",
-      "fall_below_fee_aed": 500,
-      "pricing_verified_as_of": "2026-10-20",
-      "source_note": "Zand's help-centre fees page returned HTTP 404 on 2026-10-20 after a site restructure and was removed; the Fees & Charges PDF (also linked from the corporate banking FAQ) still shows the AED 250,000 minimum average balance and AED 500 plus VAT fall-below fee."
+      "digital_asset_services_verified_as_of": "2026-12-29",
+      "pricing_verified_as_of": "2026-12-29",
+      "monthly_fee_scope": "AED-only SME Business Essential. The key facts statement includes VAT in AED 210 (website price AED 200 before VAT). The separate corporate schedule has a different balance requirement.",
+      "pricing_plans": [
+        {
+          "name": "Business Essential",
+          "min_balance_aed": 0,
+          "monthly_fee_aed": 210
+        },
+        {
+          "name": "Business Plus",
+          "monthly_fee_aed": 0,
+          "min_balance_aed": 20000,
+          "fall_below_fee_aed": 367.5,
+          "vat": "included"
+        },
+        {
+          "name": "Corporate Banking",
+          "min_balance_aed": 250000,
+          "fall_below_fee_aed": 500,
+          "vat": "plus VAT"
+        }
+      ]
     },
     {
       "id": "ruya",
@@ -283,13 +306,26 @@
       "onboarding_days_min": 7,
       "onboarding_days_max": 14,
       "min_balance_aed": 0,
-      "monthly_fee_aed": null,
+      "monthly_fee_aed": 79,
       "crypto_friendly": null,
       "tier": "digital",
       "tag": "founder_report",
       "notes": "Digital Islamic bank. Named in the official 12 November 2025 DUL integration announcement.",
       "crypto_status_note": "No universal acceptance or rejection policy is established by this dataset; confirm the activity and licence directly with the bank.",
-      "pricing_status": "legacy_founder_report_unverified"
+      "pricing_status": "official_published_schedule",
+      "monthly_fee_scope": "Published monthly subscription. Confirm VAT treatment and transaction charges with ruya.",
+      "pricing_verified_as_of": "2026-12-29",
+      "source_urls": [
+        "https://www.ruyabank.ae/en/business-banking",
+        "https://www.ruyabank.ae/en/business-banking/current-account"
+      ],
+      "pricing_plans": [
+        {
+          "name": "Business Current Account",
+          "min_balance_aed": 0,
+          "monthly_fee_aed": 79
+        }
+      ]
     },
     {
       "id": "emirates_nbd",
@@ -303,7 +339,7 @@
       "crypto_friendly": null,
       "tier": "traditional",
       "tag": "founder_report",
-      "notes": "Largest UAE bank by branch network. Comfortable with most setups but slower onboarding than digital. Named in the official 12 November 2025 DUL integration announcement.",
+      "notes": "The DUL announcement named Emirates NBD. Review the package's licence and channel requirements.",
       "crypto_status_note": "No universal acceptance or rejection policy is established by this dataset; confirm the activity and licence directly with the bank.",
       "pricing_status": "official_published_schedule",
       "monthly_fee_scope": "Business Banking Connect package (online-only, aimed at startups and professional licences): no minimum balance, first 30 days free, then AED 261.45 per month inclusive of VAT. Balance-based packages start at AED 50,000.",
@@ -351,10 +387,11 @@
         }
       ],
       "pricing_note": "Figures are inclusive of VAT per the Business Banking Schedule of Charges (version 06/2025).",
-      "pricing_verified_as_of": "2026-09-28",
+      "pricing_verified_as_of": "2026-12-29",
       "source_urls": [
         "https://www.emiratesnbd.com/en/business-banking/business-packages",
-        "https://www.emiratesnbd.com/-/media/enbd/files/bub/2023/emiratesnbd_bb_schedule_of_charges.pdf"
+        "https://www.emiratesnbd.com/-/media/enbd/files/bub/2023/emiratesnbd_bb_schedule_of_charges.pdf",
+        "https://cdn.emiratesnbd.com/enbd/files/pdf/kfs_accounts_current_and_savings_accounts_sole_proprietor.pdf"
       ]
     },
     {
@@ -369,7 +406,7 @@
       "crypto_friendly": null,
       "tier": "traditional",
       "tag": "founder_report",
-      "notes": "Most SME-friendly traditional bank by reputation.",
+      "notes": "RAKstarter and balance-based accounts have different terms.",
       "crypto_status_note": "No universal acceptance or rejection policy is established by this dataset; confirm the activity and licence directly with the bank.",
       "pricing_status": "official_published_schedule",
       "monthly_fee_scope": "RAKstarter account: nil minimum balance, AED 103.95 monthly maintenance fee inclusive of VAT (first month free). Business Current Account and RAKfinance require an AED 25,000 monthly average balance.",
@@ -392,10 +429,11 @@
         }
       ],
       "pricing_note": "RAKBANK Business Banking Accounts Service and Price Guide, inclusive of VAT, effective 18 April 2026. Maintenance fee is waived at AED 250,000 average balance, when a AED 52.50 monthly digital banking login fee applies instead.",
-      "pricing_verified_as_of": "2026-09-28",
+      "pricing_verified_as_of": "2026-12-29",
       "source_urls": [
         "https://www.rakbank.ae/en/business/everyday-banking/accounts/rakstarter-account",
-        "https://www.rakbank.ae/globalassets/rakbank/all-pdfs/001---service-and-price-guides/bilingual/010-j00183-sp-vat-businessaccountservices-rakstarter3.pdf"
+        "https://www.rakbank.ae/globalassets/rakbank/all-pdfs/001---service-and-price-guides/bilingual/010-j00183-sp-vat-businessaccountservices-rakstarter3.pdf",
+        "https://www.rakbank.ae/en/business/everyday-banking/accounts"
       ]
     },
     {
@@ -406,13 +444,28 @@
       "onboarding_speed_label": "2 to 4 weeks",
       "onboarding_days_min": 14,
       "onboarding_days_max": 28,
-      "min_balance_aed": 50000,
+      "min_balance_aed": 100000,
       "crypto_friendly": null,
       "tier": "traditional",
       "tag": "founder_report",
       "notes": "Named in the official 12 November 2025 DUL integration announcement.",
       "crypto_status_note": "No universal acceptance or rejection policy is established by this dataset; confirm the activity and licence directly with the bank.",
-      "pricing_status": "legacy_founder_report_unverified"
+      "pricing_status": "official_published_schedule",
+      "monthly_fee_aed": 262.5,
+      "monthly_fee_scope": "Al Islami Essential relationship average and fees inclusive of applicable VAT. The December 2026 schedule marks Starter discontinued for new customers from September 2023. Confirm availability and any conventional alternative.",
+      "pricing_verified_as_of": "2026-12-29",
+      "source_urls": [
+        "https://www.cbd.ae/docs/revcbdislamilibraries/document/portal/soc-revised-title-for-dec-7-2026---islamic.pdf"
+      ],
+      "pricing_plans": [
+        {
+          "name": "Al Islami Essential",
+          "min_balance_aed": 100000,
+          "monthly_fee_aed": 262.5,
+          "fall_below_fee_aed": 367.5
+        }
+      ],
+      "fall_below_fee_aed": 367.5
     },
     {
       "id": "adcb",
@@ -422,13 +475,26 @@
       "onboarding_speed_label": "3 to 6 weeks",
       "onboarding_days_min": 21,
       "onboarding_days_max": 42,
-      "min_balance_aed": 50000,
+      "min_balance_aed": 0,
       "crypto_friendly": null,
       "tier": "traditional",
       "tag": "founder_report",
       "notes": "Traditional.",
       "crypto_status_note": "No universal acceptance or rejection policy is established by this dataset; confirm the activity and licence directly with the bank.",
-      "pricing_status": "legacy_founder_report_unverified"
+      "pricing_status": "official_published_schedule",
+      "monthly_fee_aed": 125,
+      "monthly_fee_scope": "SmartStart is AED only. Add VAT to the monthly fee. Check eligibility and transaction limits.",
+      "pricing_verified_as_of": "2026-12-29",
+      "source_urls": [
+        "https://www.adcb.com/en/business/products-solutions/account-services/smartstart-business-account"
+      ],
+      "pricing_plans": [
+        {
+          "name": "SmartStart",
+          "min_balance_aed": 0,
+          "monthly_fee_aed": 125
+        }
+      ]
     },
     {
       "id": "fab",
@@ -438,13 +504,28 @@
       "onboarding_speed_label": "3 to 6 weeks",
       "onboarding_days_min": 21,
       "onboarding_days_max": 42,
-      "min_balance_aed": 100000,
+      "min_balance_aed": 10000,
       "crypto_friendly": null,
       "tier": "traditional",
       "tag": "founder_report",
       "notes": "Largest UAE bank by assets. Named in the official 12 November 2025 DUL integration announcement.",
       "crypto_status_note": "No universal acceptance or rejection policy is established by this dataset; confirm the activity and licence directly with the bank.",
-      "pricing_status": "legacy_founder_report_unverified"
+      "pricing_status": "official_published_schedule",
+      "monthly_fee_aed": 250,
+      "monthly_fee_scope": "Commercial Banking Basic Account. Monthly average balance, maintenance and fall-below fees per tariff. Add VAT where applicable and check separate digital channel charges.",
+      "pricing_verified_as_of": "2026-12-29",
+      "source_urls": [
+        "https://www.bankfab.com/en-ae/business-banking/fees-and-charges"
+      ],
+      "pricing_plans": [
+        {
+          "name": "Basic Account",
+          "min_balance_aed": 10000,
+          "monthly_fee_aed": 250,
+          "fall_below_fee_aed": 100
+        }
+      ],
+      "fall_below_fee_aed": 100
     },
     {
       "id": "adib",
@@ -459,7 +540,22 @@
       "tag": "founder_report",
       "notes": "Traditional Islamic bank.",
       "crypto_status_note": "No universal acceptance or rejection policy is established by this dataset; confirm the activity and licence directly with the bank.",
-      "pricing_status": "legacy_founder_report_unverified"
+      "pricing_status": "official_published_schedule",
+      "min_balance_aed": 0,
+      "monthly_fee_aed": 125,
+      "monthly_fee_scope": "Business Connect for eligible business categories only. Monthly maintenance per account. Confirm VAT and activation requirements.",
+      "pricing_verified_as_of": "2026-12-29",
+      "source_urls": [
+        "https://www.adib.ae/en/business/business-accounts/business-connect",
+        "https://www.adib.ae/-/media/project/adib/adibsite/business/docs/schedule-of-charges_en_v17.pdf"
+      ],
+      "pricing_plans": [
+        {
+          "name": "Business Connect",
+          "min_balance_aed": 0,
+          "monthly_fee_aed": 125
+        }
+      ]
     },
     {
       "id": "hsbc",
@@ -468,13 +564,31 @@
       "onboarding_speed_label": "6 to 12+ weeks",
       "onboarding_days_min": 42,
       "onboarding_days_max": 84,
-      "min_balance_aed": 100000,
+      "min_balance_aed": 20000,
       "crypto_friendly": null,
       "tier": "international",
       "tag": "founder_report",
-      "notes": "International, slowest onboarding, highest minimums.",
+      "notes": "Corporate tariff. Confirm the operating and relationship accounts required before opening.",
       "crypto_status_note": "No universal acceptance or rejection policy is established by this dataset; confirm the activity and licence directly with the bank.",
-      "pricing_status": "legacy_founder_report_unverified"
+      "pricing_status": "official_published_schedule",
+      "monthly_fee_aed": 920,
+      "monthly_fee_scope": "Current account monthly average. Maintenance is per entity. HSBC lists a separate AED 100,000 combined relationship average across current and call accounts. Check VAT, eligibility and relationship terms. Both the 1 October 2026 and 24 January 2027 schedules list these current account charges.",
+      "pricing_verified_as_of": "2026-12-29",
+      "source_urls": [
+        "https://www.business.hsbc.ae/en-gb/products-and-solutions/hsbcnet",
+        "https://www.business.hsbc.ae/-/media/media/uae/pdfs/common/hsbc-uae-corporate-tariff-and-charges-effective-1-october-2026-en.pdf",
+        "https://www.business.hsbc.ae/-/media/media/uae/pdfs/common/hsbc-uae-corporate-tariff-and-charges-january-2027-en.pdf"
+      ],
+      "pricing_plans": [
+        {
+          "name": "Corporate Current Account",
+          "min_balance_aed": 20000,
+          "monthly_fee_aed": 920,
+          "fall_below_fee_aed": 150
+        }
+      ],
+      "fall_below_fee_aed": 150,
+      "relationship_balance_aed": 100000
     },
     {
       "id": "standard_chartered",
@@ -483,13 +597,17 @@
       "onboarding_speed_label": "6 to 16 weeks",
       "onboarding_days_min": 42,
       "onboarding_days_max": 112,
-      "min_balance_aed": 200000,
+      "min_balance_aed": null,
       "crypto_friendly": null,
       "tier": "international",
       "tag": "founder_report",
-      "notes": "International, very strict KYC. SME tier unconfirmed (no public schedule).",
+      "notes": "Commercial banking. Confirm eligibility, minimum balances, charges and timelines with the bank. No comparable public SME price was established.",
       "crypto_status_note": "No universal acceptance or rejection policy is established by this dataset; confirm the activity and licence directly with the bank.",
-      "pricing_status": "legacy_founder_report_unverified"
+      "pricing_status": "quote_required",
+      "monthly_fee_aed": null,
+      "source_urls": [
+        "https://www.sc.com/ae/commercial/"
+      ]
     },
     {
       "id": "citi",
@@ -498,13 +616,17 @@
       "onboarding_speed_label": "6 to 16 weeks",
       "onboarding_days_min": 42,
       "onboarding_days_max": 112,
-      "min_balance_aed": 250000,
+      "min_balance_aed": null,
       "crypto_friendly": null,
       "tier": "international",
       "tag": "founder_report",
-      "notes": "Effectively corporate-only. No real SME tier.",
+      "notes": "Commercial banking. Confirm eligibility, minimum balances, charges and timelines with the bank. No comparable public SME price was established.",
       "crypto_status_note": "No universal acceptance or rejection policy is established by this dataset; confirm the activity and licence directly with the bank.",
-      "pricing_status": "legacy_founder_report_unverified"
+      "pricing_status": "quote_required",
+      "monthly_fee_aed": null,
+      "source_urls": [
+        "https://www.citibank.ae/corporate/commercial-banking?icid=AEMMCC10"
+      ]
     },
     {
       "id": "liv",
@@ -512,13 +634,17 @@
       "type": "digital_retail",
       "ownership": "Emirates NBD",
       "onboarding_speed_label": "n/a for business",
-      "min_balance_aed": 0,
+      "min_balance_aed": null,
       "crypto_friendly": null,
       "tier": "digital",
       "tag": "founder_report",
-      "notes": "Liv is retail-only. Business banking goes through ENBD parent. Listed here for disambiguation.",
+      "notes": "Personal banking product. Refer business enquiries to Emirates NBD.",
       "crypto_status_note": "No universal acceptance or rejection policy is established by this dataset; confirm the activity and licence directly with the bank.",
-      "pricing_status": "legacy_founder_report_unverified"
+      "pricing_status": "retail_only",
+      "monthly_fee_aed": null,
+      "source_urls": [
+        "https://www.liv.me/en/key-facts-statement/faq/liv"
+      ]
     }
   ],
   "payment_gateways": [
@@ -532,36 +658,62 @@
     },
     {
       "name": "Checkout.com",
-      "notes": "Headquartered in London, with a Checkout MENA legal entity in Dubai Internet City.",
+      "notes": "Checkout MENA FZ-LLC is the UAE entity identified in the country terms.",
       "source_urls": [
-        "https://www.checkout.com/contact-us"
+        "https://www.checkout.com/contact-us",
+        "https://www.checkout.com/legal/country-terms"
       ]
     },
     {
-      "name": "Network International (N-Genius)"
+      "name": "Network International (N-Genius)",
+      "source_urls": [
+        "https://www.network.ae/en/onlinepaymentsignup"
+      ]
     },
     {
-      "name": "Telr"
+      "name": "Telr",
+      "source_urls": [
+        "https://telr.com/payment-gateway"
+      ]
     },
     {
-      "name": "PayTabs"
+      "name": "PayTabs",
+      "source_urls": [
+        "https://support.paytabs.com/en/support/solutions/articles/60000796458-paypal-activation-uae"
+      ]
     },
     {
-      "name": "Tap Payments"
+      "name": "Tap Payments",
+      "source_urls": [
+        "https://www.tap.company/en-ae/products/small-businesses"
+      ]
     },
     {
-      "name": "Amazon Payment Services"
+      "name": "Amazon Payment Services",
+      "source_urls": [
+        "https://paymentservices.amazon.com/"
+      ]
     },
     {
-      "name": "MyFatoorah"
+      "name": "MyFatoorah",
+      "source_urls": [
+        "https://www.myfatoorah.com/en/contact-us/"
+      ]
     },
     {
-      "name": "Adyen"
+      "name": "Adyen",
+      "source_urls": [
+        "https://www.adyen.com/en_AE/press-and-media/uae-central-bank-licenses-adyen-for-expanded-operational-capabilities"
+      ]
     },
     {
-      "name": "2Checkout"
+      "name": "2Checkout",
+      "source_urls": [
+        "https://www.2checkout.com/global-payments/"
+      ],
+      "notes": "Global payments provider. Confirm UAE merchant onboarding for the intended product directly."
     }
   ],
-  "previous_knowledge_date": "2026-09-28",
-  "last_refresh_scope": "Targeted refresh of 2026-10-20: added the CBUAE SME Customer Protection Regulation (C 2/2026, effective 13 September 2026, replacing the 2021 SME Market Conduct Regulation) to the regulators block from the CBUAE Rulebook: low-risk, fully documented SME accounts must be opened within 3 business days, other delays capped at 2 weeks, written rejection reasons except for financial-crime grounds. Removed Zand's dead help-centre fees URL (HTTP 404); the Zand Fees & Charges PDF still shows the AED 250,000 minimum average balance, AED 500 plus VAT fall-below fee and free account opening. Reconfirmed with no change: Wio Business Essential AED 99 and Grow AED 249 (3 working days advertised) and the Mashreq NEOBiz Key Facts Statement (version September 2026: Pro AED 99, Pro Plus AED 199, Lite AED 200 plus VAT, Prime AED 50,000 minimum). The CBUAE base rate is not recorded in this pack; no CBUAE rate decision after 13 October 2026 was found (the Fed meets 27 to 28 October). No Revolut UAE launch or new bank product for SMEs was found. centralbank.ae and agbi.com (Revolut source) returned HTTP 403 or 405 to automated checks (blocked, not dead). Not verified: ADCB, CBD, FAB, ADIB, international banks, Emirates NBD and RAKBANK schedules, onboarding times and the Al Tareq live-bank list. Not a full re-verification of every field in this pack; full_review_date is preserved."
+  "previous_knowledge_date": "2026-10-20",
+  "last_refresh_scope": "Reviewed all 14 listings, regulator and DUL notes, dated launch examples and payment provider references. Compared product terms for 11 banks, including Mashreq NEOBiz. Two commercial banks require quotes and Liv is a personal account. Historical onboarding estimates and dated integration examples are not current approval commitments."
 }

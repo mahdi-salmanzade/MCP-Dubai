@@ -15,15 +15,12 @@ async def parking_zones() -> dict[str, object]:
     """
     Dubai Parkin zones, tariffs, VAT, free periods, and mParking shortcode.
 
-    Variable tariffs since 4 April 2025: peak 4 to 6 AED/h, off-peak 2 to
-    4 AED/h. From 1 June 2026 a 5% VAT applies on top (displayed prices are
-    VAT-inclusive) and cash payments at meters are phased out (Nol cards
-    still accepted). Free Sundays, public holidays, and 22:00 to 08:00.
-    mParking SMS shortcode is 7275 (PARK), format `<plate> <zone> <hours>`.
+    For regular A-D zones, peak first hours cost AED 4.20 standard or
+    AED 6.30 premium including VAT. Check the posted location and hours.
+    Some zones, event sites and multi-storey facilities charge on Sundays
+    or at night. Use the full sign code for mParking SMS to 7275.
 
-    CRITICAL: 'Mawaqif' is the Abu Dhabi parking system. Dubai parking is
-    operated by Parkin Company PJSC (DFM:PARKIN), spun out of RTA in
-    December 2023.
+    Parkin operates Dubai public parking. Mawaqif is in Abu Dhabi.
     """
     return await tools.parking_zones()
 
@@ -33,9 +30,9 @@ async def nol_card_guide(card_type: str | None = None) -> dict[str, object]:
     """
     Nol card guide and RTA fare structure.
 
-    Returns the 5 Nol card types (Red, Silver, Gold, Blue personalized,
-    Blue PoD) plus the 2025 fare structure (1-zone AED 3, 2-zone AED 5,
-    3+ zone AED 7.50, daily caps, transfer rules, unlimited passes).
+    Covers five common nol options (Red, Silver, Gold, Blue personalized,
+    Blue PoD) plus Silver fares (1-zone AED 3, 2-zone AED 5,
+    3+ zone AED 7.50, transfer rules, unlimited passes).
 
     Args:
         card_type: Optional card type filter substring.

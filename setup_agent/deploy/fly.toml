@@ -1,0 +1,26 @@
+app = "mindzone-dubai-setup-agent"
+primary_region = "fra"
+
+[env]
+  SETUP_PUBLIC_ORIGIN = "https://dubai.mindzone.tech https://mindzone-dubai-setup-agent.fly.dev"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_start_machines = true
+  auto_stop_machines = "stop"
+  min_machines_running = 0
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 25
+    hard_limit = 50
+  [[http_service.checks]]
+    grace_period = "15s"
+    interval = "30s"
+    method = "GET"
+    timeout = "5s"
+    path = "/health"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

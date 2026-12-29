@@ -80,7 +80,7 @@ class TestCompareFreeZones:
         assert result["data"]["free_zones"] == []
         result = await tools.list_free_zones()
         dtec = next(z for z in result["data"]["free_zones"] if z["id"] == "dso_dtec")
-        assert dtec["initial_license_aed"] is None
+        assert dtec["initial_license_aed"] == 18000
 
     @pytest.mark.asyncio
     async def test_free_text_activity_does_not_exclude_suitable_zones(self) -> None:
@@ -168,13 +168,14 @@ class TestFreezoneToMainland:
         ids = {d["id"] for d in developments}
         assert "dso_district_io" in ids
         assert "dmcc_26000_members_tether" in ids
-        # The Meydan remote-setup item is single-source and must be flagged.
+        # The zone markets assistance, but approval belongs to the bank.
         meydan = next(d for d in developments if d["id"] == "meydan_remote_setup")
-        assert meydan["tag"] == "single_source"
-        # Announced laws without a confirmed text must say so.
+        assert "final decision" in meydan["caveat"]
+        # Announcement dates differ from commencement.
         for law_id in ("financial_free_zones_decree_law", "non_financial_free_zones_common_law"):
             law = next(d for d in developments if d["id"] == law_id)
-            assert "effective date" in law["caveat"]
+            assert law["effective_date"] == "2027-01-01"
+            assert any("wam.ae" in url for url in law["source_urls"])
 
     @pytest.mark.asyncio
     async def test_developments_do_not_add_zone_matrix_entries(self) -> None:
@@ -205,10 +206,10 @@ class TestKnowledgeMetadata:
         result = await tools.list_free_zones()
         knowledge = result["knowledge"]
         assert isinstance(knowledge, dict)
-        assert knowledge["knowledge_date"] == "2026-12-21"
-        assert knowledge["full_review_date"] == "2026-10-13"
-        assert knowledge["previous_knowledge_date"] == "2026-11-26"
-        assert "Targeted refresh of 2026-12-21" in knowledge["last_refresh_scope"]
+        assert knowledge["knowledge_date"] == "2026-12-29"
+        assert knowledge["full_review_date"] == "2026-12-29"
+        assert knowledge["previous_knowledge_date"] == "2026-12-21"
+        assert "Federal Decree-Laws 6 and 17" in knowledge["last_refresh_scope"]
         assert knowledge["volatility"] == "high"
 
 
@@ -227,3 +228,62 @@ class TestDiscovery:
             "compare_free_zones",
             "list_offshore",
         }
+
+
+@pytest.mark.asyncio
+async def test_costs_follow_quota_and_published_terms() -> None:
+    async def choices(budget: int, visas: int) -> dict:
+        result = await tools.compare_free_zones(budget_aed=budget, visa_count=visas, limit=20)
+        return {z["id"]: z for z in result["data"]["free_zones"]}
+
+    assert await choices(12500, 1) == {}
+    assert set(await choices(12500, 0)) == {"meydan"}
+    assert "dso_dtec" not in await choices(18000, 3)
+    assert (await choices(24200, 3))["dso_dtec"]["package"] == "Fixed desk"
+    assert "dmcc" not in await choices(35484, 2)
+    assert (await choices(43780, 3))["dmcc"]["package"] == "Jump Start"
+    assert "dmcc" not in await choices(999999, 4)
+    assert "difc_innovation" not in await choices(25000, 1)
+    assert "ifza" not in await choices(999999, 1)
+    assert (await choices(30000, 1))["difc_innovation"]["known_first_year_subtotal_aed"] == 27911
+
+
+@pytest.mark.asyncio
+async def test_dtec_requirements_and_funding_terms_agree() -> None:
+    from mcp_dubai.biz._data.loader import load_data_file
+
+    zone = (await tools.free_zone_details("dso_dtec"))["data"]
+    funding = load_data_file("funding.json")
+    campus = next(item for item in funding["accelerators"] if item["id"] == "dtec")
+    for record in (zone, campus):
+        assert "https://dtec.ae/faqs/" in record["source_urls"]
+        assert "https://dtec.ae/coworking/" in record["source_urls"]
+    terms = " ".join(zone["restrictions"])
+    comparison = await tools.compare_free_zones(sector="tech", visa_count=2, budget_aed=18000)
+    match = next(x for x in comparison["data"]["free_zones"] if x["id"] == "dso_dtec")
+    assert match["restrictions"] == zone["restrictions"]
+    assert "innovative technology" in terms
+    assert "36 hours per month" in terms
+    assert "cancel the licence and lease" in terms
+    assert "subsidy ends after five years" in terms
+    fees = campus["pricing_snapshot"]
+    assert {p["name"]: p["initial_aed"] for p in zone["license"]["packages"]} == {
+        "Flexi desk": fees["flexi_desk_aed_year_1"],
+        "Fixed desk": fees["fixed_desk_aed_year_1"],
+    }
+
+
+@pytest.mark.asyncio
+async def test_dmcc_cutoffs_do_not_change_standard_price(monkeypatch: pytest.MonkeyPatch) -> None:
+    from datetime import date
+
+    for day, first, second in [
+        ("2026-12-31", False, False),
+        ("2027-01-01", True, False),
+        ("2027-03-01", True, True),
+    ]:
+        monkeypatch.setattr(tools, "uae_today", lambda day=day: date.fromisoformat(day))
+        licence = (await tools.free_zone_details("dmcc"))["data"]["license"]
+        assert licence["initial_aed"] == 35484
+        assert licence["promotion"]["first_stage_deadline_passed"] is first
+        assert licence["promotion"]["second_stage_deadline_passed"] is second

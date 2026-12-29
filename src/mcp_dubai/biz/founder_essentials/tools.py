@@ -30,6 +30,9 @@ VALID_DOCUMENT_TYPES = {
     "marriage",
     "birth",
     "power_of_attorney",
+    "personal_power_of_attorney",
+    "commercial_power_of_attorney",
+    "general_power_of_attorney",
 }
 
 
@@ -59,10 +62,17 @@ async def attestation_guide(
     chain = attestation.get("legalization_chain", [])
     fees = attestation.get("fees", {})
 
-    is_commercial = document_type == "commercial"
-    fee_aed = (
-        fees.get("commercial_document_aed") if is_commercial else fees.get("personal_document_aed")
-    )
+    # The MoFA FAQ groups general and commercial powers together, separately
+    # from personal ones. An unspecified power cannot be priced reliably.
+    is_commercial: bool | None = document_type in {
+        "commercial",
+        "commercial_power_of_attorney",
+        "general_power_of_attorney",
+    }
+    fee_aed = fees["commercial_document_aed" if is_commercial else "personal_document_aed"]
+    if document_type == "power_of_attorney":
+        is_commercial = None
+        fee_aed = None
 
     return (
         ToolResponse[dict[str, object]]
@@ -81,6 +91,7 @@ async def attestation_guide(
                 "source_urls": attestation.get("source_urls", []),
                 "timeline_weeks_min": attestation.get("timeline_weeks_min"),
                 "timeline_weeks_max": attestation.get("timeline_weeks_max"),
+                "timeline_note": attestation.get("timeline_note"),
                 "portals": attestation.get("portals", []),
                 "tip": (
                     "Check the issuing-country UAE mission and the receiving "
@@ -116,24 +127,18 @@ async def pro_services_estimate(
 
     pro = _block("pro_services")
 
-    per_min = int(pro.get("per_transaction_aed_min", 200))
-    per_max = int(pro.get("per_transaction_aed_max", 4000))
-    retainer_min = int(pro.get("monthly_retainer_aed_min", 1500))
-    retainer_max = int(pro.get("monthly_retainer_aed_max", 8000))
+    providers = pro["provider_examples"]
+    # Use one provider per scenario so the range never combines unrelated fees.
+    totals = [
+        visas_per_year * p["employment_visa_aed"]
+        + license_renewals_per_year * p["trade_licence_renewal_aed"]
+        for p in providers
+    ]
+    monthly = [p["monthly_retainer_aed"] for p in providers]
+    per_tx_total_min, per_tx_total_max = min(totals), max(totals)
+    retainer_total_min, retainer_total_max = min(monthly) * 12, max(monthly) * 12
 
-    # Visa work is more expensive per-transaction than license renewal.
-    visa_cost_min = visas_per_year * per_min * 4
-    visa_cost_max = visas_per_year * per_max
-    license_cost_min = license_renewals_per_year * per_min
-    license_cost_max = license_renewals_per_year * per_max
-
-    per_tx_total_min = visa_cost_min + license_cost_min
-    per_tx_total_max = visa_cost_max + license_cost_max
-
-    retainer_total_min = retainer_min * 12
-    retainer_total_max = retainer_max * 12
-
-    if use_retainer or visas_per_year >= 4:
+    if use_retainer or retainer_total_max < per_tx_total_min:
         recommendation = "monthly_retainer"
         cost_min = retainer_total_min
         cost_max = retainer_total_max
@@ -156,6 +161,14 @@ async def pro_services_estimate(
                     "min": retainer_total_min,
                     "max": retainer_total_max,
                 },
+                "retainer_period_note": (
+                    "monthly_retainer_estimate_aed is the 12-month total. "
+                    "Compare the monthly rates and plan limits in provider_examples. "
+                    "Unless requested, a retainer is suggested only if both base plans "
+                    "cost less than the lowest per-transaction total before extras."
+                ),
+                "provider_examples": providers,
+                "pricing_as_of": pro["pricing_as_of"],
                 "what_a_pro_does": pro.get("what_a_pro_does", []),
                 "pricing_basis": pro.get("pricing_basis"),
                 "source_urls": pro.get("source_urls", []),
@@ -187,14 +200,14 @@ async def legal_translation_estimate(
     page_min = int(lt.get("price_per_page_aed_min", 50))
     page_max = int(lt.get("price_per_page_aed_max", 150))
 
-    cost_min = pages * page_min
-    cost_max = pages * page_max
+    cost_min: float = pages * page_min
+    cost_max: float = pages * page_max
 
     if same_day:
-        uplift_min = float(lt.get("same_day_uplift_pct_min", 25)) / 100
-        uplift_max = float(lt.get("same_day_uplift_pct_max", 50)) / 100
-        cost_min = int(cost_min * (1 + uplift_min))
-        cost_max = int(cost_max * (1 + uplift_max))
+        uplift_min = float(lt["same_day_uplift_pct_min"]) / 100
+        uplift_max = float(lt["same_day_uplift_pct_max"]) / 100
+        cost_min = round(cost_min * (1 + uplift_min), 2)
+        cost_max = round(cost_max * (1 + uplift_max), 2)
 
     return (
         ToolResponse[dict[str, object]]
@@ -205,7 +218,9 @@ async def legal_translation_estimate(
                 "estimated_cost_aed": {"min": cost_min, "max": cost_max},
                 "registry": lt.get("registry"),
                 "registry_url": lt.get("registry_url"),
+                "registry_note": lt.get("registry_note"),
                 "pricing_basis": lt.get("pricing_basis"),
+                "pricing_as_of": lt["pricing_as_of"],
                 "source_urls": lt.get("source_urls", []),
                 "important": lt.get("approved_translators_scope"),
             },

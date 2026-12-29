@@ -89,7 +89,7 @@ async def dld_search_transactions(
     limit: int = 100,
 ) -> dict[str, object]:
     """
-    Search DLD real estate sale transactions.
+    Search DLD real estate transactions across transaction groups.
 
     Args:
         area: Optional area name filter (matches against `area_name_en`).
@@ -128,6 +128,11 @@ async def dld_search_transactions(
             {
                 "count": len(records),
                 "transactions": records,
+                "transaction_scope": (
+                    "The dataset includes sales and mortgages. Check the transaction group "
+                    "before calculating sale prices or counting sales."
+                ),
+                "catalogue_url": "https://data.dubai/o/c/datasets/470061",
                 "raw_meta": {k: v for k, v in result.items() if k != "data"},
             },
             source=_SOURCE,

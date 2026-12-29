@@ -347,6 +347,7 @@ class TestHappyPath:
         transactions = data["transactions"]
         assert isinstance(transactions, list)
         assert transactions[0]["area_name_en"] == "Dubai Marina"
+        assert "mortgages" in data["transaction_scope"]
         assert result["source"] == DUBAI_PULSE_API_BASE
         assert result["retrieved_at"] is not None
 
@@ -790,8 +791,12 @@ class TestRtaGtfsStaticUrl:
         assert "data_dubai_search" in str(data["tip"])
         assert str(data["download_url"]).startswith("https://dubaipulse.gov.ae/")
         assert "fresher" in str(data["staleness_note"])
-        assert data["query_api_auth_required"] is True
-        assert data["gtfs_realtime_available"] is False
+        assert data["query_api_auth_required"] is None
+        assert "No GTFS query endpoint" in data["query_api_note"]
+        assert data["gtfs_realtime_available"] is None
+        assert "Google Maps" in str(data["gtfs_realtime_note"])
+        assert "rta.ae" in str(data["gtfs_realtime_source_url"])
+        assert "2026-12-29" in str(data["availability_note"])
         assert result["retrieved_at"] == "2026-10-13"
 
     @pytest.mark.asyncio

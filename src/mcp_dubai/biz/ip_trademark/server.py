@@ -27,7 +27,7 @@ async def trademark_registration(
         is_sme: True only for a qualifying member of the UAE National
             Programme for SMEs.
         expedited: True to replace the AED 750 regular examination with the
-            AED 2,250 one-day expedited examination (AED 1,500 net surcharge).
+            AED 2,250 one-day expedited examination (AED 1,500 extra before discounts).
     """
     return await tools.trademark_registration(is_sme=is_sme, expedited=expedited)
 

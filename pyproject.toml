@@ -3,7 +3,8 @@ name = "mcp-dubai"
 version = "0.5.0"
 description = "MCP server for Dubai and UAE public APIs and business knowledge"
 readme = "README.md"
-license = { text = "MIT" }
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
 authors = [
     { name = "Mahdi Salmanzadeh", email = "hi@mindzone.tech" },
 ]
@@ -25,7 +26,6 @@ keywords = [
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",

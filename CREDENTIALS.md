@@ -16,7 +16,7 @@ MCP-Dubai is designed so that each user obtains their own API keys. This keeps y
 | `MCP_DUBAI_PULSE_CLIENT_SECRET` | Optional | Free | (same as above, used together with CLIENT_ID) | (same as above) |
 | `MCP_DUBAI_CALENDARIFIC_KEY` | Optional | Free tier | Future: automated holiday calendar refresh | ~2 minutes |
 
-**Zero keys means 112 credential-free tools, not 112 guaranteed live tools.** The CBUAE base-rate tool and four FCSC tools are recorded as upstream-blocked as of 5 September 2026. They return structured errors, and adding a key does not bypass those blocks.
+**112 tools run without credentials.** Upstream availability still varies. See [availability and limitations](README.md#availability-and-limitations).
 
 ---
 
@@ -27,20 +27,20 @@ The server registers the following credential-free tools and knowledge modules w
 **Anonymous upstreams:**
 - **Al-Adhan**: Prayer times, Qibla direction, Hijri/Gregorian conversion
 - **Quran Cloud**: Full Quran text and translations
-- **CBUAE exchange rates**: Central Bank exchange rates (76 currencies against AED)
-- **Aviation Weather**: METAR/TAF for all 6 UAE international airports
+- **CBUAE exchange rates**: Central Bank exchange rates (77 currencies in both tested responses) and the base rate
+- **Aviation Weather**: METAR/TAF for seven UAE airports
 - **Open-Meteo**: Human-friendly weather and forecasts for UAE cities
 - **ExchangeRate-API**: Everyday AED-base currency conversion
 - **OSM Overpass**: Find nearby restaurants, pharmacies, mosques, ATMs, metro stations (22 categories)
 - **DFM**: Dubai Financial Market index and stock quotes (undocumented, best-effort)
 - **Makani**: Dubai Municipality geo-addressing (Makani numbers, reverse geocoding)
 - **Dubai City of Gold**: DJG retail gold rates, AED per gram
-- **data.dubai catalog**: Dataset search across 76 Dubai government entities (metadata only)
-- **RTA GTFS archive**: Anonymous direct 7z download URL for the recorded static feed
+- **data.dubai catalog**: Dataset search across 75 listed issuers (metadata only)
+- **RTA GTFS archive**: Recorded anonymous 7z URL. The download returned HTTP 500 on December 29.
 
-**Recorded blocked anonymous upstreams:**
-- **CBUAE base rate**: The InterestRate endpoint returns a structured `upstream_blocked` error
-- **FCSC CKAN**: All four federal dataset and FCA-trade wrappers return structured `upstream_blocked` errors
+**Federal data availability**
+
+The four federal tools share a CKAN host that timed out and returned HTTP 403 on December 29. Check [Bayanat](https://bayanat.ae/en/Datasets) or [UAE.Stat](https://uaestat.fcsc.gov.ae/en) for published datasets. Neither site is a drop-in replacement for CKAN.
 
 **Bundled static/reference data:**
 - **KHDA**: Curated Dubai private school snapshot by rating, curriculum, area, and fees
@@ -98,7 +98,7 @@ Or in Claude Desktop config:
 - Data cannot be redistributed as cached or archived data
 - Full terms: [https://aqicn.org/api/](https://aqicn.org/api/)
 
-**Without this token:** The `air_quality_*` tools return a helpful error message pointing you to this setup guide instead of crashing.
+Without a token the two reading tools return setup guidance. The station list works offline.
 
 ---
 
@@ -108,7 +108,7 @@ Or in Claude Desktop config:
 
 **Available now** (built and wired in MCP-Dubai):
 
-- **DLD**: Real estate sale transactions, Ejari rent contracts, RERA broker lookup (3 tools)
+- **DLD**: Real estate transactions including sales and mortgages, Ejari rent contracts, RERA broker lookup (3 tools)
 - **RTA**: Metro stations, bus routes, Salik tariff (3 tools; the GTFS download tool needs no credentials)
 
 **Planned (Phase 8, not yet built)** so credentials alone will not surface these today:
@@ -128,14 +128,7 @@ Or in Claude Desktop config:
 
 ### Step 1: Create an account on data.dubai (formerly Dubai Pulse)
 
-> **Portal migration (re-checked 2026-08-14):** the Dubai Pulse portal
-> (www.dubaipulse.gov.ae) was decommissioned between December 2025 and
-> January 2026 and now redirects to [https://data.dubai](https://data.dubai),
-> run by the Dubai Data and Statistics Establishment. The API gateway moved
-> to `apis.data.dubai` with the same `/open/{entity}/{dataset}-open-api`
-> pattern; the legacy `api.dubaipulse.gov.ae` host still resolves, while
-> `apis.data.dubai` is now the project default. Dataset slugs below are
-> unchanged on the API side.
+> On 29 December 2026 the public [data.dubai catalogue](https://data.dubai) listed all six endpoints below under `apis.data.dubai`. The catalogue is public. Record access and the available filters depend on the dataset and account.
 
 1. Go to [https://data.dubai](https://data.dubai)
 2. Sign up / log in (you may need a UAE Pass or email registration)
@@ -148,12 +141,12 @@ Request only the datasets you intend to use. These are the exact gateway identif
 
 | Tool data | Agency | Gateway dataset slug |
 |---|---|---|
-| Sale transactions | DLD | `dld_transactions-open-api` |
-| Rent contracts | DLD | `dld_rent_contracts-open-api` |
-| Brokers | DLD | `dld_brokers-open-api` |
-| Metro stations | RTA | `rta_metro_stations-open-api` |
-| Bus routes | RTA | `rta_bus_routes-open-api` |
-| Salik tariff | RTA | `rta_salik_tariff-open-api` |
+| [Property transactions](https://data.dubai/o/c/datasets/470061) | DLD | `dld_transactions-open-api` |
+| [Rent contracts](https://data.dubai/o/c/datasets/468586) | DLD | `dld_rent_contracts-open-api` |
+| [Brokers](https://data.dubai/o/c/datasets/459413) | DLD | `dld_brokers-open-api` |
+| [Metro stations](https://data.dubai/o/c/datasets/466421) | RTA | `rta_metro_stations-open-api` |
+| [Bus routes](https://data.dubai/o/c/datasets/460261) | RTA | `rta_bus_routes-open-api` |
+| [Salik tariff](https://data.dubai/o/c/datasets/468864) | RTA | `rta_salik_tariff-open-api` |
 
 The client calls `https://apis.data.dubai/open/{agency}/{dataset-slug}`. Portal labels, access entitlements, and available datasets can change, so confirm each requested dataset in the current catalog rather than relying on an old Dubai Pulse `/data/...` URL.
 

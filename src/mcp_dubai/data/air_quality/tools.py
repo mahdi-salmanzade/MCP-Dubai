@@ -168,7 +168,12 @@ async def air_quality_dubai_stations() -> dict[str, object]:
                     }
                     for sid, name in constants.DUBAI_STATIONS.items()
                 ],
-                "verified_at": "2026-08-14",
+                "verified_at": "2026-12-29",
+                "verification_scope": "Station identities only. A station may lack a current reading.",
+                "source_urls": [
+                    "https://aqicn.org/station/united-arab-emirates-dubai-karama/",
+                    "https://aqicn.org/station/united-arab-emirates-jabal-ali-dubai-jebel-ali-village/",
+                ],
             },
             source="AQICN station pages",
             retrieved_at=now_iso(),

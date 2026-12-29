@@ -35,25 +35,30 @@ async def trademark_registration(
     registration = trademark.get("registration", {})
     cr_102 = trademark.get("cabinet_resolution_102_2025", {})
 
-    fee_min = int(registration.get("fee_range_aed_min", 6500))
-    fee_max = int(registration.get("fee_range_aed_max", 6500))
-
-    expedited_surcharge = 0
-    if expedited:
-        cr_fees = cr_102.get("key_fees_aed", {}) if isinstance(cr_102, dict) else {}
-        regular_examination = int(cr_fees.get("regular_examination", 750))
-        expedited_examination = int(cr_fees.get("expedited_one_day_examination", 2250))
-        expedited_surcharge = expedited_examination - regular_examination
-
-    discount_pct = 0
-    if is_sme and isinstance(cr_102, dict):
-        discount_pct = int(cr_102.get("sme_discount_pct", 50))
-
-    final_min = fee_min + expedited_surcharge
-    final_max = fee_max + expedited_surcharge
-    if discount_pct > 0:
-        final_min = int(final_min * (100 - discount_pct) / 100)
-        final_max = int(final_max * (100 - discount_pct) / 100)
+    base = registration["government_fee_breakdown_aed"]
+    regular = int(base["regular_examination"])
+    exam = int(cr_102["key_fees_aed"]["expedited_one_day_examination"]) if expedited else regular
+    discount_pct = int(cr_102["sme_discount_pct"]) if is_sme else 0
+    fees = {
+        key: int(amount) * (100 - discount_pct) / 100
+        for key, amount in {
+            "examination": exam,
+            "publication": base["publication"],
+            "final_registration": base["final_registration"],
+        }.items()
+    }
+    total = sum(fees.values())
+    exam_days = registration[
+        "expedited_examination_service_target_working_days"
+        if expedited
+        else "examination_service_target_working_days"
+    ]
+    timeline = (
+        "Expedited examination takes one business day. The publication and objection "
+        "periods still apply. Pay the final fee after the objection period."
+        if expedited
+        else registration["timeline_note"]
+    )
 
     return (
         ToolResponse[dict[str, object]]
@@ -62,20 +67,23 @@ async def trademark_registration(
                 "authority": _block("authority"),
                 "search": trademark.get("search"),
                 "process_steps": registration.get("process_steps", []),
-                "government_fee_breakdown_aed": registration.get(
-                    "government_fee_breakdown_aed", {}
-                ),
-                "examination_service_target_working_days": registration.get(
-                    "examination_service_target_working_days"
-                ),
+                "government_fee_breakdown_aed": base,
+                "selected_fees_aed": fees,
+                "fee_scope": "One trademark class. Excludes inquiry, agent, legal and late fees.",
+                "requirements": registration["requirements"],
+                "deadlines": registration["deadlines"],
+                "late_payment_fines_aed": registration["late_payment_fines_aed"],
+                "examination_service_target_working_days": exam_days,
                 "opposition_period_days": registration.get("opposition_period_days"),
                 "certificate_issuance_within_days_after_opposition_period": registration.get(
                     "certificate_issuance_within_days_after_opposition_period"
                 ),
-                "timeline_note": registration.get("timeline_note"),
-                "estimated_total_aed": {"min": final_min, "max": final_max},
+                "timeline_note": timeline,
+                "estimated_total_aed": {"min": total, "max": total},
                 "expedited_examination": expedited,
-                "expedited_examination_surcharge_aed": expedited_surcharge,
+                "expedited_examination_surcharge_aed": (
+                    (exam - regular) * (100 - discount_pct) / 100
+                ),
                 "is_sme": is_sme,
                 "sme_discount_applied_pct": discount_pct if discount_pct else 0,
                 "cabinet_resolution_102_2025": cr_102,

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from mcp_dubai._shared.constants import uae_today
 from mcp_dubai._shared.knowledge import register_domain_knowledge
 from mcp_dubai._shared.schemas import KnowledgeMetadata, ToolResponse
 from mcp_dubai.biz._data.loader import extract_knowledge, load_data_file
@@ -15,7 +16,16 @@ register_domain_knowledge("events", KNOWLEDGE)
 
 def _all_events() -> list[dict[str, Any]]:
     items = _DATA.get("events", [])
-    return list(items) if isinstance(items, list) else []
+    if not isinstance(items, list):
+        return []
+    today = uae_today().isoformat()
+    # Expire active listings without assuming that a scheduled event took place.
+    return [
+        {**item, "status": "dates_passed", "status_as_of": today}
+        if item.get("status") == "in_progress" and item["dates"]["end"] < today
+        else item
+        for item in items
+    ]
 
 
 async def startup_events(category: str | None = None) -> dict[str, object]:

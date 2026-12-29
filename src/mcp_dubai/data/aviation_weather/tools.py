@@ -73,7 +73,7 @@ async def weather_uae_icao(
 
 
 async def weather_uae_all(include_taf: bool = False) -> dict[str, object]:
-    """Get METAR observations for all UAE airports in one call."""
+    """Get METAR observations for the seven listed UAE airports in one call."""
     codes = list(constants.UAE_AIRPORTS.keys())
     client = AviationWeatherClient()
 

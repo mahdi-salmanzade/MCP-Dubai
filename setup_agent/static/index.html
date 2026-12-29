@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-type="software">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#faf8f3" />
+    <title>Dubai Setup Agent · Business setup planning</title>
+    <meta
+      name="description"
+      content="Compare Dubai business setup routes and published package costs, check visa constraints and prepare an itemised quote request in English and Arabic."
+    />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta property="og:title" content="Dubai Setup Agent" />
+    <meta
+      property="og:description"
+      content="Turn a business idea into a sourced Dubai setup plan."
+    />
+    <meta property="og:image" content="https://dubai.mindzone.tech/skyline.webp" />
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <link rel="preload" href="/plex-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to planner</a>
+    <header class="bar">
+      <a href="/" id="home" class="brand"
+        ><img src="/logo.svg" alt="" width="34" height="36" />Dubai Setup Agent</a
+      >
+      <nav aria-label="Planner">
+        <button class="quiet tophelp" data-action="help">How it works</button>
+        <button class="quiet" data-action="history" aria-label="My plans">
+          <svg class="ico"><use href="/icons.svg#history" /></svg
+          ><span class="desktop">My plans</span>
+        </button>
+        <button class="outline connect" data-action="connect">
+          <svg class="ico"><use href="/icons.svg#plug" /></svg
+          ><span id="connectText">Connect agent</span>
+        </button>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="hero" id="start" aria-labelledby="heading">
+        <div class="intro">
+          <h1 id="heading">
+            What are you<br />
+            building in <span>Dubai?</span>
+          </h1>
+          <p class="sub">
+            Describe your business to compare package subtotals, check visa limits and get a
+            step-by-step plan.
+          </p>
+          <form id="prompt" class="composer">
+            <label for="idea" class="sr-only">Business idea, budget and visa needs</label>
+            <textarea
+              id="idea"
+              name="idea"
+              rows="3"
+              placeholder="My software firm needs 2 visas. I have AED 25,000 for the licence."
+              maxlength="1600"
+              required
+            ></textarea>
+            <div class="controls">
+              <button type="button" data-action="form" class="quiet">
+                <svg class="ico"><use href="/icons.svg#sliders-horizontal" /></svg>Use a form
+              </button>
+              <button id="build" class="primary" type="submit">
+                Plan my setup<svg class="ico"><use href="/icons.svg#arrow-right" /></svg>
+              </button>
+            </div>
+            <p class="error" role="alert" id="ideaError"></p>
+          </form>
+          <p class="agent-note" id="agentNote" hidden></p>
+          <div class="examples">
+            <span>Try an example</span>
+            <div class="row">
+              <button class="chip" data-example="0">
+                <svg class="ico"><use href="/icons.svg#laptop" /></svg>SaaS startup
+              </button>
+              <button class="chip" data-example="1">
+                <svg class="ico"><use href="/icons.svg#store" /></svg>Online store
+              </button>
+              <button class="chip" data-example="2">
+                <svg class="ico"><use href="/icons.svg#briefcase-business" /></svg>Consultancy
+              </button>
+            </div>
+          </div>
+        </div>
+        <figure class="scene">
+          <img
+            src="/skyline.webp"
+            alt="An engraving of Dubai’s waterfront with the Burj Khalifa, Burj Al Arab and a traditional dhow."
+            width="1214"
+            height="1295"
+            fetchpriority="high"
+          />
+        </figure>
+      </section>
+      <section
+        id="workspace"
+        class="workspace"
+        aria-label="Your business setup plan"
+        hidden
+      ></section>
+    </main>
+    <footer class="bar">
+      <a
+        href="https://github.com/mahdi-salmanzade/MCP-Dubai"
+        target="_blank"
+        rel="noopener"
+        class="powered"
+      >
+        <svg class="ico"><use href="/icons.svg#layers" /></svg>
+        <strong>MCP-Dubai</strong> source code
+        <svg class="ico tiny"><use href="/icons.svg#arrow-up-right" /></svg>
+      </a>
+      <div>
+        <button class="quiet mobilehelp" data-action="help">How it works</button
+        ><button class="quiet" data-action="sources">Data &amp; sources</button
+        ><button class="quiet" data-action="privacy">Privacy</button>
+      </div>
+    </footer>
+    <dialog aria-labelledby="dialogTitle">
+      <div class="dialoghead">
+        <h2 id="dialogTitle"></h2>
+        <button class="square" data-action="close" aria-label="Close">
+          <svg class="ico"><use href="/icons.svg#x" /></svg>
+        </button>
+      </div>
+      <div id="dialogBody"></div>
+      <div class="sr-only" role="status" id="dialogProgress"></div>
+    </dialog>
+    <div role="status" id="toast" hidden></div>
+    <div class="sr-only" role="status" id="progress"></div>
+    <noscript
+      >This planner needs JavaScript to review the setup details and generate a
+      comparison.</noscript
+    >
+  </body>
+</html>

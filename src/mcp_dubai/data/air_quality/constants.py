@@ -15,7 +15,7 @@ DUBAI_STATIONS: Final[dict[str, str]] = {
     "jebel-ali-village": "Jebel Ali Village",
 }
 
-# Verified against the current AQICN station pages on 2026-08-14. WAQI's
+# Verified against the current AQICN station pages on 2026-12-29. WAQI's
 # feed API accepts these stable station IDs; the old `dubai/{slug}` paths did
 # not identify the advertised stations. No current Nad Al Shiba station could
 # be verified, so it is deliberately absent rather than guessed.

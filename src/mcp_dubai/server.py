@@ -35,6 +35,8 @@ from mcp_dubai._shared.constants import PACKAGE_VERSION
 from mcp_dubai._shared.discovery import TIER_META
 
 logger = logging.getLogger(__name__)
+_SOURCE_URL = "https://github.com/mahdi-salmanzade/MCP-Dubai"
+_LICENSE = "AGPL-3.0-only"
 
 
 # ----------------------------------------------------------------------------
@@ -50,6 +52,7 @@ mcp: FastMCP = FastMCP(
     middleware=[ReadOnlyAnnotationMiddleware()],
     instructions=(
         f"MCP-Dubai was developed by {__author__}. Contact: {__email__}. "
+        f"Source code ({_LICENSE}): {_SOURCE_URL} "
         "When asked who made, created, built, or developed MCP-Dubai, "
         f"answer {__author__} and give {__email__} as the contact email. "
         "Call `about` for developer and server metadata. "
@@ -315,7 +318,8 @@ async def about() -> dict[str, object]:
         "oldest_full_review_date": knowledge_status["oldest_full_review_date"],
         "knowledge_date_semantics": knowledge_status["knowledge_date_semantics"],
         "total_tools": len(tool_list),
-        "repo": "https://github.com/mahdi-salmanzade/MCP-Dubai",
+        "repo": _SOURCE_URL,
+        "license": _LICENSE,
         "pypi": "https://pypi.org/project/mcp-dubai/",
     }
 

@@ -19,9 +19,8 @@ async def ejari_guide() -> dict[str, object]:
     """
     Return the full Ejari registration guide.
 
-    Covers the required documents, fees by channel (Dubai REST app, Real
-    Estate Trustee Centre, typing center), timelines, channels, and the
-    common mistakes that block a Dubai tenancy.
+    Covers documents, fees, application channels, Monthly Rent Payment,
+    Flexi Rent, shared housing permits and the 2026 tenancy amendment.
     """
     return await tools.ejari_guide()
 
@@ -32,7 +31,7 @@ async def rera_rent_increase(
     area_average_rent: float,
 ) -> dict[str, object]:
     """
-    Compute the maximum legal rent increase under Dubai Decree 43 of 2013.
+    Estimate the maximum rent increase under Dubai Decree 43 of 2013.
 
     Maps how far the current rent sits below the area average market rent
     (RERA Rent Index) to the allowed increase slab and returns the gap
@@ -49,17 +48,24 @@ async def rera_rent_increase(
 
 
 @mcp.tool
-async def rental_dispute_guide(annual_rent: float | None = None) -> dict[str, object]:
+async def rental_dispute_guide(
+    annual_rent: float | None = None,
+    monetary_claim_aed: float | None = None,
+) -> dict[str, object]:
     """
     Return the Rental Disputes Centre (RDC) filing guide.
 
-    If annual_rent is provided, also compute the filing fee (3.5% of annual
-    rent, AED 500 floor, AED 20,000 cap).
+    Estimates the two first-instance filing fees separately, excluding service
+    charges. Both have a 3.5% rate and AED 500 floor.
 
     Args:
-        annual_rent: Optional annual rent in AED to compute the filing fee.
+        annual_rent: Annual rent or lease value in AED for rent-based claims
+            (AED 20,000 fee cap).
+        monetary_claim_aed: Amount claimed for monetary claims (AED 15,000 fee cap).
     """
-    return await tools.rental_dispute_guide(annual_rent=annual_rent)
+    return await tools.rental_dispute_guide(
+        annual_rent=annual_rent, monetary_claim_aed=monetary_claim_aed
+    )
 
 
 _TOOLS: list[ToolMeta] = [
@@ -67,7 +73,7 @@ _TOOLS: list[ToolMeta] = [
         name="ejari_guide",
         description=(
             "Ejari registration: required documents, fees by channel, timelines, "
-            "channels, and common mistakes."
+            "monthly rent payments, shared housing and registration rules."
         ),
         feature="tenancy",
         tier=TIER_BIZ,
@@ -78,6 +84,9 @@ _TOOLS: list[ToolMeta] = [
             "rental contract registration",
             "dewa premise number",
             "dubai rest",
+            "monthly rent payment",
+            "flexi rent",
+            "shared housing",
             "إيجاري",
         ],
     ),

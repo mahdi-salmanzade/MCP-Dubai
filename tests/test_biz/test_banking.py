@@ -79,7 +79,30 @@ class TestBankRecommendation:
         data = result["data"]
         assert isinstance(data, dict)
         assert all(bank["min_balance_aed"] == 0 for bank in data["banks"])
-        assert "adib" not in {bank["id"] for bank in data["banks"]}
+        ids = {bank["id"] for bank in data["banks"]}
+        assert {"adib", "adcb", "zand", "ruya"} <= ids
+        assert ids.isdisjoint({"standard_chartered", "citi", "liv", "hsbc"})
+
+    @pytest.mark.asyncio
+    async def test_matrix_distinguishes_products_and_relationship_requirements(self) -> None:
+        result = await tools.list_banks()
+        banks = {b["id"]: b for b in result["data"]["banks"]}
+        for bank in banks.values():
+            if bank["min_balance_aed"] is not None:
+                assert bank["pricing_verified_as_of"] and bank["source_urls"]
+                assert bank["monthly_fee_scope"]
+        assert banks["ruya"]["monthly_fee_aed"] == 79
+        assert banks["zand"]["monthly_fee_aed"] == 210
+        assert banks["adcb"]["monthly_fee_aed"] == 125
+        assert banks["fab"]["min_balance_aed"] == 10000
+        assert banks["cbd"]["min_balance_aed"] == 100000
+        assert banks["hsbc"]["min_balance_aed"] == 20000
+        assert banks["hsbc"]["relationship_balance_aed"] == 100000
+        for budget, expected in [(20000, []), (100000, ["hsbc"])]:
+            options = await tools.bank_recommendation(
+                tier="international", budget_min_balance_aed=budget
+            )
+            assert [bank["id"] for bank in options["data"]["banks"]] == expected
 
     @pytest.mark.asyncio
     async def test_negative_balance_budget_is_rejected(self) -> None:
@@ -178,6 +201,12 @@ class TestDulEligibility:
         assert data["eligible"] is False
 
     @pytest.mark.asyncio
+    @pytest.mark.parametrize("bank", ["First Abu Dhabi Bank", "Commercial Bank of Dubai", "EDB"])
+    async def test_full_bank_names_match_dul_announcement(self, bank: str) -> None:
+        result = await tools.dul_eligibility(bank_id=bank)
+        assert result["data"]["bank_status"] == "integrated"
+
+    @pytest.mark.asyncio
     async def test_summary_lists_integrated_banks_and_caveat(self) -> None:
         result = await tools.dul_eligibility()
         data = result["data"]
@@ -200,8 +229,8 @@ class TestKnowledge:
         result = await tools.list_banks()
         knowledge = result["knowledge"]
         assert isinstance(knowledge, dict)
-        assert knowledge["knowledge_date"] == "2026-10-20"
-        assert knowledge["previous_knowledge_date"] == "2026-09-28"
+        assert knowledge["knowledge_date"] == "2026-12-29"
+        assert knowledge["previous_knowledge_date"] == "2026-10-20"
         assert "Mashreq NEOBiz" in knowledge["last_refresh_scope"]
         assert knowledge["volatility"] == "medium"
 

@@ -9,6 +9,19 @@ from mcp_dubai.biz.tax_compliance import tools
 
 class TestCorporateTaxEstimate:
     @pytest.mark.asyncio
+    async def test_exemption_windows_and_tax_credit_scope(self) -> None:
+        data = (await tools.corporate_tax_estimate(1_000_000))["data"]
+        exemption = data["exemption_applications"]
+        assert exemption["registration_categories"] == ["e", "f", "g", "h", "i"]
+        assert exemption["application_categories"] == ["f", "g", "h", "i"]
+        assert "90 federal business days" in exemption["normal_application_window"]
+        assert "nine months" in exemption["annual_declaration"]
+        assert data["filing"]["current_cycle"]["return_and_payment_due"] == "2027-09-30"
+        assert data["rd_tax_credit"]["refundable"] is False
+        assert [b["rate_pct"] for b in data["rd_tax_credit"]["bands"]] == [15, 35, 50]
+        assert "Excludes tax credits" in data["estimate_scope"]
+
+    @pytest.mark.asyncio
     async def test_below_threshold_zero_tax(self) -> None:
         result = await tools.corporate_tax_estimate(annual_taxable_income_aed=300000)
         data = result["data"]
@@ -270,9 +283,9 @@ class TestEInvoicing:
         register = data["asp_register"]
         assert isinstance(register, dict)
         assert register["pre_approved_provider_count"] is None
-        assert register["accredited_provider_count"] == 92
-        assert register["under_final_assessment_count"] == 0
-        assert register["as_of"] == "2026-12-21"
+        assert register["accredited_provider_count"] == 93
+        assert register["under_final_assessment_count"] is None
+        assert register["as_of"] == "2026-12-29"
         assert register["register_url"] == (
             "https://mof.gov.ae/en/about-us/initiatives/einvoicing/"
             "einvoicing-accredited-service-providers-asps/"
@@ -294,6 +307,10 @@ class TestEInvoicing:
         assert isinstance(amendments, dict)
         assert amendments["effective_from"] == "2026-10-01"
         assert any("tax group" in c for c in amendments["changes"])
+        operational = data["operational_deadlines"]
+        assert "14 calendar days" in operational["vat_registered"]
+        assert "14 business days" in operational["other_issuers"]
+        assert "five business days" in operational["asp_notice"]
         december = data["amendments_december_2026"]
         assert december["law"] in data["legislation"]
         assert december["effective_from"] is None
@@ -364,9 +381,9 @@ class TestKnowledge:
         knowledge = result["knowledge"]
         assert isinstance(knowledge, dict)
         assert knowledge["volatility"] == "high"
-        assert knowledge["knowledge_date"] == "2026-12-21"
-        assert knowledge["previous_knowledge_date"] == "2026-12-12"
-        assert knowledge["full_review_date"] == "2026-10-20"
+        assert knowledge["knowledge_date"] == "2026-12-29"
+        assert knowledge["previous_knowledge_date"] == "2026-12-21"
+        assert knowledge["full_review_date"] == "2026-12-29"
         assert "Ministerial Decision 269 of 2026" in knowledge["last_refresh_scope"]
 
     def test_registers_with_knowledge_registry(self) -> None:
@@ -390,7 +407,7 @@ class TestCuratedPackAugust2026:
 
     def test_knowledge_date_bumped(self) -> None:
         data = self._data()
-        assert data["knowledge_date"] == "2026-12-21"
+        assert data["knowledge_date"] == "2026-12-29"
 
     def test_tax_procedures_fdl_17_2025(self) -> None:
         data = self._data()
@@ -542,3 +559,78 @@ class TestSeptemberCorrectness:
         assert result["data"]["registration"] == expected
         assert "next-30-days" in result["data"]["assessment_scope"]
         assert len(result["data"]["directives_2026"]["directives"]) == 8
+
+
+class TestDecemberTaxDecisions:
+    @pytest.mark.parametrize("day,active", [("2026-12-31", False), ("2027-01-01", True)])
+    async def test_year_end_credit_deadline_and_cash_rule(
+        self, monkeypatch: pytest.MonkeyPatch, day: str, active: bool
+    ) -> None:
+        from datetime import date
+
+        monkeypatch.setattr(tools, "uae_today", lambda: date.fromisoformat(day))
+        data = (await tools.vat_filing_calendar(500_000))["data"]
+        assert data["cash_input_tax_limits"]["applies_to_supplies_dated_today"] is active
+        assert data["refunds_and_credit_balances"]["transitional_deadline_passed"] is active
+
+    async def test_medical_products_and_future_cash_rules(self) -> None:
+        data = (await tools.vat_filing_calendar(500_000))["data"]
+        assert data["medical_products_zero_rate"]["effective_from"] == "2026-10-01"
+        limits = data["cash_input_tax_limits"]
+        assert limits["applies_to_supplies_from"] == "2027-01-01"
+        assert limits["per_supply_aed"] == 100_000
+        assert limits["aggregate_aed"] == 1_000_000
+        assert limits["consecutive_months"] == 12
+        assert "below AED 10,000" in data["supply_verification_2026"]["exception"]
+        assert data["filing_deadline_days_after_period_end"] == 28
+
+    async def test_related_party_and_pillar_two_updates(self) -> None:
+        data = (await tools.corporate_tax_estimate(375_001))["data"]
+        assert data["total_corporate_tax_aed"] == 0.09
+        assert data["related_party_revenue"]["issued_on"] == "2026-12-18"
+        assert "every previous tax period" in data["small_business_relief"]["summary"]
+        dmtt = data["pillar_two_dmtt"]
+        filing = dmtt["information_return"]
+        assert filing["deadline_months"] == 15
+        assert filing["first_transition_year_deadline_months"] == 18
+        cbcr = dmtt["amendments_2026"]["transitional_cbcr_safe_harbour"]
+        assert cbcr["start_before"] == "2028-01-01"
+        assert cbcr["end_before"] == "2029-07-01"
+
+    async def test_qfzp_fils_and_mainland_input(self) -> None:
+        data = (await tools.corporate_tax_estimate(101, True, 35))["data"]
+        assert data["qualifying_income_aed"] == 35.35
+        assert data["non_qualifying_income_aed"] == 65.65
+        assert data["total_corporate_tax_aed"] == 5.91
+        assert not (await tools.corporate_tax_estimate(101, False, 35))["success"]
+
+    @pytest.mark.parametrize(
+        "tax_type,days,count",
+        [("vat", 31, 1), ("excise", 32, 2), ("corporate", 31, 2), ("corporate", 62, 3)],
+    )
+    async def test_month_without_31st(self, tax_type: str, days: int, count: int) -> None:
+        # First charge on May 31. The second is June 30 for corporate tax,
+        # July 1 for VAT or excise. The original anniversary returns on July 31.
+        result = await tools.late_payment_penalty_estimate(1200, days, tax_type, "2026-05-30")
+        data = result["data"]
+        assert data["months_charged"] == count
+        assert data["estimated_penalty_aed"] == 14 * count
+
+    async def test_penalty_scope_and_ceiling(self) -> None:
+        result = await tools.late_payment_penalty_estimate(1000, 6000)
+        assert result["data"]["estimated_penalty_aed"] == 2000
+        for bad in ("2026-13-02", "2026-04-13", "20260501"):
+            result = await tools.late_payment_penalty_estimate(1000, 1, due_date=bad)
+            assert not result["success"]
+        assert not (await tools.late_payment_penalty_estimate(100, 2, "unknown"))["success"]
+
+    async def test_einvoicing_mandatory_phase_changes_by_business_band(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        from datetime import date
+
+        monkeypatch.setattr(tools, "uae_today", lambda: date(2027, 1, 1))
+        now = (await tools.einvoicing_timeline())["data"]["what_to_do_now"]
+        assert "began on 2027-01-01" in now[0]
+        assert "by 2027-03-31" in now[1]
+        assert "before their first invoice" in now[-1]

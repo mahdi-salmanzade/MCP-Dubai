@@ -21,7 +21,8 @@ async def dld_search_transactions(
     limit: int = 100,
 ) -> dict[str, object]:
     """
-    Search Dubai Land Department real estate sale transactions.
+    Search Dubai Land Department property transactions, including sales and mortgages.
+    Check the transaction group before computing sale prices.
 
     Tier 1 tool. Requires Dubai Pulse credentials. Returns a structured
     error if MCP_DUBAI_PULSE_CLIENT_ID and MCP_DUBAI_PULSE_CLIENT_SECRET
@@ -76,7 +77,7 @@ async def dld_lookup_broker(
 _TOOLS: list[ToolMeta] = [
     ToolMeta(
         name="dld_search_transactions",
-        description="Search Dubai Land Department real estate sale transactions via Dubai Pulse.",
+        description="Search Dubai Land Department property transactions including sales and mortgages.",
         feature="dld",
         tier=TIER_DUBAI_PULSE,
         requires_auth=True,

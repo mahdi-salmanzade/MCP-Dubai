@@ -15,10 +15,15 @@ from mcp_dubai._shared.knowledge import register_domain_knowledge
 from mcp_dubai._shared.schemas import KnowledgeMetadata, ToolResponse
 
 KNOWLEDGE: KnowledgeMetadata = KnowledgeMetadata(
-    knowledge_date="2026-04-13",
-    full_review_date="2026-04-13",
+    knowledge_date="2026-12-29",
+    full_review_date="2026-12-29",
+    previous_knowledge_date="2026-04-13",
+    last_refresh_scope=(
+        "Reviewed the bilingual templates and salutations. Distinguished ministerial "
+        "and diplomatic titles using the UAE Cabinet and Ministry of Foreign Affairs."
+    ),
     volatility="stable",
-    verify_at="https://u.ae",
+    verify_at="https://uaecabinet.ae/ar/cabinet-members",
     disclaimer=(
         "Templates use standard UAE business correspondence conventions. "
         "Verify any official titles or honorifics before sending to a "
@@ -33,21 +38,38 @@ register_domain_knowledge("arabic_writer", KNOWLEDGE)
 # Honorifics and salutations
 # ----------------------------------------------------------------------------
 
+_CABINET = "https://uaecabinet.ae/ar/cabinet-members?page=3"
+_DIPLOMATIC = "https://www.mofa.gov.ae/ar-ae/missions/beirut/the-embassy/about-the-ambassador"
+
 HONORIFICS: Final[dict[str, dict[str, str]]] = {
     "his_highness": {
         "en": "His Highness",
         "ar": "صاحب السمو",
-        "use_for": "Member of the ruling family of an emirate",
+        "use_for": "Only for a recipient officially styled His Highness (صاحب السمو)",
+    },
+    "minister_m": {
+        "en": "His Excellency",
+        "ar": "معالي",
+        "use_for": "Minister whose official Arabic title is معالي",
+        "source_url": _CABINET,
+    },
+    "minister_f": {
+        "en": "Her Excellency",
+        "ar": "معالي",
+        "use_for": "Female minister whose official Arabic title is معالي",
+        "source_url": _CABINET,
     },
     "his_excellency": {
         "en": "His Excellency",
         "ar": "سعادة",
-        "use_for": "Minister, ambassador, federal director general",
+        "use_for": "Ambassador or official styled سعادة",
+        "source_url": _DIPLOMATIC,
     },
     "her_excellency": {
         "en": "Her Excellency",
         "ar": "سعادة",
-        "use_for": "Female minister, ambassador, federal director general",
+        "use_for": "Female ambassador or official styled سعادة",
+        "source_url": _DIPLOMATIC,
     },
     "mr": {
         "en": "Mr.",
@@ -188,8 +210,7 @@ async def addressee_block(
                 "honorific": h,
                 "rtl_note": (
                     "When rendering the Arabic block in a document, set "
-                    "direction: rtl and align: right. Most word processors "
-                    "auto-detect."
+                    "direction: rtl and align: right."
                 ),
             },
             knowledge=KNOWLEDGE,
@@ -270,9 +291,9 @@ async def business_letter_template(
         f"[الفقرة الأولى من النص]\n\n"
         f"[الفقرة الثانية من النص]\n\n"
         f"{c['ar']}\n\n"
-        f"[{sender_name}]\n"
-        f"[{sender_title}]\n"
-        f"[{sender_org}]\n"
+        f"[{sender_name.strip('[]')}]\n"
+        f"[{sender_title.strip('[]')}]\n"
+        f"[{sender_org.strip('[]')}]\n"
     )
 
     return (
@@ -284,8 +305,7 @@ async def business_letter_template(
                 "rendering_tip": (
                     "For a side-by-side bilingual document, place the English "
                     "block in a left-to-right column and the Arabic block in a "
-                    "right-to-left column. Most UAE government letters use this "
-                    "format."
+                    "right-to-left column."
                 ),
                 "subject": {"en": subject, "ar": subject_ar_value},
                 "addressee": {"en": addressee_name, "honorific": h},

@@ -54,7 +54,7 @@ async def grant_programs(grant_type: str | None = None) -> dict[str, object]:
         grant_type: Optional type filter
             (accelerator_support_and_credit_guarantee, venture_fund,
             support_programs_and_loan_route,
-            interest_free_business_loans_and_nonfinancial_support).
+            business_loans_and_nonfinancial_support).
     """
     return await tools.grant_programs(grant_type=grant_type)
 

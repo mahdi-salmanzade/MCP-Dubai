@@ -1,4 +1,4 @@
-"""Confirmed RTA dataset slugs on Dubai Pulse (now the data.dubai gateway)."""
+"""RTA API slugs checked against data.dubai on 2026-12-29."""
 
 from __future__ import annotations
 
@@ -10,9 +10,8 @@ DATASETS: Final[dict[str, str]] = {
     "metro_stations": "rta_metro_stations-open-api",
     "bus_routes": "rta_bus_routes-open-api",
     "tram_stations": "rta_tram_stations-open-api",
-    "taxi": "rta_taxi-open-api",
-    "marine_transport": "rta_marine_transport-open-api",
     "salik_tariff": "rta_salik_tariff-open-api",
+    # Legacy archive identifier. The catalogue lists no query API for GTFS.
     "gtfs_static": "rta_gtfs-open",
 }
 
@@ -42,8 +41,8 @@ SALIK_VAT_NOTE: Final[dict[str, object]] = {
     ),
     "ramadan_precedent": (
         "During Ramadan 2026 the toll-free window was extended to 2am-7am "
-        "(normally 1am-6am) with peak pricing 9am-5pm; a similar shift is "
-        "expected each Ramadan."
+        "(normally 1am-6am) with peak pricing 9am-5pm; check Salik for the applicable "
+        "schedule each Ramadan."
     ),
     "source_urls": [
         "https://www.salik.ae/en/news/Salik-to-Apply-VAT-on-Toll-Tariffs-Starting-1-June-2026",
@@ -55,13 +54,18 @@ SALIK_VAT_NOTE: Final[dict[str, object]] = {
 # NOT yet in the stations dataset. Do not treat these as served stations.
 METRO_LINE_NOTES: Final[dict[str, str]] = {
     "blue_line": (
-        "Under construction (about 20% complete as of May 2026, tunnelling "
-        "started May 2026): 30 km, 14 stations, opening 2029-09-09. Not in "
-        "the stations dataset yet."
+        "RTA reported 29% completion on its project page checked 2026-12-29. "
+        "30 km and 14 stations. Target opening 2029-09-09. Under construction."
     ),
     "gold_line": (
         "Approved April 2026: 42 km, 18 stations, fully underground, Al "
-        "Ghubaiba to Jumeirah Golf Estates, opening 2032-09-09. Not in the "
+        "Ghubaiba to Jumeirah Golf Estates, target opening 2032-09-09. Not in the "
         "stations dataset yet."
     ),
+}
+
+
+METRO_LINE_SOURCES: Final[dict[str, str]] = {
+    "blue_line": "https://rta.ae/wps/portal/rta/ae/home/news-and-media/AllProjects/ongoing-project-details/dubai-metro-blue-line?projid=Dubai-Metro-Blue-Line",
+    "gold_line": "https://www.mediaoffice.ae/en/news/2026/april/22-04/mohammed-bin-rashid-approves-dubai-metro-gold-line",
 }

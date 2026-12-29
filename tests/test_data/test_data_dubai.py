@@ -181,8 +181,8 @@ class TestDataDubaiConstants:
         assert expected_catalog_base == DATA_DUBAI_CATALOG_BASE
 
     def test_current_catalog_verification_totals(self) -> None:
-        assert constants.CATALOG_VERIFIED_DATE == "2026-12-12"
-        assert constants.DATASET_COUNT == 646
+        assert constants.CATALOG_VERIFIED_DATE == "2026-12-29"
+        assert constants.DATASET_COUNT == 647
         assert constants.THEME_COUNT == 11
         assert constants.ISSUING_ENTITY_COUNT == 75
 

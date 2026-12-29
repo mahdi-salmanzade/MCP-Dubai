@@ -30,7 +30,7 @@ async def rent_estimate(
     bedrooms: str = "1BR",
 ) -> dict[str, object]:
     """
-    Annual rent range (AED) for an area and bedroom size.
+    Monthly snapshot of annual AED rent medians for new and renewed apartment leases.
 
     Args:
         area: Area name, case-insensitive (e.g. Dubai Marina, JLT, JVC).
@@ -45,13 +45,12 @@ async def dewa_bill_estimate(
     season: str = "summer",
 ) -> dict[str, object]:
     """
-    Typical monthly DEWA bill for a unit size, with the housing-fee
+    Illustrative electricity and water budget by unit size, with the housing-fee
     explanation and the electricity slab table.
 
     Args:
         unit_size: One of: studio, 1BR, 2BR, 3BR.
-        season: One of: summer, winter. Summer figures already reflect the
-            2.5x to 3.5x AC multiplier.
+        season: One of: summer, winter. Adds season-specific guidance.
     """
     return await tools.dewa_bill_estimate(unit_size=unit_size, season=season)
 
@@ -60,6 +59,7 @@ async def dewa_bill_estimate(
 async def salik_toll_estimate(
     time_of_day: str = "08:00",
     day: str = "weekday",
+    ramadan: bool = False,
 ) -> dict[str, object]:
     """
     Deterministic Salik toll (AED) for a time of day using the official
@@ -69,9 +69,10 @@ async def salik_toll_estimate(
     Args:
         time_of_day: 24-hour HH:MM, e.g. '08:00'.
         day: 'weekday' or 'sunday' (Sunday has a flat toll outside the free
-            window).
+            window). Check separate event and holiday announcements.
+        ramadan: Select Ramadan windows, with a 02:00 to 07:00 toll-free period.
     """
-    return await tools.salik_toll_estimate(time_of_day=time_of_day, day=day)
+    return await tools.salik_toll_estimate(time_of_day=time_of_day, day=day, ramadan=ramadan)
 
 
 @mcp.tool
@@ -88,7 +89,7 @@ async def grocery_estimate(household_size: str = "single") -> dict[str, object]:
 @mcp.tool
 async def school_fee_estimate(stage: str = "primary") -> dict[str, object]:
     """
-    British-curriculum annual school fee range plus the KHDA fee rules,
+    British-curriculum school fee sample plus the KHDA fee rules,
     including the 2026-27 fee freeze (no increase allowed that year).
 
     Args:
@@ -129,7 +130,7 @@ _TOOLS: list[ToolMeta] = [
     ),
     ToolMeta(
         name="rent_estimate",
-        description="Annual rent range in AED by Dubai area and bedroom size.",
+        description="Annual new and renewal rent medians by Dubai area and apartment size.",
         feature="cost_of_living",
         tier=TIER_BIZ,
         tags=[
@@ -149,7 +150,7 @@ _TOOLS: list[ToolMeta] = [
     ),
     ToolMeta(
         name="dewa_bill_estimate",
-        description="Typical monthly DEWA bill, housing fee, and electricity slabs.",
+        description="Illustrative monthly DEWA budget, housing fee and official tariff slabs.",
         feature="cost_of_living",
         tier=TIER_BIZ,
         tags=[
@@ -167,7 +168,7 @@ _TOOLS: list[ToolMeta] = [
     ToolMeta(
         name="salik_toll_estimate",
         description=(
-            "Deterministic Salik road toll by time of day using the 2025 windows, "
+            "Salik road toll by time of day using standard or Ramadan windows, "
             "VAT-inclusive from June 2026."
         ),
         feature="cost_of_living",
@@ -180,6 +181,7 @@ _TOOLS: list[ToolMeta] = [
             "gate",
             "peak",
             "off-peak",
+            "ramadan",
             "driving",
             "transport",
         ],

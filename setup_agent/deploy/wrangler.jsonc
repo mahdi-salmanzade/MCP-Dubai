@@ -1,0 +1,10 @@
+{
+  "name": "mindzone-dubai-setup-agent",
+  "main": "edge.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "dubai.mindzone.tech", "custom_domain": true }],
+  "assets": { "directory": "../static", "binding": "ASSETS", "run_worker_first": true },
+  "observability": { "enabled": false }
+}

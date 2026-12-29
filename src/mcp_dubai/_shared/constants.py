@@ -31,7 +31,7 @@ PACKAGE_VERSION: str = _read_package_version()
 # ----------------------------------------------------------------------------
 # Bumped when at least one curated knowledge source is materially re-verified.
 # Consumers must inspect per-domain dates through get_knowledge_status().
-KNOWLEDGE_DATE: str = "2026-12-21"
+KNOWLEDGE_DATE: str = "2026-12-29"
 
 
 # ----------------------------------------------------------------------------
@@ -120,6 +120,7 @@ UAE_ICAO_CODES: tuple[str, ...] = (
     "OMAA",  # Zayed International Airport
     "OMAL",  # Al Ain International
     "OMRK",  # Ras Al Khaimah International
+    "OMFJ",  # Fujairah International
 )
 
 # ----------------------------------------------------------------------------

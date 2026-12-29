@@ -127,6 +127,7 @@ async def rta_search_metro_stations(
                 "count": len(records),
                 "stations": records,
                 "upcoming_line_notes": constants.METRO_LINE_NOTES,
+                "upcoming_line_sources": constants.METRO_LINE_SOURCES,
             },
             source=_SOURCE,
             retrieved_at=now_iso(),
@@ -197,9 +198,8 @@ async def rta_salik_tariff() -> dict[str, object]:
     AED 6.30); the response carries a `vat` block with the VAT-inclusive
     amounts because dataset rows may still show pre-VAT base amounts.
 
-    NOTE: This is the only Salik dataset publicly available. Account
-    balances, trip history, and violations are NOT exposed via any
-    public API and are deliberately not built (see DISCLAIMER.md).
+    The dataset contains month-by-month tariffs. This tool does not
+    look up individual accounts.
     """
     fail = _availability_check()
     if fail is not None:
@@ -222,9 +222,8 @@ async def rta_salik_tariff() -> dict[str, object]:
                 "tariff": records,
                 "vat": constants.SALIK_VAT_NOTE,
                 "warning": (
-                    "Only Salik tariff is public. Account balances, trips, and "
-                    "violations are NOT available via any public API. Use the "
-                    "Smart Salik mobile app for those."
+                    "Check the reporting year and month before using a tariff. "
+                    "For personal balances, trips and violations use Smart Salik."
                 ),
             },
             source=_SOURCE,
@@ -240,19 +239,21 @@ async def rta_gtfs_static_url() -> dict[str, object]:
 
     The anonymous Dubai Pulse archive failed the latest download check.
     This tool returns the recorded URL and its last verified build details.
-    The separate query API requires OAuth credentials.
+    The catalogue did not list a query endpoint for GTFS.
 
-    NOTE: There is no GTFS-RT (real-time) feed for Dubai RTA.
+    RTA uses GTFS-RT for Google Maps. An anonymous feed URL is unverified.
     """
     return (
         ToolResponse[dict[str, object]]
         .ok(
             {
                 "download_url": RTA_GTFS_DOWNLOAD_URL,
+                "catalogue_url": "https://data.dubai/o/c/datasets/464468",
+                "timetable_url": "https://www.rta.ae/wps/portal/rta/ae/public-transport/timetable",
                 "download_auth_required": False,
                 "availability_note": (
                     "The anonymous download redirected to the www host and returned "
-                    "HTTP 500 on 2026-12-12 and 2026-12-21. It worked on 2026-11-26. "
+                    "HTTP 500 on 2026-12-12, 2026-12-21 and 2026-12-29. It worked on 2026-11-26. "
                     "This helper returns the recorded URL without probing availability."
                 ),
                 "archive_format": "7z",
@@ -273,8 +274,17 @@ async def rta_gtfs_static_url() -> dict[str, object]:
                     "before relying on schedule data."
                 ),
                 "dubai_pulse_dataset": constants.DATASETS["gtfs_static"],
-                "query_api_auth_required": True,
-                "gtfs_realtime_available": False,
+                "query_api_auth_required": None,
+                "query_api_note": "No GTFS query endpoint listed in data.dubai on 2026-12-29.",
+                "gtfs_realtime_available": None,
+                "gtfs_realtime_note": (
+                    "RTA supplies real-time bus updates to Google Maps using GTFS-RT. "
+                    "No public feed URL was verified for direct use on 2026-12-29."
+                ),
+                "gtfs_realtime_source_url": (
+                    "https://www.rta.ae/wps/portal/rta/ae/home/news-and-media/all-news/"
+                    "NewsDetails/running-real-time-updates-of-bus-timetables-on-google-maps"
+                ),
                 "dead_sources": [
                     {
                         "url": constants.GTFS_TRANSITLAND_MIRROR_DEAD,

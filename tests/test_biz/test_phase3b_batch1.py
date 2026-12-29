@@ -189,7 +189,8 @@ class TestFunding:
         assert data["count"] >= 3
 
     @pytest.mark.asyncio
-    async def test_current_hub71_and_in5_records(self) -> None:
+    async def test_current_hub71_and_in5_records(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setattr(funding_tools, "uae_today", lambda: date(2026, 12, 29))
         result = await funding_tools.accelerator_search()
         data = result["data"]
         assert isinstance(data, dict)
@@ -209,6 +210,23 @@ class TestFunding:
 
         excluded = {item["name"] for item in data["excluded_with_reason"]}
         assert {"AREA 2071", "AstroLabs"}.issubset(excluded)
+        difc = accelerators["difc_innovation_hub"]["pricing_snapshot"]
+        assert difc["registration_fee_usd"] == 100
+        assert difc["flexi_desk_usd_per_month_excluding_vat"] == 500
+        assert difc["innovation_licence_usd_per_year"] == 1500
+
+    @pytest.mark.parametrize(
+        ("month", "status"), [(2, "check_deadline"), (3, "deadline_passed"), (1, "open")]
+    )
+    async def test_hub71_month_only_deadline(
+        self, month: int, status: str, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        monkeypatch.setattr(funding_tools, "uae_today", lambda: date(2027, month, 1))
+        data = (await funding_tools.accelerator_search(location="Abu Dhabi"))["data"]
+        assert isinstance(data, dict)
+        cohort = data["accelerators"][0]["current_cohort"]
+        assert cohort["application_deadline_status"] == status
+        assert cohort["application_deadline"] == "2027-02"
 
     @pytest.mark.asyncio
     async def test_mbrif_and_dfdf_are_correctly_characterized(self) -> None:
@@ -224,8 +242,13 @@ class TestFunding:
         assert dfdf["fund_size_aed"] == 1_000_000_000
         assert dfdf["latest_dated_report_snapshot"]["total_investments"] == 30
         assert dfdf["latest_dated_report_snapshot"]["publication_date"] == "2026-07-20"
-        assert dfdf["current_portfolio_listing_snapshot"]["listed_entities"] == 40
-        assert dfdf["current_portfolio_listing_snapshot"]["verified_as_of"] == "2026-11-26"
+        listing = dfdf["current_portfolio_listing_snapshot"]
+        assert listing["listed_entities"] == 41
+        assert listing["direct_investments"] + listing["fund_of_funds"] == 41
+        assert listing["fund_of_funds"] == 19
+        assert dfdf["homepage_snapshot"]["fund_of_funds"] == 20
+        assert dfdf["red_glass_ventures"]["commitment_amount_usd"] is None
+        assert listing["verified_as_of"] == "2026-12-29"
         assert "commitments_aed" not in dfdf
         assert dfdf["url"] == "https://dfdf.vc/"
 
@@ -233,7 +256,19 @@ class TestFunding:
     async def test_grant_programs_rejects_unknown_type(self) -> None:
         result = await funding_tools.grant_programs(grant_type="loan_grant")
         assert result["success"] is False
-        assert "interest_free_business_loans" in str(result["error"])
+        assert "business_loans_and_nonfinancial_support" in str(result["error"])
+
+    async def test_khalifa_legacy_filter_does_not_promise_free_financing(self) -> None:
+        key = "business_loans_and_nonfinancial_support"
+        for lookup in (key, "interest_free_" + key):
+            data = (await funding_tools.grant_programs(lookup))["data"]
+            assert isinstance(data, dict)
+            assert data["count"] == 1
+            fund = data["grants"][0]
+            assert fund["id"] == "khalifa_fund"
+            assert fund["type"] == key
+            assert fund["interest_rate_verified"] is False
+            assert "interest-free" not in fund["funding_type"]
 
     @pytest.mark.asyncio
     async def test_repaired_vc_urls_and_knowledge_date(self) -> None:
@@ -243,8 +278,8 @@ class TestFunding:
         vcs = {v["id"]: v for v in data["vcs"]}  # type: ignore[union-attr]
         assert vcs["wamda_capital"]["url"] == "https://wamdacapital.com/"
         assert vcs["shorooq"]["url"] == "https://www.shorooq.com/"
-        assert funding_tools.KNOWLEDGE.knowledge_date == "2026-11-26"
-        assert funding_tools.KNOWLEDGE.full_review_date == "2026-11-26"
+        assert funding_tools.KNOWLEDGE.knowledge_date == "2026-12-29"
+        assert funding_tools.KNOWLEDGE.full_review_date == "2026-12-29"
         assert "Cohort 21" in str(funding_tools.KNOWLEDGE.last_refresh_scope)
 
 

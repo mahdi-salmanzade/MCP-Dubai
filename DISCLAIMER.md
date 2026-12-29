@@ -33,7 +33,7 @@ Upstream APIs change, and curated business facts can become stale as laws, fees,
 
 ## 5. No warranty (in plain English)
 
-This software is provided **"as is"**, under the MIT License. It might have bugs. It might go down. It might give you the wrong answer. Use it at your own risk, and don't build life-or-death systems on top of it without independent verification. We're not liable for anything that happens as a result of using it.
+This software is provided **"as is"** under the [GNU Affero General Public License version 3 only](LICENSE). It might have bugs. It might go down. It might give you the wrong answer. Use it at your own risk, and don't build life-or-death systems on top of it without independent verification. We're not liable for anything that happens as a result of using it.
 
 Curated business, tax, legal, funding, intellectual-property, visa, tenancy, and cost-of-living content is general information, not legal, tax, financial, investment, or professional advice.
 

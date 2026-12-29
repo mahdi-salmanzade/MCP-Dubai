@@ -69,7 +69,7 @@ class TestIpTrademark:
         assert gcc["new_unitary_gcc_applications_accepted"] is False
         assert gcc["unitary_filing_stopped_on"] == "2021-01-06"
         assert "UAE national route" in gcc["uae_filing_note"]
-        assert ip_tools.KNOWLEDGE.full_review_date == "2026-10-13"
+        assert ip_tools.KNOWLEDGE.full_review_date == "2026-12-29"
 
     @pytest.mark.parametrize("ip_type", ["patent", "industrial_design"])
     async def test_industrial_property_exemptions(self, ip_type: str) -> None:
@@ -149,8 +149,12 @@ class TestCreateApps:
         categories = championship["categories"]
         assert isinstance(categories, list)
         assert len(categories) == 4
-        for cat in categories:
-            assert cat["winner_prize_usd"] == 150000
+        assert all("winner_prize_usd" not in cat for cat in categories)
+        assert championship["previous_cycle_2025"]["winner_prize_usd_per_category"] == 150000
+        record = data["initiative"]["track_record"]
+        assert record["applications_total"] == 15564
+        assert record["apps_launched_qualifier"] == "more_than"
+        assert record["apps_launched"] == 140
 
     @pytest.mark.asyncio
     async def test_cycle_3_structured_timeline(self) -> None:
@@ -202,7 +206,9 @@ class TestCreateApps:
             p for p in data["all_programs"] if p["id"] == "create_ai_agents_championship"
         )
         assert data["submission_guide"]["application_url"] == successor["url"]
-        assert successor["registration_close_official_page"] == "2027-01"
+        assert successor["registration_close_official_page"] == "2026-12-28"
+        assert successor["registration_status"] == "closed"
+        assert successor["submission_window"]["end"] == "2027-01-04"
         assert successor["indicative_timeline"]["tech_accelerator_starts"] == "2027-01"
         assert "fully functional" in successor["grand_final_requirement"]
 

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from mcp_dubai._shared.constants import uae_today
 from mcp_dubai._shared.knowledge import register_domain_knowledge
 from mcp_dubai._shared.schemas import KnowledgeMetadata, ToolResponse
 from mcp_dubai.biz._data.loader import extract_knowledge, load_data_file
@@ -37,10 +38,30 @@ VALID_SECTORS = {
 }
 VALID_GRANT_TYPES = {
     "accelerator_support_and_credit_guarantee",
-    "interest_free_business_loans_and_nonfinancial_support",
+    "business_loans_and_nonfinancial_support",
     "support_programs_and_loan_route",
     "venture_fund",
 }
+
+
+def _cohort_status(record: dict[str, Any]) -> dict[str, Any]:
+    cohort = record.get("current_cohort")
+    if not cohort or cohort.get("application_deadline_status") != "open":
+        return record
+    # Hub71 publishes only a month. Do not assume the cohort accepts entries
+    # until the last day or carry the open flag into the following month.
+    if cohort.get("application_deadline_precision") != "month":
+        return record
+    today = uae_today().isoformat()
+    month = today[:7]
+    deadline = cohort["application_deadline"]
+    if month < deadline:
+        return record
+    status = "check_deadline" if month == deadline else "deadline_passed"
+    return {
+        **record,
+        "current_cohort": {**cohort, "application_deadline_status": status, "status_as_of": today},
+    }
 
 
 async def accelerator_search(
@@ -79,7 +100,7 @@ async def accelerator_search(
             if location.lower() not in acc_loc:
                 continue
 
-        matching.append(acc)
+        matching.append(_cohort_status(acc))
 
     return (
         ToolResponse[dict[str, object]]
@@ -179,10 +200,13 @@ async def grant_programs(
         grant_type: Optional filter, e.g.,
             "accelerator_support_and_credit_guarantee", "venture_fund",
             "support_programs_and_loan_route", or
-            "interest_free_business_loans_and_nonfinancial_support".
+            "business_loans_and_nonfinancial_support".
     """
     grants = _list("grants")
     matching = grants
+    # Accept the previous Khalifa Fund lookup key without promising a zero rate.
+    if grant_type == "interest_free_business_loans_and_nonfinancial_support":
+        grant_type = "business_loans_and_nonfinancial_support"
     if grant_type:
         if grant_type not in VALID_GRANT_TYPES:
             return (
@@ -204,6 +228,7 @@ async def grant_programs(
                 "count": len(matching),
                 "grants": matching,
                 "filter": {"grant_type": grant_type},
+                "funding_types_note": _DATA["government_programs_note"],
                 "warning": (
                     "MBRIF's Innovation Accelerator provides no direct funding. "
                     "Its separate Guarantee Scheme facilitates bank finance "

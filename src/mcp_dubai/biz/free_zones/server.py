@@ -53,8 +53,8 @@ async def compare_free_zones(
 
     Args:
         activity: Optional activity description (informational).
-        budget_aed: Filter to free zones with initial license at or under this.
-        visa_count: Minimum visa quota required.
+        budget_aed: Ceiling on disclosed first-year costs. Excludes historical and unpriced plans.
+        visa_count: Requested quota. A null maximum requires confirmation.
         needs_physical_office: True to exclude virtual-only zones.
         sector: Optional sector substring filter (e.g., "tech", "healthcare").
         limit: Maximum results (1 to 50).
@@ -95,7 +95,7 @@ _TOOLS: list[ToolMeta] = [
         description=(
             "Compare and rank Dubai free zones for a specific budget, visa "
             "count, sector, and office requirement. Returns a shortlist with "
-            "cost, bank acceptance, and best-for tags."
+            "published or historical costs, package scope and quota notes."
         ),
         feature="free_zones",
         tier=TIER_BIZ,
