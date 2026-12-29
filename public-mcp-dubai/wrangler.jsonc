@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "mcp-dubai-public",
+  "main": "dist/worker.js",
+  "compatibility_date": "2026-10-02",
+  "workers_dev": true,
+  "no_bundle": true,
+  "find_additional_modules": false,
+  "build": {
+    "command": "npm run build",
+    "watch_dir": [
+      "src",
+      "scripts",
+      "../src/mcp_dubai/biz/_data",
+      "../ae.svg"
+    ]
+  },
+  "observability": {
+    "enabled": false
+  },
+  "keep_vars": true
+}

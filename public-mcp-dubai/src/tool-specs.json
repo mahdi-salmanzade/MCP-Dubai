@@ -1,0 +1,548 @@
+[
+  {
+    "name": "list_banks",
+    "description": "List UAE banking references with account and relationship balances, plan fees, payment gateways and regulator guidance. This reference snapshot includes review dates and verification links. Confirm current terms and eligibility with the authority or provider.",
+    "feature": "banking",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "name": "list_banks",
+      "description": "List UAE banking references with account and relationship balances, plan fees, payment gateways and regulator guidance.",
+      "feature": "banking",
+      "tier": 2,
+      "tags": [
+        "bank",
+        "banks",
+        "list",
+        "uae",
+        "business banking",
+        "all"
+      ]
+    }
+  },
+  {
+    "name": "bank_details",
+    "description": "Get the full curated record for a specific UAE business bank. Uses a bundled reference snapshot; show review dates and verify_at links. It does not fetch live records, apply for services, or determine final eligibility.",
+    "feature": "banking",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "bank_id": {
+          "type": "string",
+          "maxLength": 240
+        }
+      },
+      "required": [
+        "bank_id"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "name": "bank_details",
+      "description": "Get the full curated record for a specific UAE business bank.",
+      "feature": "banking",
+      "tier": 2,
+      "tags": [
+        "bank",
+        "details",
+        "lookup",
+        "wio",
+        "mashreq",
+        "rakbank",
+        "fab",
+        "enbd"
+      ]
+    }
+  },
+  {
+    "name": "bank_recommendation",
+    "description": "Compare UAE business banks by industry, account and relationship balance requirements, and estimated onboarding speed. This reference snapshot includes review dates and verification links. Confirm current terms and eligibility with the authority or provider.",
+    "feature": "banking",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "industry": {
+          "type": "string",
+          "default": "general",
+          "maxLength": 240
+        },
+        "budget_min_balance_aed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "speed_priority": {
+          "type": "boolean",
+          "default": false
+        },
+        "tier": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "is_high_risk": {
+          "type": "boolean",
+          "default": false
+        },
+        "limit": {
+          "type": "integer",
+          "default": 5
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "name": "bank_recommendation",
+      "description": "Compare UAE business banks by industry, account and relationship balance requirements, and estimated onboarding speed.",
+      "feature": "banking",
+      "tier": 2,
+      "tags": [
+        "bank",
+        "recommend",
+        "open account",
+        "business banking",
+        "best bank",
+        "fastest bank",
+        "cheap bank",
+        "wio",
+        "mashreq",
+        "uae"
+      ]
+    }
+  },
+  {
+    "name": "cost_of_living_overview",
+    "description": "Review Dubai costs, including sample monthly budgets based on Dubai Marina rent medians, housing fees, utilities, groceries and one nol pass. This reference snapshot includes review dates and verification links. Confirm current terms and eligibility with the authority or provider.",
+    "feature": "cost_of_living",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "name": "cost_of_living_overview",
+      "description": "Review Dubai costs, including sample monthly budgets based on Dubai Marina rent medians, housing fees, utilities, groceries and one nol pass.",
+      "feature": "cost_of_living",
+      "tier": 2,
+      "tags": [
+        "cost of living",
+        "تكلفة المعيشة",
+        "budget",
+        "monthly budget",
+        "expenses",
+        "dubai",
+        "expat",
+        "overview"
+      ]
+    }
+  },
+  {
+    "name": "rent_estimate",
+    "description": "Compare new and renewal annual rent medians in AED by Dubai area and bedroom size. This reference snapshot includes review dates and verification links. Confirm current terms and eligibility with the authority or provider.",
+    "feature": "cost_of_living",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "area": {
+          "type": "string",
+          "default": "Dubai Marina",
+          "maxLength": 240
+        },
+        "bedrooms": {
+          "type": "string",
+          "default": "1BR",
+          "maxLength": 240
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "name": "rent_estimate",
+      "description": "Compare new and renewal annual rent medians in AED by Dubai area and bedroom size.",
+      "feature": "cost_of_living",
+      "tier": 2,
+      "tags": [
+        "rent",
+        "إيجار",
+        "rental",
+        "apartment",
+        "studio",
+        "1BR",
+        "2BR",
+        "dubai marina",
+        "jlt",
+        "jvc",
+        "downtown",
+        "smart rental index"
+      ]
+    }
+  },
+  {
+    "name": "grocery_estimate",
+    "description": "Estimate weekly and monthly household groceries using illustrative baskets, dated staples and source notes. This reference snapshot includes review dates and verification links. Confirm current terms and eligibility with the authority or provider.",
+    "feature": "cost_of_living",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "household_size": {
+          "type": "string",
+          "default": "single",
+          "maxLength": 240
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "name": "grocery_estimate",
+      "description": "Estimate weekly and monthly household groceries using illustrative baskets, dated staples and source notes.",
+      "feature": "cost_of_living",
+      "tier": 2,
+      "tags": [
+        "groceries",
+        "بقالة",
+        "food",
+        "supermarket",
+        "carrefour",
+        "lulu",
+        "union coop",
+        "spinneys",
+        "basket"
+      ]
+    }
+  },
+  {
+    "name": "school_fee_estimate",
+    "description": "Review sample British-curriculum fees, the 2026-27 KHDA fee freeze and the usual cap rule. This reference snapshot includes review dates and verification links. Confirm current terms and eligibility with the authority or provider.",
+    "feature": "cost_of_living",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "stage": {
+          "type": "string",
+          "default": "primary",
+          "maxLength": 240
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "name": "school_fee_estimate",
+      "description": "Review sample British-curriculum fees, the 2026-27 KHDA fee freeze and the usual cap rule.",
+      "feature": "cost_of_living",
+      "tier": 2,
+      "tags": [
+        "school fees",
+        "رسوم المدارس",
+        "khda",
+        "british curriculum",
+        "education",
+        "primary",
+        "secondary",
+        "tuition",
+        "fee freeze"
+      ]
+    }
+  },
+  {
+    "name": "setup_timeline_estimate",
+    "description": "Get illustrative planning ranges for setup and separate service timelines from the authorities. This reference snapshot includes review dates and verification links. Confirm current terms and eligibility with the authority or provider.",
+    "feature": "founder_essentials",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "name": "setup_timeline_estimate",
+      "description": "Get illustrative planning ranges for setup and separate service timelines from the authorities.",
+      "feature": "founder_essentials",
+      "tier": 2,
+      "tags": [
+        "timeline",
+        "how long",
+        "weeks",
+        "setup",
+        "license",
+        "visa",
+        "bank account",
+        "ejari"
+      ]
+    }
+  },
+  {
+    "name": "common_founder_mistakes",
+    "description": "Review ten common setup mistakes with practical checks and suggested actions. This reference snapshot includes review dates and verification links. Confirm current terms and eligibility with the authority or provider.",
+    "feature": "founder_essentials",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "name": "common_founder_mistakes",
+      "description": "Review ten common setup mistakes with practical checks and suggested actions.",
+      "feature": "founder_essentials",
+      "tier": 2,
+      "tags": [
+        "mistakes",
+        "pitfalls",
+        "errors",
+        "wrong",
+        "avoid",
+        "founder",
+        "setup"
+      ]
+    }
+  },
+  {
+    "name": "list_free_zones",
+    "description": "List Dubai free zones, licence or package price status, mainland authorisation routes and dated developments. This reference snapshot includes review dates and verification links. Confirm current terms and eligibility with the authority or provider.",
+    "feature": "free_zones",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "name": "list_free_zones",
+      "description": "List Dubai free zones, licence or package price status, mainland authorisation routes and dated developments.",
+      "feature": "free_zones",
+      "tier": 2,
+      "tags": [
+        "free zone",
+        "list",
+        "all",
+        "dubai",
+        "dmcc",
+        "difc",
+        "ifza",
+        "jafza",
+        "dafza"
+      ]
+    }
+  },
+  {
+    "name": "free_zone_details",
+    "description": "Get the full curated record for a specific Dubai free zone by id. Uses a bundled reference snapshot; show review dates and verify_at links. It does not fetch live records, apply for services, or determine final eligibility.",
+    "feature": "free_zones",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "free_zone_id": {
+          "type": "string",
+          "maxLength": 240
+        }
+      },
+      "required": [
+        "free_zone_id"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "name": "free_zone_details",
+      "description": "Get the full curated record for a specific Dubai free zone by id.",
+      "feature": "free_zones",
+      "tier": 2,
+      "tags": [
+        "free zone",
+        "details",
+        "lookup",
+        "ifza",
+        "dmcc",
+        "difc",
+        "jafza"
+      ]
+    }
+  },
+  {
+    "name": "compare_free_zones",
+    "description": "Compare published package subtotals for the requested visa count, workspace and sector. Budget filters exclude historical and quote-only prices. Unknown quotas need confirmation. This reference snapshot includes review dates and verification links. Confirm current terms and eligibility with the authority or provider.",
+    "feature": "free_zones",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "activity": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "budget_aed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "visa_count": {
+          "type": "integer",
+          "default": 1
+        },
+        "needs_physical_office": {
+          "type": "boolean",
+          "default": false
+        },
+        "sector": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "limit": {
+          "type": "integer",
+          "default": 5
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "name": "compare_free_zones",
+      "description": "Compare published package subtotals for the requested visa count, workspace and sector. Budget filters exclude historical and quote-only prices. Unknown quotas need confirmation.",
+      "feature": "free_zones",
+      "tier": 2,
+      "tags": [
+        "compare",
+        "free zone",
+        "shortlist",
+        "ranked",
+        "best",
+        "cheap",
+        "budget",
+        "dubai"
+      ]
+    }
+  },
+  {
+    "name": "list_offshore",
+    "description": "List Dubai-relevant offshore options (JAFZA Offshore, RAK ICC). Uses a bundled reference snapshot; show review dates and verify_at links. It does not fetch live records, apply for services, or determine final eligibility.",
+    "feature": "free_zones",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "name": "list_offshore",
+      "description": "List Dubai-relevant offshore options (JAFZA Offshore, RAK ICC).",
+      "feature": "free_zones",
+      "tier": 2,
+      "tags": [
+        "offshore",
+        "rak icc",
+        "jafza offshore",
+        "holding",
+        "asset"
+      ]
+    }
+  },
+  {
+    "name": "list_visa_types",
+    "description": "List UAE visa routes and durations, plus status notes on proposals and common misconceptions. This reference snapshot includes review dates and verification links. Confirm current terms and eligibility with the authority or provider.",
+    "feature": "visas",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "name": "list_visa_types",
+      "description": "List UAE visa routes and durations, plus status notes on proposals and common misconceptions.",
+      "feature": "visas",
+      "tier": 2,
+      "tags": [
+        "visa",
+        "list",
+        "types",
+        "uae",
+        "residence",
+        "all"
+      ]
+    }
+  },
+  {
+    "name": "visa_details",
+    "description": "Get a UAE visa record, including eligibility evidence and relevant Dubai medical fitness charges. This reference snapshot includes review dates and verification links. Confirm current terms and eligibility with the authority or provider.",
+    "feature": "visas",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "visa_id": {
+          "type": "string",
+          "maxLength": 240
+        }
+      },
+      "required": [
+        "visa_id"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "name": "visa_details",
+      "description": "Get a UAE visa record, including eligibility evidence and relevant Dubai medical fitness charges.",
+      "feature": "visas",
+      "tier": 2,
+      "tags": [
+        "visa",
+        "details",
+        "lookup",
+        "golden",
+        "green",
+        "freelance",
+        "investor"
+      ]
+    }
+  }
+]
