@@ -4,7 +4,7 @@
 
 ## Source and licence
 
-The [Dubai Setup Agent source](https://github.com/mahdi-salmanzade/MCP-Dubai/tree/main/setup_agent) is available under the [GNU Affero General Public License version 3 only](static/AGPL-LICENSE.txt) (`AGPL-3.0-only`). The desktop companion includes the application source and installs the [MIT-licensed MCP-Dubai 0.5.0 release](static/MCP-LICENSE.txt). The [IBM Plex fonts](static/ibm-plex-LICENSE.txt) and [Lucide icons](static/lucide-LICENSE.txt) retain their own licences.
+The [Dubai Setup Agent source](https://github.com/mahdi-salmanzade/MCP-Dubai/tree/main/setup_agent) is available under the [GNU Affero General Public License version 3 only](static/AGPL-LICENSE.txt) (`AGPL-3.0-only`). The desktop companion includes the application source and installs [MCP-Dubai 0.6.0](https://pypi.org/project/mcp-dubai/0.6.0/) under the same licence. The [IBM Plex fonts](static/ibm-plex-LICENSE.txt) and [Lucide icons](static/lucide-LICENSE.txt) retain their own licences.
 
 ## Try the judge demo
 
@@ -62,7 +62,7 @@ The local app invokes [Codex non-interactively](https://developers.openai.com/co
 - `workflow.py` calls existing MCP-Dubai Python functions directly. It passes the requested visa count to `setup_advisor` and `compare_free_zones`, checks `free_zone_details`, branches into diagnostic lookups for empty results and adapts `business_letter_template` for bilingual correspondence. The public MCP endpoint exposes only the two application tools.
 - `static/` holds the interface, local IBM Plex Sans and IBM Plex Sans Arabic fonts, licence notices and artwork. The tab keeps up to eight confirmed briefs in session storage. **My plans → Clear history** removes them. You can undo this while the dialog stays open. The server has no user database or request-content analytics. Network infrastructure can process request metadata. Use synthetic information and keep personal data out of the planner.
 
-This is a separate application built on the existing MCP-Dubai toolkit. The desktop bundle uses the published MCP-Dubai 0.5.0 data. Editions without comparable package subtotals require quotes and may show no leads. The hosted image uses a wheel built from this checkout, which can include more recent reference updates.
+This is a separate application built on the existing MCP-Dubai toolkit. The desktop bundle uses the published MCP-Dubai 0.6.0 data. The hosted image uses a wheel built from this checkout. Packages without comparable subtotals require quotes and may show no leads.
 
 ## Develop and verify
 

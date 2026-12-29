@@ -16,7 +16,7 @@
 [![Status: Alpha](https://img.shields.io/badge/status-alpha-orange.svg)](#project-status)
 [![License: AGPL-3.0-only](https://img.shields.io/badge/License-AGPLv3%20only-blue.svg)](LICENSE)
 
-[Quick start](#quick-start) · [Tools](#tool-catalogue) · [Configuration](#configuration) · [Data freshness](#knowledge-freshness) · [Development](#development) · [Latest audit](AUDIT-2026-12-29.md)
+[Quick start](#quick-start) · [Tools](#tool-catalogue) · [Configuration](#configuration) · [Data freshness](#knowledge-freshness) · [Development](#development) · [Latest audit](https://github.com/mahdi-salmanzade/MCP-Dubai/blob/v0.6.0/AUDIT-2026-12-29.md)
 
 </div>
 
@@ -98,15 +98,15 @@ This starts an MCP stdio process that waits for client messages.
 
 ### Use the published package
 
-**Version 0.5.0** includes all 120 tools and the updates from the [November](https://github.com/mahdi-salmanzade/MCP-Dubai/blob/v0.5.0/AUDIT-2026-11-26.md) and [December](https://github.com/mahdi-salmanzade/MCP-Dubai/blob/v0.5.0/AUDIT-2026-12-12.md) audits. It fixes date-specific prayer times, restores Dubai gold rates and updates UAE business guidance.
+**Version 0.6.0** includes 120 tools and the [December 29 review of all 19 knowledge domains](https://github.com/mahdi-salmanzade/MCP-Dubai/blob/v0.6.0/AUDIT-2026-12-29.md). Free zone comparisons use published package subtotals and confirmed visa quotas. The release also updates UAE tax deadlines, visa guidance, bank fees and rental estimates. The software is licensed under AGPL-3.0-only.
 
 Run this version with [uv](https://docs.astral.sh/uv/).
 
 ```bash
-uvx mcp-dubai@0.5.0
+uvx mcp-dubai@0.6.0
 ```
 
-In a client configuration, set `command` to `uvx` and `args` to `["mcp-dubai@0.5.0"]`. For a virtual environment, run `python -m pip install --upgrade mcp-dubai` and then `mcp-dubai`. Restart the client and call `about()` to check the running version.
+In a client configuration, set `command` to `uvx` and `args` to `["mcp-dubai@0.6.0"]`. For a virtual environment, run `python -m pip install --upgrade mcp-dubai` and then `mcp-dubai`. Restart the client and call `about()` to check the running version.
 
 ## Tool catalogue
 
@@ -236,7 +236,7 @@ The former Dubai Pulse portal redirects to data.dubai. The project retains `PULS
 
 ## Availability and limitations
 
-The [December 29, 2026 audit](AUDIT-2026-12-29.md) records the following results from representative calls. Availability can change between checks.
+The [December 29, 2026 audit](https://github.com/mahdi-salmanzade/MCP-Dubai/blob/v0.6.0/AUDIT-2026-12-29.md) records the following results from representative calls. Availability can change between checks.
 
 | Integration | Recorded result |
 |---|---|
@@ -269,7 +269,7 @@ Freshness is tracked across **19 domains**: 16 JSON packs, `setup_advisor`, `dat
 | `verify_at` | Domain verification or source URL |
 | `disclaimer` | Domain-specific scope and use limitations |
 
-The [December 29, 2026 audit](AUDIT-2026-12-29.md) reviewed all 19 domains. The audit lists effective dates, estimates, conflicting guidance, unresolved checks and upcoming deadlines. This review applies to the source tree. The published 0.5.0 package predates it.
+The [December 29, 2026 audit](https://github.com/mahdi-salmanzade/MCP-Dubai/blob/v0.6.0/AUDIT-2026-12-29.md) reviewed all 19 domains. The audit lists effective dates, estimates, conflicting guidance, unresolved checks and upcoming deadlines.
 
 The freshness checker uses the last **full review**, with alerting budgets of 100 days for high-volatility domains, 190 for medium, and 365 for stable. Monthly prices, deadlines, and events still need review on their own schedules. Passing the age check does not establish that every fact is current.
 
@@ -331,7 +331,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) for feature conventions, tests, and the 
 
 ## Project status
 
-MCP-Dubai is **alpha software**. The [December 12, 2026 release](https://github.com/mahdi-salmanzade/MCP-Dubai/releases/tag/v0.5.0) is version **0.5.0** on [PyPI](https://pypi.org/project/mcp-dubai/0.5.0/) and the [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mahdi-salmanzade%2Fmcp-dubai/versions/0.5.0). The [registry manifest](server.json) specifies the package version and launch settings.
+MCP-Dubai is **alpha software**. The [December 29, 2026 release](https://github.com/mahdi-salmanzade/MCP-Dubai/releases/tag/v0.6.0) is version **0.6.0** on [PyPI](https://pypi.org/project/mcp-dubai/0.6.0/) and the [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.mahdi-salmanzade%2Fmcp-dubai/versions/0.6.0). The [registry manifest](server.json) specifies the package version and launch settings.
 
 Current priorities:
 
