@@ -11,6 +11,8 @@ import pytest
 from setup_agent import local_models, server
 from starlette.testclient import TestClient
 
+import mcp_dubai
+
 PUBLIC = "https://judges.example"
 LOCAL = "http://127.0.0.1:8765"
 WEB = {"x-setup-client": "web"}
@@ -220,6 +222,7 @@ def test_mcp_discovery_and_planning(public: TestClient) -> None:
         1,
     )
     assert hello["serverInfo"]["name"] == "Dubai Setup Agent"
+    assert hello["serverInfo"]["version"] == mcp_dubai.__version__
     assert "tools" in hello["capabilities"]
     response = public.post(
         "/mcp",

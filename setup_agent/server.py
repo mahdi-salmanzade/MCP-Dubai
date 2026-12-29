@@ -189,6 +189,7 @@ async def extract(q: Query) -> dict[str, Any]:
 def create_app(*, local: bool = False) -> Starlette:
     mcp = FastMCP(
         "Dubai Setup Agent",
+        version=mcp_dubai.__version__,
         instructions=(
             "Source code (AGPL-3.0-only): https://github.com/mahdi-salmanzade/MCP-Dubai "
             "Extract and confirm founder requirements, then prepare a sourced comparison. "

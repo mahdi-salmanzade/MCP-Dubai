@@ -16,7 +16,7 @@ _MODULES = (
     "local_models.py",
     "companion.py",
 )
-_REQUIRED = ("index.html", "app.js", "style.css", "AGPL-LICENSE.txt", "MCP-LICENSE.txt")
+_REQUIRED = ("index.html", "app.js", "style.css", "AGPL-LICENSE.txt")
 _ART = ("logo.svg", "skyline.webp", "icons.svg")
 
 _README = """Dubai Setup Agent • Local companion
@@ -33,7 +33,7 @@ Windows
   Double-click run.bat or run py -3 -I run.py from this folder.
 
 The first run needs internet access. It creates a .venv inside this folder
-and installs mcp-dubai 0.5.0 and the web server dependencies from PyPI.
+and installs mcp-dubai 0.6.0 and the web server dependencies from PyPI.
 The packaged reference data may differ from the hosted or development copy.
 Confirm licence prices, visa capacity and eligibility with each authority.
 
@@ -53,8 +53,8 @@ Dubai Setup Agent is licensed under GNU AGPL version 3 only (AGPL-3.0-only).
 See setup_agent/static/AGPL-LICENSE.txt. The source is included in this ZIP
 and available at https://github.com/mahdi-salmanzade/MCP-Dubai
 
-The separately installed mcp-dubai 0.5.0 release uses the MIT licence.
-See setup_agent/static/MCP-LICENSE.txt and the included font and icon notices.
+The separately installed mcp-dubai 0.6.0 uses the same AGPL-3.0-only licence.
+See the included font and icon notices for their separate licences.
 """
 
 _MAC = """#!/bin/bash
@@ -86,7 +86,7 @@ if sys.version_info < (3, 11):
 root = Path(__file__).resolve().parent
 env = root / ".venv"
 python = env / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
-packages = ("mcp-dubai==0.5.0", "uvicorn>=0.35,<1", "starlette>=0.48,<2", "tzdata")
+packages = ("mcp-dubai==0.6.0", "uvicorn>=0.35,<1", "starlette>=0.48,<2", "tzdata")
 marker = env / ".setup-ready"
 version = " ".join(packages)
 try:

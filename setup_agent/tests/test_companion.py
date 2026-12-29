@@ -25,7 +25,6 @@ def package(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
         "app.js",
         "style.css",
         "AGPL-LICENSE.txt",
-        "MCP-LICENSE.txt",
         "font-LICENSE.txt",
         "sans.woff2",
         "skyline.webp",
@@ -63,10 +62,9 @@ def test_archive_is_self_contained_and_repeatable(package: Path) -> None:
             "setup_agent/static/sans.woff2",
             "setup_agent/static/font-LICENSE.txt",
             "setup_agent/static/AGPL-LICENSE.txt",
-            "setup_agent/static/MCP-LICENSE.txt",
         }
         assert b"AGPL-3.0-only" in archive.read(prefix + "README.txt")
-        assert b"mcp-dubai 0.5.0 release uses the MIT licence" in archive.read(
+        assert b"mcp-dubai 0.6.0 uses the same AGPL-3.0-only licence" in archive.read(
             prefix + "README.txt"
         )
         assert archive.getinfo(prefix + "run.command").external_attr >> 16 & 0o111
@@ -110,7 +108,7 @@ def test_launcher_reuses_successful_install(package: Path, monkeypatch: pytest.M
         assert exc.value.code == 0
     assert create.call_count == install.call_count == start.call_count == 2
     create.assert_called_with(env, with_pip=True)
-    assert "mcp-dubai==0.5.0" in install.call_args.args[0]
+    assert "mcp-dubai==0.6.0" in install.call_args.args[0]
     start.assert_called_with(
         [python, "-E", "-s", "-m", "setup_agent", "--local", "--open"], cwd=script.parent
     )
