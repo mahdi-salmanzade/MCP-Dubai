@@ -55,6 +55,7 @@ DEFAULT_METHOD: Final[int] = 8
 
 # Asr school: 0 = Shafi (default for UAE), 1 = Hanafi.
 DEFAULT_SCHOOL: Final[int] = 0
+SCHOOLS: Final[tuple[int, ...]] = (0, 1)
 
 # Default city/country for one-line "today's prayer times" use.
 DEFAULT_CITY: Final[str] = "Dubai"

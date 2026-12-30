@@ -364,6 +364,34 @@ class TestPrayerTimesCalendar:
         assert "data is not a list" in str(result["error"])
 
 
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("method", -1),
+        ("method", 6),
+        ("method", 99),
+        ("method", 500),
+        ("school", -1),
+        ("school", 2),
+    ],
+)
+@pytest.mark.asyncio
+@respx.mock
+async def test_unsupported_method_or_school_is_rejected(field: str, value: int) -> None:
+    route = respx.get(url__startswith=constants.ALADHAN_BASE)
+    options = {field: value}
+
+    results = [
+        await tools.prayer_times_for(city="Dubai", **options),
+        await tools.prayer_times_calendar(city="Dubai", month=1, year=2027, **options),
+    ]
+
+    for result in results:
+        assert result["success"] is False
+        assert f"{field} must be one of" in str(result["error"])
+    assert not route.called
+
+
 # ----------------------------------------------------------------------------
 # qibla_direction
 # ----------------------------------------------------------------------------
