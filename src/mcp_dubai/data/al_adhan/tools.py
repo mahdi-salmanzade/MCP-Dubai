@@ -50,6 +50,18 @@ def _parse_iso_date(value: str | None) -> date | None:
     return date.fromisoformat(value)
 
 
+def _option_error(tool: str, method: int, school: int) -> str | None:
+    """Al-Adhan silently falls back on unknown values, so reject them here."""
+    for name, value, allowed in (
+        ("method", method, tuple(constants.CALCULATION_METHODS)),
+        ("school", school, constants.SCHOOLS),
+    ):
+        if value not in allowed:
+            choices = ", ".join(str(item) for item in allowed)
+            return f"{tool}: {name} must be one of {choices}, got {value}"
+    return None
+
+
 async def prayer_times_for(
     city: str | None = None,
     country: str = constants.DEFAULT_COUNTRY,
@@ -68,6 +80,8 @@ async def prayer_times_for(
         return _fail("prayer_times_for: provide either `city` or both `latitude` and `longitude`")
     if (latitude is None) != (longitude is None):
         return _fail("prayer_times_for: latitude and longitude must be provided together")
+    if error := _option_error("prayer_times_for", method, school):
+        return _fail(error)
 
     try:
         on_date = _parse_iso_date(date_str)
@@ -102,6 +116,8 @@ async def prayer_times_calendar(
         return _fail(f"prayer_times_calendar: month must be 1 to 12, got {month}")
     if year < 1 or year > 9999:
         return _fail(f"prayer_times_calendar: year must be 1 to 9999, got {year}")
+    if error := _option_error("prayer_times_calendar", method, school):
+        return _fail(error)
 
     client = AlAdhanClient(method=method, school=school)
     try:
