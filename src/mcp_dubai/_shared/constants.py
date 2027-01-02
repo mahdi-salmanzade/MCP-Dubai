@@ -85,14 +85,9 @@ FCSC_CKAN_BASE: str = "https://opendata.fcsc.gov.ae/api/3/action"
 CBUAE_UMBRACO_BASE: str = "https://www.centralbank.ae/umbraco/Surface"
 AVIATION_WEATHER_BASE: str = "https://aviationweather.gov/api/data"
 OVERPASS_BASE: str = "https://overpass-api.de/api/interpreter"
-# RTA GTFS static feed: the old transit.land mirror started returning 401 in
-# 2026 (Transitland now requires an API token). The Dubai Pulse direct
-# download redirects to www. See rta_gtfs_static_url for the latest
-# availability check and the date of the last verified 7z feed.
-RTA_GTFS_DOWNLOAD_URL: str = (
-    "https://dubaipulse.gov.ae/dataset/73765e8f-e8c4-443c-9687-288072ed9d12/"
-    "resource/11515bd3-bdba-466f-ab65-f057bd123ab5/download/gtfs.7z"
-)
+# Data Dubai issues short-lived file links from the public RTA dataset page.
+RTA_GTFS_DATASET_PAGE: str = "https://data.dubai/en/l/464468"
+RTA_GTFS_CHECKED: str = "2027-01-02"
 # Open-Meteo: keyless human-friendly weather and forecast (no token, no signup).
 OPEN_METEO_BASE: str = "https://api.open-meteo.com/v1"
 # Dubai Financial Market: anonymous JSON market-data endpoints behind the

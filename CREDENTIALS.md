@@ -36,7 +36,7 @@ The server registers the following credential-free tools and knowledge modules w
 - **Makani**: Dubai Municipality geo-addressing (Makani numbers, reverse geocoding)
 - **Dubai City of Gold**: DJG retail gold rates, AED per gram
 - **data.dubai catalog**: Dataset search across 75 listed issuers (metadata only)
-- **RTA GTFS archive**: Recorded anonymous 7z URL. The download returned HTTP 500 on December 29.
+- Download the **[RTA GTFS archive](https://data.dubai/en/l/464468)** without an account or API key. Select **Download** again if the link expires.
 
 **Federal data availability**
 

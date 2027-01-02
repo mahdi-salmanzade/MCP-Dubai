@@ -131,7 +131,9 @@ Tools are grouped by purpose below. All names are exposed without a feature pref
 | `makani` | `makani_reverse_geocode`, `makani_details`, `makani_validate` | Makani address lookup, reverse geocoding, and number validation. |
 | `gold_rate` | `dubai_gold_rate` | Dubai Jewellery Group suggested retail gold rates in AED per gram. |
 | `data_dubai` | `data_dubai_search`, `data_dubai_themes`, `data_dubai_entities` | Public dataset metadata, themes, and publishers. Access to dataset records is separate. |
-| `rta` (GTFS) | `rta_gtfs_static_url` | Link and metadata for the anonymous GTFS archive, including its dated build and intermittent availability. |
+| `rta` (GTFS) | `rta_gtfs_static_url` | Public [Data Dubai dataset page](https://data.dubai/en/l/464468), download instructions and verified service dates. |
+
+For the RTA feed, open `data.dataset_page` and select **Download**. No sign-in is required. Data Dubai issues temporary file links, so `data.download_url` is now `null`. The helper runs offline. On January 2, 2027, the download link lasted 10 minutes and the 7z archive contained a ZIP with service dates from November 20, 2026 through December 31, 2027.
 
 ### Government dataset queries
 
@@ -245,7 +247,7 @@ These results come from representative calls on December 29, 2026. Availability 
 | Four FCSC tools | The shared CKAN host timed out and later returned HTTP 403 on all four calls. Try [Bayanat](https://bayanat.ae/en/Datasets) or [UAE.Stat](https://uaestat.fcsc.gov.ae/en). |
 | data.dubai catalogue | 647 unique dataset records across seven pages, 11 themes and 75 issuers |
 | DFM | The index and EMAAR quote responded. All 490 listings had symbols but lacked names. |
-| RTA GTFS archive | The archive returned HTTP 500. Check [RTA timetables](https://www.rta.ae/wps/portal/rta/ae/public-transport/timetable) before travelling. |
+| RTA GTFS archive | The legacy Dubai Pulse archive returned HTTP 500. Use the [Data Dubai dataset page](https://data.dubai/en/l/464468) or check [RTA timetables](https://www.rta.ae/wps/portal/rta/ae/public-transport/timetable) before travelling. |
 | Overpass | A Dubai point-of-interest query succeeded after the previous HTTP 502. |
 | Dubai gold rates | Parsed all five karats. The page gives a relative update time and no explicit rate date. |
 | Other anonymous integrations | Prayer times by city and coordinates, Quran text, aviation and general weather, currencies and Makani all responded. |
