@@ -5,10 +5,8 @@ Tier: 1 (Dubai Pulse OAuth required)
 Source: https://apis.data.dubai
 Brief section: 5.2 (transport)
 
-Note: the GTFS helper returns the recorded anonymous 7z URL from the
-legacy Dubai Pulse host and its availability history. The query APIs
-for RTA datasets require OAuth credentials. The Dubai Pulse portal
-itself was decommissioned and now redirects to https://data.dubai.
+The GTFS helper returns the public Data Dubai dataset page and the last
+verified service dates. Only the three RTA query tools require OAuth.
 """
 
 from __future__ import annotations

@@ -15,14 +15,12 @@ DATASETS: Final[dict[str, str]] = {
     "gtfs_static": "rta_gtfs-open",
 }
 
-# DEAD as of 2026: Transitland now requires an API token (HTTP 401) and its
-# archived Dubai feed versions date from 2021. Kept for reference only; use
-# RTA_GTFS_DOWNLOAD_URL from mcp_dubai._shared.constants instead.
+# Historical URLs for dead_sources only.
+GTFS_DUBAI_PULSE_DEAD: Final[str] = (
+    "https://dubaipulse.gov.ae/dataset/73765e8f-e8c4-443c-9687-288072ed9d12/"
+    "resource/11515bd3-bdba-466f-ab65-f057bd123ab5/download/gtfs.7z"
+)
 GTFS_TRANSITLAND_MIRROR_DEAD: Final[str] = "https://gtfs-source-feeds.transit.land/dubai-rta.zip"
-
-# GTFS feed build inside the anonymous 7z download, rechecked 2026-09-05.
-GTFS_FEED_VERSION: Final[str] = "GTFS_20250823"
-GTFS_FEED_VERSION_CHECKED: Final[str] = "2026-10-13"
 
 # Salik VAT: from 2026-06-01 a 5% VAT applies to toll crossings and tag
 # activation fees (Salik PJSC announcement, 2026-05-22). The dataset rows

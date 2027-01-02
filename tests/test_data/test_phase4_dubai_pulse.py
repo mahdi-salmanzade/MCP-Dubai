@@ -774,41 +774,63 @@ class TestHappyPath:
 
 class TestRtaGtfsStaticUrl:
     @pytest.mark.asyncio
-    async def test_returns_anonymous_7z_download(self) -> None:
-        # No credentials and no network needed for the URL helper.
+    @respx.mock
+    async def test_offline_helper_returns_public_dataset_page(
+        self, clean_dubai_pulse_env: None
+    ) -> None:
+        result = await rta_tools.rta_gtfs_static_url()
+        assert not respx.calls
+        assert result["success"] is True
+        data = result["data"]
+        assert isinstance(data, dict)
+        assert data["dataset_page"] == "https://data.dubai/en/l/464468"
+        assert data["catalogue_url"] == "https://data.dubai/o/c/datasets/464468"
+        assert data["download_auth_required"] is False
+        # A signed URL would expire soon after publication.
+        assert data["download_url"] is None
+        assert "10 minutes" in data["availability_note"]
+        assert "Download" in data["tip"]
+        assert result["source"] == data["dataset_page"]
+
+        health = next(u for u in get_upstream_registry().snapshot() if u["name"] == "rta_gtfs")
+        assert health["endpoint"] == data["dataset_page"]
+        assert health["requires_auth"] is False
+        assert health["status"] == "working"
+        assert health["success_count"] == 0
+        assert health["last_success"] is None
+
+    @pytest.mark.asyncio
+    async def test_verified_archive_and_service_calendar(self) -> None:
         result = await rta_tools.rta_gtfs_static_url()
         data = result["data"]
         assert isinstance(data, dict)
-        assert data["download_auth_required"] is False
-        assert str(data["download_url"]).endswith(".7z")
+        assert result["retrieved_at"] == "2027-01-02"
         assert data["archive_format"] == "7z"
-        assert "py7zr" in str(data["extraction_hint"])
-        assert "GTFS_20250823" in str(data["feed_version_note"])
-        assert "2026-10-13" in str(data["feed_version_note"])
-        # A failed download check must not advance the verified feed date.
-        assert "2026-12-21" in str(data["availability_note"])
-        assert "HTTP 500" in str(data["availability_note"])
-        assert "data_dubai_search" in str(data["tip"])
-        assert str(data["download_url"]).startswith("https://dubaipulse.gov.ae/")
-        assert "fresher" in str(data["staleness_note"])
+        assert "ZIP" in data["extraction_hint"]
+        assert "Full_GTFS_20-Nov-2026.zip" in data["feed_version_note"]
+        assert "GTFS_20250823" not in str(data)
+        assert data["calendar_start_date"] == "2026-11-20"
+        assert data["calendar_end_date"] == "2027-12-31"
         assert data["query_api_auth_required"] is None
         assert "No GTFS query endpoint" in data["query_api_note"]
         assert data["gtfs_realtime_available"] is None
-        assert "Google Maps" in str(data["gtfs_realtime_note"])
-        assert "rta.ae" in str(data["gtfs_realtime_source_url"])
-        assert "2026-12-29" in str(data["availability_note"])
-        assert result["retrieved_at"] == "2026-10-13"
+        assert "Google Maps" in data["gtfs_realtime_note"]
+        assert "rta.ae" in data["gtfs_realtime_source_url"]
 
     @pytest.mark.asyncio
-    async def test_transitland_mirror_marked_dead(self) -> None:
+    async def test_retired_downloads_only_appear_in_dead_sources(self) -> None:
         result = await rta_tools.rta_gtfs_static_url()
         data = result["data"]
         assert isinstance(data, dict)
-        dead = data["dead_sources"]
-        assert isinstance(dead, list)
-        assert any("transit.land" in str(entry["url"]) for entry in dead)
-        # The dead mirror must never be offered as the download URL.
-        assert "transit.land" not in str(data["download_url"])
+        dead = {entry["url"]: entry["status"] for entry in data.pop("dead_sources")}
+        old_url = (
+            "https://dubaipulse.gov.ae/dataset/73765e8f-e8c4-443c-9687-288072ed9d12/"
+            "resource/11515bd3-bdba-466f-ab65-f057bd123ab5/download/gtfs.7z"
+        )
+        assert "HTTP 500" in dead[old_url]
+        assert "https://gtfs-source-feeds.transit.land/dubai-rta.zip" in dead
+        assert "dubaipulse.gov.ae" not in str(result)
+        assert "transit.land" not in str(result)
 
 
 class TestDiscovery:

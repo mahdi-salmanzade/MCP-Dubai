@@ -69,12 +69,11 @@ async def rta_salik_tariff() -> dict[str, object]:
 @mcp.tool
 async def rta_gtfs_static_url() -> dict[str, object]:
     """
-    Return download details for the RTA GTFS static feed.
+    Get the public Data Dubai page for the Dubai RTA static GTFS feed.
 
-    The recorded anonymous 7z archive failed its last download check.
-    Review availability and build date before using it. No GTFS query
-    endpoint was listed. The old Transitland mirror is outdated.
-    RTA uses GTFS-RT for Google Maps. Direct public feed access is unconfirmed.
+    Open dataset_page and select Download without signing in. Direct file
+    links expire, so download_url is null. The archive details and calendar
+    dates come from the last verification. This tool runs offline.
     """
     return await tools.rta_gtfs_static_url()
 
@@ -117,7 +116,7 @@ _TOOLS: list[ToolMeta] = [
     ),
     ToolMeta(
         name="rta_gtfs_static_url",
-        description="GTFS static feed download for Dubai RTA (anonymous 7z archive).",
+        description="Dubai RTA static GTFS dataset page, download steps and service dates.",
         feature="rta",
         tier=TIER_OPEN,
         requires_auth=False,

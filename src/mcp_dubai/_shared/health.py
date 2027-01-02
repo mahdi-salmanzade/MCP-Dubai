@@ -30,7 +30,11 @@ from datetime import UTC, datetime
 from threading import Lock
 from typing import Literal
 
-from mcp_dubai._shared.constants import DUBAI_PULSE_API_BASE
+from mcp_dubai._shared.constants import (
+    DUBAI_PULSE_API_BASE,
+    RTA_GTFS_CHECKED,
+    RTA_GTFS_DATASET_PAGE,
+)
 from mcp_dubai._shared.errors import is_upstream_blocked
 
 Status = Literal[
@@ -355,12 +359,12 @@ def _bootstrap_known_upstreams(registry: UpstreamRegistry) -> None:
         },
         {
             "name": "rta_gtfs",
-            "endpoint": "dubaipulse.gov.ae (direct file download)",
+            "endpoint": RTA_GTFS_DATASET_PAGE,
             "requires_auth": False,
-            "initial_status": "degraded",
+            "initial_status": "working",
             "initial_reason": (
-                "The anonymous download redirected to www and returned HTTP 500 "
-                "on 2026-12-12 and 2026-12-29. The URL helper does not test the archive."
+                f"Verified the anonymous Data Dubai download on {RTA_GTFS_CHECKED}. "
+                "The helper returns the dataset page without making a network request."
             ),
             "features": ["rta"],
         },

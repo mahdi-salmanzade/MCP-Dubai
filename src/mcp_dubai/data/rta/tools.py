@@ -10,7 +10,8 @@ from mcp_dubai._shared.auth import DubaiPulseAuthError, get_dubai_pulse_auth
 from mcp_dubai._shared.constants import (
     DUBAI_DATA_PORTAL_BASE,
     DUBAI_PULSE_API_BASE,
-    RTA_GTFS_DOWNLOAD_URL,
+    RTA_GTFS_CHECKED,
+    RTA_GTFS_DATASET_PAGE,
 )
 from mcp_dubai._shared.errors import now_iso, upstream_error_response
 from mcp_dubai._shared.health import mark_failure, mark_success
@@ -234,48 +235,43 @@ async def rta_salik_tariff() -> dict[str, object]:
 
 
 async def rta_gtfs_static_url() -> dict[str, object]:
-    """
-    Return download details for the RTA GTFS static feed.
-
-    The anonymous Dubai Pulse archive failed the latest download check.
-    This tool returns the recorded URL and its last verified build details.
-    The catalogue did not list a query endpoint for GTFS.
-
-    RTA uses GTFS-RT for Google Maps. An anonymous feed URL is unverified.
-    """
+    """Return the public dataset page and details from the last archive check."""
     return (
         ToolResponse[dict[str, object]]
         .ok(
             {
-                "download_url": RTA_GTFS_DOWNLOAD_URL,
+                "dataset_page": RTA_GTFS_DATASET_PAGE,
+                "download_url": None,
                 "catalogue_url": "https://data.dubai/o/c/datasets/464468",
                 "timetable_url": "https://www.rta.ae/wps/portal/rta/ae/public-transport/timetable",
                 "download_auth_required": False,
                 "availability_note": (
-                    "The anonymous download redirected to the www host and returned "
-                    "HTTP 500 on 2026-12-12, 2026-12-21 and 2026-12-29. It worked on 2026-11-26. "
-                    "This helper returns the recorded URL without probing availability."
+                    f"Verified anonymous access on {RTA_GTFS_CHECKED}. "
+                    "Data Dubai issued a link valid for 10 minutes. "
+                    "This offline helper leaves download_url null."
                 ),
                 "archive_format": "7z",
-                "archive_size_mb_approx": 10.4,
+                "archive_size_mb_approx": 12.2,
                 "extraction_hint": (
-                    "Check for a successful HTTP response and a valid 7z archive "
-                    "before extracting with py7zr (Python) or bsdtar. The server "
-                    "has labelled valid archives as text/html."
+                    "Open the 7z archive with 7-Zip or py7zr, then open the ZIP inside "
+                    "to read the GTFS text files. If your client saved the raw gzip "
+                    "response, decompress it once before opening the 7z archive."
                 ),
                 "feed_version_note": (
-                    f"Archive contains {constants.GTFS_FEED_VERSION} (feed "
-                    f"built 2025-08-23) as of "
-                    f"{constants.GTFS_FEED_VERSION_CHECKED}."
+                    "The checked archive contained Full_GTFS_20-Nov-2026.zip. "
+                    "Its feed_info.txt omitted feed_version."
                 ),
+                "calendar_start_date": "2026-11-20",
+                "calendar_end_date": "2027-12-31",
                 "staleness_note": (
-                    "The feed build predates 2026 bus network changes. "
-                    "Re-download and check feed_info.txt for a fresher build "
-                    "before relying on schedule data."
+                    "The dates cover the full range in calendar.txt. "
+                    "Check each service's dates and exceptions in the latest download."
                 ),
                 "dubai_pulse_dataset": constants.DATASETS["gtfs_static"],
                 "query_api_auth_required": None,
-                "query_api_note": "No GTFS query endpoint listed in data.dubai on 2026-12-29.",
+                "query_api_note": (
+                    f"No GTFS query endpoint listed on Data Dubai on {RTA_GTFS_CHECKED}."
+                ),
                 "gtfs_realtime_available": None,
                 "gtfs_realtime_note": (
                     "RTA supplies real-time bus updates to Google Maps using GTFS-RT. "
@@ -287,21 +283,27 @@ async def rta_gtfs_static_url() -> dict[str, object]:
                 ),
                 "dead_sources": [
                     {
+                        "url": constants.GTFS_DUBAI_PULSE_DEAD,
+                        "status": (
+                            "The legacy Dubai Pulse archive redirected to www and "
+                            "returned HTTP 500 on 2027-01-02."
+                        ),
+                    },
+                    {
                         "url": constants.GTFS_TRANSITLAND_MIRROR_DEAD,
                         "status": (
-                            "dead: returns HTTP 401 (Transitland requires an "
-                            "API token) and its archived data is from 2021"
+                            "Transitland requires an API token (HTTP 401). "
+                            "The archived data dates from 2021."
                         ),
-                    }
+                    },
                 ],
                 "tip": (
-                    "If the download fails, use data_dubai_search(query='gtfs') "
-                    "to check the current RTA catalogue entry. That tool returns "
-                    "metadata only."
+                    "Open dataset_page and select Download. "
+                    "If the link expires, select Download again."
                 ),
             },
-            source="curated (www.dubaipulse.gov.ae file store)",
-            retrieved_at=constants.GTFS_FEED_VERSION_CHECKED,
+            source=RTA_GTFS_DATASET_PAGE,
+            retrieved_at=RTA_GTFS_CHECKED,
         )
         .model_dump()
     )
