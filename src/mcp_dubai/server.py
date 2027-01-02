@@ -21,6 +21,7 @@ from __future__ import annotations
 import logging
 
 from fastmcp import FastMCP
+from mcp.types import Icon
 
 from mcp_dubai import __author__, __email__
 from mcp_dubai._shared import (
@@ -47,6 +48,13 @@ mcp: FastMCP = FastMCP(
     # Without this, initialize reports FastMCP's own version as serverInfo.version,
     # so a client cannot tell which release of mcp-dubai it is talking to.
     version=PACKAGE_VERSION,
+    icons=[
+        Icon(
+            src="https://raw.githubusercontent.com/mahdi-salmanzade/MCP-Dubai/main/brand/icon.png",
+            mimeType="image/png",
+            sizes=["256x256"],
+        )
+    ],
     # Every tool here is a read-only lookup. Declaring that centrally means
     # clients do not have to prompt for confirmation on all 120 of them.
     middleware=[ReadOnlyAnnotationMiddleware()],

@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/mahdi-salmanzade/MCP-Dubai/main/ae.svg" alt="UAE" width="80" height="80">
+<img src="https://raw.githubusercontent.com/mahdi-salmanzade/MCP-Dubai/main/brand/icon.svg" alt="MCP Dubai" width="80" height="80">
 
 # MCP-Dubai
 

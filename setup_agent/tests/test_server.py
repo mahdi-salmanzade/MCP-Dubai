@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import json
 from collections.abc import Iterator
 from typing import Any
@@ -223,6 +224,12 @@ def test_mcp_discovery_and_planning(public: TestClient) -> None:
     )
     assert hello["serverInfo"]["name"] == "Dubai Setup Agent"
     assert hello["serverInfo"]["version"] == mcp_dubai.__version__
+    logo = public.get("/logo.svg")
+    assert logo.status_code == 200
+    assert logo.content == (server.STATIC.parents[1] / "brand/icon.svg").read_bytes()
+    prefix, encoded = hello["serverInfo"]["icons"][0]["src"].split(",", 1)
+    assert prefix == "data:image/svg+xml;base64"
+    assert base64.b64decode(encoded) == logo.content
     assert "tools" in hello["capabilities"]
     response = public.post(
         "/mcp",

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="MCP Dubai">
+  <defs>
+    <clipPath id="dubai-frame">
+      <path d="M364 0H660 C780 0 840 0 894 29 C938 52 972 86 995 130 C1024 184 1024 244 1024 364 V660 C1024 780 1024 840 995 894 C972 938 938 972 894 995 C840 1024 780 1024 660 1024 H364 C244 1024 184 1024 130 995 C86 972 52 938 29 894 C0 840 0 780 0 660 V364 C0 244 0 184 29 130 C52 86 86 52 130 29 C184 0 244 0 364 0Z"/>
+    </clipPath>
+    <linearGradient id="dubai-green" x2="0" y2="1">
+      <stop stop-color="#00a761"/>
+      <stop offset="1" stop-color="#005632"/>
+    </linearGradient>
+    <linearGradient id="dubai-glass" x2="0" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".4" stop-color="#eff8f6"/>
+      <stop offset=".86" stop-color="#b2d1c8"/>
+      <stop offset="1" stop-color="#94bcb0"/>
+    </linearGradient>
+    <linearGradient id="dubai-spire" x2="0" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".51" stop-color="#fff"/>
+      <stop offset="1" stop-color="#ebf3f4"/>
+    </linearGradient>
+    <linearGradient id="dubai-white" x2="0" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".6" stop-color="#fefeff"/>
+      <stop offset="1" stop-color="#ebeff1"/>
+    </linearGradient>
+    <linearGradient id="dubai-black" x2="0" y2="1">
+      <stop stop-color="#303235"/>
+      <stop offset=".49" stop-color="#1c1e20"/>
+      <stop offset="1" stop-color="#030406"/>
+    </linearGradient>
+    <linearGradient id="dubai-red" x2=".15" y2="1">
+      <stop stop-color="#ff2b34"/>
+      <stop offset=".52" stop-color="#e71427"/>
+      <stop offset="1" stop-color="#c9001a"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#dubai-frame)" stroke-linejoin="round">
+    <path fill="url(#dubai-green)" d="M0 0H1024V1024H0Z"/>
+    <path fill="url(#dubai-glass)" stroke="#f4fffc" stroke-opacity=".72" stroke-width="8"
+      d="M587 125 C588 102 612 102 613 125 L620 243 Q621 251 629 252 Q645 253 646 270 L648 320 Q649 329 658 330 Q676 332 677 350 L679 402 Q680 412 690 413 Q711 415 712 436 L714 482 Q715 493 727 494 Q750 496 751 520 L753 563 Q754 575 766 576 Q790 578 791 603 L794 736 H405 L408 639 Q409 615 434 613 Q445 612 446 601 L449 544 Q450 519 473 517 Q484 516 485 506 L487 449 Q488 428 509 426 Q519 425 520 415 L522 360 Q523 340 543 338 Q553 337 554 327 L556 279 Q557 262 574 261 Q578 260 579 251 Z"/>
+    <path fill="url(#dubai-spire)" d="M530 727 L535 530 Q536 507 556 505 Q569 504 570 492 L576 331 Q577 307 600 307 Q623 307 624 331 L630 492 Q631 504 644 505 Q664 507 665 530 L670 727 Z"/>
+    <path fill="url(#dubai-white)" d="M-40 850 C270 548 750 810 1060 450 V1090 H-40 Z"/>
+    <path fill="url(#dubai-black)" d="M-40 1005 C270 703 750 965 1060 605 V1090 H-40 Z"/>
+    <path fill="none" stroke="white" stroke-opacity=".22" stroke-width="7"
+      d="M-40 1015 C270 713 750 975 1060 615"/>
+    <path fill="url(#dubai-red)" d="M-40 -40 H173 C271 258 305 597 203 1080 H-40 Z"/>
+    <path fill="none" stroke="white" stroke-opacity=".12" stroke-width="8"
+      d="M164 -40 C262 258 296 597 194 1080"/>
+  </g>
+</svg>

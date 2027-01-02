@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import json
 import logging
 import os
@@ -9,6 +10,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 from fastmcp import FastMCP
+from mcp.types import Icon
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from starlette.applications import Starlette
 from starlette.datastructures import Headers
@@ -187,9 +189,14 @@ async def extract(q: Query) -> dict[str, Any]:
 
 
 def create_app(*, local: bool = False) -> Starlette:
+    # Keep icon discovery self-contained in the offline companion.
+    logo = base64.b64encode((STATIC / "logo.svg").read_bytes()).decode("ascii")
     mcp = FastMCP(
         "Dubai Setup Agent",
         version=mcp_dubai.__version__,
+        icons=[
+            Icon(src=f"data:image/svg+xml;base64,{logo}", mimeType="image/svg+xml", sizes=["any"])
+        ],
         instructions=(
             "Source code (AGPL-3.0-only): https://github.com/mahdi-salmanzade/MCP-Dubai "
             "Extract and confirm founder requirements, then prepare a sourced comparison. "

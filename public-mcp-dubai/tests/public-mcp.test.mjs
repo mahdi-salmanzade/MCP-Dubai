@@ -191,11 +191,28 @@ test('Explorer is the self-contained audited UI with correct public legal pages 
   assert.deepEqual((await result('resources/templates/list')).result.resourceTemplates, []);
 });
 
+test('MCP clients and the explorer use the same app icon', async () => {
+  const svg = await readFile('../brand/icon.svg', 'utf8');
+  const icons = (await initialize(PROTOCOL_VERSIONS[0])).result.serverInfo.icons;
+  assert.deepEqual(icons, [{src: origin + '/logo.svg', mimeType: 'image/svg+xml', sizes: ['any']}]);
+  const resource = (await result('resources/list')).result.resources[0];
+  assert.deepEqual(resource.icons, icons);
+  const explorer = (await result('resources/read', {uri: resource.uri})).result.contents[0];
+  assert.ok(explorer.text.includes(svg));
+  for (const path of ['/favicon.svg', '/logo.svg']) {
+    const icon = await worker.fetch(new Request(origin + path));
+    assert.equal(icon.headers.get('content-type'), 'image/svg+xml');
+    assert.equal(await icon.text(), svg);
+  }
+});
+
 test('Public help, privacy, health and optional domain proof describe the independent endpoint', async () => {
   for (const pathname of ['/', '/help', '/privacy', '/terms', '/support', '/explorer']) {
     const response = await worker.fetch(new Request(origin + pathname));
     assert.equal(response.status, 200);
-    assert.match(await response.text(), /MCP Dubai/);
+    const page = await response.text();
+    assert.match(page, /MCP Dubai/);
+    assert.match(page, /rel="icon" href="[^"]*\/favicon\.svg"/);
   }
   const terms = await (await worker.fetch(new Request(origin + '/terms'))).text();
   assert.match(terms, /GNU Affero General Public License version 3 only/);
@@ -206,11 +223,6 @@ test('Public help, privacy, health and optional domain proof describe the indepe
   const health = await (await worker.fetch(new Request(origin + '/health'))).json();
   assert.equal(health.tools, 20);
   assert.equal(health.authentication, 'none');
-  for (const path of ['/favicon.svg', '/logo.svg']) {
-    const icon = await worker.fetch(new Request(origin + path));
-    assert.equal(icon.headers.get('content-type'), 'image/svg+xml');
-    assert.match(await icon.text(), /<svg/);
-  }
   const challengeUrl = origin + '/.well-known/openai-apps-challenge';
   assert.equal((await worker.fetch(new Request(challengeUrl))).status, 404);
   const proof = await worker.fetch(new Request(challengeUrl), {OPENAI_APPS_CHALLENGE: 'public-domain-proof'});

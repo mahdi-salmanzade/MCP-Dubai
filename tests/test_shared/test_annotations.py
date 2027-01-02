@@ -8,6 +8,9 @@ behavioural guarantees, not cosmetics.
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 import pytest
 from fastmcp import Client
 
@@ -127,3 +130,15 @@ async def test_server_info_reports_the_package_version() -> None:
 
     assert info.name == "mcp-dubai"
     assert info.version == PACKAGE_VERSION
+
+
+@pytest.mark.asyncio
+async def test_server_icon_matches_registry() -> None:
+    root = Path(__file__).resolve().parents[2]
+    registry = json.loads((root / "server.json").read_text(encoding="utf-8"))
+    async with Client(mcp) as client:
+        icons = client.initialize_result.serverInfo.icons
+    assert icons
+    assert [icon.model_dump(exclude_none=True) for icon in icons] == registry["icons"]
+    assert icons[0].src.endswith("/main/brand/icon.png")
+    assert (root / "brand/icon.png").is_file()

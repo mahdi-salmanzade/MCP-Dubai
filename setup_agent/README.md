@@ -1,3 +1,5 @@
+<img src="static/logo.svg" alt="Dubai Setup Agent" width="80" height="80">
+
 # Dubai Setup Agent
 
 [Open the web app](https://dubai.mindzone.tech) · [Get the local edition](https://dubai.mindzone.tech/companion.zip)

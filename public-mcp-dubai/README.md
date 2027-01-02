@@ -1,3 +1,5 @@
+<img src="../brand/icon.svg" alt="MCP Dubai" width="80" height="80">
+
 # MCP Dubai public reference service
 
 [Explore the data](https://mcp-dubai-public.pingroom.workers.dev/explorer) or connect a Streamable HTTP MCP client to [the public endpoint](https://mcp-dubai-public.pingroom.workers.dev/mcp). No account is required.

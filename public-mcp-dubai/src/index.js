@@ -1,6 +1,6 @@
 import {execute, TOOLS, PACKS, UI_URI, VERSION} from './tools.js';
 import explorer from '../dist/explorer.html';
-import flag from '../../ae.svg';
+import appIcon from '../../brand/icon.svg';
 
 // An independent public reference endpoint. It never calls the Sites Worker,
 // reads hosting identity headers, accepts credentials, or uses environment bindings.
@@ -122,13 +122,14 @@ async function mcp(request) {
     return new Response(null, {status: 202, headers: {'cache-control': 'no-store'}});
   }
   const {id, method, params = {}} = body;
+  const icons = [{src: new URL('/logo.svg', request.url).href, mimeType: 'image/svg+xml', sizes: ['any']}];
   switch (method) {
     case 'initialize': {
       if (typeof params.protocolVersion !== 'string' || !isObject(params.capabilities) || !isObject(params.clientInfo) || typeof params.clientInfo.name !== 'string' || typeof params.clientInfo.version !== 'string') return json(rpcError(id, -32602, 'initialize requires protocolVersion, capabilities and clientInfo'));
       return json(rpc(id, {
         protocolVersion: PROTOCOL_VERSIONS.includes(params.protocolVersion) ? params.protocolVersion : PROTOCOL_VERSIONS[0],
         capabilities: {tools: {listChanged: false}, resources: {subscribe: false, listChanged: false}},
-        serverInfo: {name: 'mcp-dubai-public', version: VERSION, title: 'MCP Dubai'}, instructions,
+        serverInfo: {name: 'mcp-dubai-public', version: VERSION, title: 'MCP Dubai', icons}, instructions,
       }));
     }
     case 'ping': return json(rpc(id, {}));
@@ -141,7 +142,7 @@ async function mcp(request) {
       if (!PUBLIC_TOOL_NAMES.has(params.name)) return json(rpcError(id, -32602, 'Unknown tool'));
       return json(rpc(id, call(params.name, params.arguments === undefined ? {} : params.arguments)));
     }
-    case 'resources/list': return json(rpc(id, {resources: [{uri: UI_URI, name: 'MCP Dubai Explorer', title: 'MCP Dubai', mimeType: 'text/html;profile=mcp-app', description: 'Browse public Dubai reference snapshots and compare options.'}]}));
+    case 'resources/list': return json(rpc(id, {resources: [{uri: UI_URI, name: 'MCP Dubai Explorer', title: 'MCP Dubai', icons, mimeType: 'text/html;profile=mcp-app', description: 'Browse public Dubai reference snapshots and compare options.'}]}));
     case 'resources/templates/list': return json(rpc(id, {resourceTemplates: []}));
     case 'resources/read': {
       if (params.uri !== UI_URI) return json(rpcError(id, -32002, 'Resource not found'));
@@ -155,7 +156,7 @@ async function mcp(request) {
 function explorerForOrigin(origin) {
   return ['/support', '/privacy', '/terms', '/favicon.svg', '/logo.svg'].reduce((html, pathname) => html.replaceAll(`href="${pathname}"`, `href="${origin}${pathname}"`), explorer);
 }
-const page = (title, content) => `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · MCP Dubai</title><style>body{font:17px/1.65 system-ui;margin:0;color:#142237;background:#f5f7fb}main{max-width:760px;margin:48px auto;padding:32px;background:white;border-radius:18px}a{color:#0063ce}h1{font-size:32px}h2{font-size:21px}footer{margin-top:32px}@media(max-width:600px){main{margin:0;border-radius:0;padding:24px}}</style><main><a href="/explorer">MCP Dubai explorer</a><h1>${title}</h1><p>Updated December 29, 2026.</p>${content}<footer><a href="/support">Support</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://github.com/mahdi-salmanzade/MCP-Dubai/tree/main/public-mcp-dubai">Source code (AGPL-3.0-only)</a></footer></main></html>`;
+const page = (title, content) => `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · MCP Dubai</title><link rel="icon" href="/favicon.svg"><style>body{font:17px/1.65 system-ui;margin:0;color:#142237;background:#f5f7fb}main{max-width:760px;margin:48px auto;padding:32px;background:white;border-radius:18px}a{color:#0063ce}main>a:first-child{display:inline-flex;align-items:center;gap:10px}h1{font-size:32px}h2{font-size:21px}footer{margin-top:32px}@media(max-width:600px){main{margin:0;border-radius:0;padding:24px}}</style><main><a href="/explorer"><img src="/logo.svg" width="36" height="36" alt="">MCP Dubai explorer</a><h1>${title}</h1><p>Updated December 29, 2026.</p>${content}<footer><a href="/support">Support</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://github.com/mahdi-salmanzade/MCP-Dubai/tree/main/public-mcp-dubai">Source code (AGPL-3.0-only)</a></footer></main></html>`;
 const helpContent = `<p>This independent public MCP endpoint exposes 20 read-only tools across five curated Dubai reference domains. It requires no account, password, token or OAuth connection. It serves bundled reference snapshots and does not proxy the Sites endpoint or call live government, banking or visa APIs.</p><p>Connect a Streamable HTTP MCP client to <code>/mcp</code> on this host. Initialize via POST, then discover tools and the explorer resource. This stateless service uses JSON responses; GET and DELETE on /mcp return 405.</p><p><strong>Actual costs can vary substantially.</strong> The data includes averages, historical ranges, sample budgets and recorded tariffs. Preserve the returned cost notes, sources and dates. Verify current quotes and eligibility directly with providers.</p><p>Browse the <a href="/explorer">reference explorer</a> or the existing <a href="https://mcp-dubai.mahdibaddy.chatgpt.site/">MCP Dubai Site</a>.</p>`;
 const pages = {
   '/': page('MCP Dubai public reference endpoint', helpContent),
@@ -178,7 +179,7 @@ export default {
       return new Response(request.method === 'HEAD' ? null : proof, {headers: {'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff'}});
     }
     if (url.pathname === '/health') return request.method === 'HEAD' ? new Response(null, {headers: jsonHeaders}) : json({status: 'ok', name: 'mcp-dubai-public', version: VERSION, tools: publicTools.length, domains: Object.keys(PACKS), authentication: 'none', source: 'curated_reference'});
-    if (url.pathname === '/favicon.svg' || url.pathname === '/logo.svg') return new Response(request.method === 'HEAD' ? null : flag, {headers: {'content-type': 'image/svg+xml', 'cache-control': 'public, max-age=86400', 'x-content-type-options': 'nosniff'}});
+    if (url.pathname === '/favicon.svg' || url.pathname === '/logo.svg') return new Response(request.method === 'HEAD' ? null : appIcon, {headers: {'content-type': 'image/svg+xml', 'cache-control': 'public, max-age=86400', 'x-content-type-options': 'nosniff'}});
     const content = url.pathname === '/explorer' ? explorerForOrigin(url.origin) : pages[url.pathname];
     if (content) return new Response(request.method === 'HEAD' ? null : content, {headers: {'content-type': 'text/html; charset=utf-8', 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin-when-cross-origin'}});
     return new Response('Not found', {status: 404});

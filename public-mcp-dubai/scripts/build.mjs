@@ -26,9 +26,9 @@ for (const file of ['package.json', 'package-lock.json', 'scripts/datasets.json'
 
 const settings = {bundle: true, format: 'esm', platform: 'browser', target: 'es2022', metafile: true};
 const ui = await build({...settings, entryPoints: ['src/ui.js'], write: false, minify: true});
-const flag = await record('../ae.svg');
+const icon = await record('../brand/icon.svg');
 const page = (await record('src/ui.html'))
-  .replace('__FLAG__', () => flag)
+  .replace('__APP_ICON__', () => icon)
   .replace('__UI_SCRIPT__', () => ui.outputFiles[0].text.replaceAll('</script', '<\\/script'));
 await mkdir('dist', {recursive: true});
 await writeFile('dist/explorer.html', page);

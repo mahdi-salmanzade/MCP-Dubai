@@ -12,7 +12,7 @@
       "src",
       "scripts",
       "../src/mcp_dubai/biz/_data",
-      "../ae.svg"
+      "../brand/icon.svg"
     ]
   },
   "observability": {

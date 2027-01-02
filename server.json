@@ -2,6 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.mahdi-salmanzade/mcp-dubai",
   "title": "MCP Dubai",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/mahdi-salmanzade/MCP-Dubai/main/brand/icon.png",
+      "mimeType": "image/png",
+      "sizes": ["256x256"]
+    }
+  ],
   "description": "Dubai and UAE public data plus curated business setup knowledge across 120 MCP tools.",
   "version": "0.6.0",
   "websiteUrl": "https://github.com/mahdi-salmanzade/MCP-Dubai",
