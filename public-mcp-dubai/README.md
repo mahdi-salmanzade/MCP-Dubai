@@ -6,7 +6,7 @@
 
 The Worker and explorer use five [MCP-Dubai 0.6.0](https://github.com/mahdi-salmanzade/MCP-Dubai/releases/tag/v0.6.0) data files for free zones, banking, visas, living costs and founder guidance. Each of the 20 read-only tools runs against bundled data. The server cannot access private records or call live provider APIs. Keep personal information out of searches and filters.
 
-The [Python package](https://pypi.org/project/mcp-dubai/) exposes the full 120 tools. The [ChatGPT Site](https://mcp-dubai.mahdibaddy.chatgpt.site/) is a separate deployment with its own sign-in rules.
+The [Python package](https://pypi.org/project/mcp-dubai/) exposes the full 120 tools.
 
 ## Update and verify
 
